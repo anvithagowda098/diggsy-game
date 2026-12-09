@@ -1,0 +1,22 @@
+{
+  "name": "diggsy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The daily dig into what India is curious about. A static, no-login web game.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/pages.mts",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "dig": "node scripts/build-dig.mts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

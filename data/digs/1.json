@@ -1,0 +1,86 @@
+{
+  "n": 1,
+  "date": "2026-12-09",
+  "dataDate": "2026-12-08",
+  "rounds": [
+    {
+      "kind": "hol",
+      "prompt": "Which did the internet read more about on Wikipedia yesterday?",
+      "a": {
+        "title": ".xyz",
+        "sub": "Internet top-level domain",
+        "value": 70221,
+        "link": "https://en.wikipedia.org/wiki/.xyz"
+      },
+      "b": {
+        "title": "Grand Theft Auto VI",
+        "sub": "2026 video game",
+        "value": 49811,
+        "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+      },
+      "unit": "reads",
+      "source": "Wikipedia's most-read articles, worldwide"
+    },
+    {
+      "kind": "what",
+      "label": "Who's behind it?",
+      "prompt": "This song is in Apple Music's top 50 right now. Who's behind it?",
+      "title": "“SURREAL”",
+      "options": [
+        "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+        "Kelly Clarkson",
+        "Wham!",
+        "Don Toliver"
+      ],
+      "answer": 3,
+      "extract": "“SURREAL (feat. SAILORR)” by Don Toliver is #17 on Apple Music's most-played songs (US).",
+      "link": "https://music.apple.com/us/album/surreal-feat-sailorr/6842594048?i=6842594072",
+      "source": "Apple Music most-played songs, US"
+    },
+    {
+      "kind": "realfake",
+      "prompt": "Is this a real Wikipedia article?",
+      "title": "La Bougie du Sapeur",
+      "blurb": "",
+      "real": true,
+      "reveal": "Real. La Bougie du Sapeur is a French satirical newspaper launched in 1980 that is published only on Leap Day, making it the world's least frequently published newspaper.",
+      "link": "https://en.wikipedia.org/wiki/La_Bougie_du_Sapeur",
+      "source": "Wikipedia: Unusual articles"
+    },
+    {
+      "kind": "guess",
+      "label": "Closest guess",
+      "prompt": "Yesterday's peak on Steam: how many people were playing this at the same time?",
+      "title": "PUBG: BATTLEGROUNDS",
+      "answer": 826316,
+      "unit": "players",
+      "link": "https://store.steampowered.com/app/578080/",
+      "source": "Steam's most-played games (official Steam API)"
+    },
+    {
+      "kind": "hol",
+      "label": "Higher or lower",
+      "prompt": "Both are trending on AniList this week. Which has more fans?",
+      "a": {
+        "title": "The Apothecary Diaries Season 3",
+        "sub": "Drama, Mystery anime",
+        "value": 121559,
+        "link": "https://anilist.co/anime/195516"
+      },
+      "b": {
+        "title": "Overgeared",
+        "sub": "Action, Adventure, Comedy anime",
+        "value": 83710,
+        "link": "https://anilist.co/anime/212888"
+      },
+      "unit": "fans",
+      "source": "AniList trending anime; fans = people with it on their list"
+    }
+  ],
+  "hole": {
+    "title": "Hans Langseth",
+    "extract": "Hans Nilson Langseth was a Norwegian-American who held the record for the world's longest beard.",
+    "link": "https://en.wikipedia.org/wiki/Hans_Langseth"
+  },
+  "builtAt": "2026-12-09T06:51:43.481Z"
+}

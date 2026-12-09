@@ -1,0 +1,70 @@
+# Builds the day's Dig around 8 pm IST, saves it in the repo, and publishes the
+# site to GitHub Pages. Free on a public repo. Also runs on every push to main.
+name: Daily Dig
+
+on:
+  schedule:
+    - cron: "0 14 * * *" # 14:00 UTC = 7:30 pm IST; GitHub can start it a little late
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-dig
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Build today's Dig
+        if: github.event_name != 'push'
+        env:
+          DIGGSY_CONTACT: ${{ vars.DIGGSY_CONTACT }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # optional, free tier: writes the fake in Real or fake
+        run: npm run dig
+
+      - name: Save it to the repo
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/digs
+          git diff --cached --quiet || git commit -m "Dig for $(TZ=Asia/Kolkata date +%F)"
+          git push
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH || format('{0}/', steps.pages.outputs.base_path) }}
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
+          VITE_GOATCOUNTER: ${{ vars.GOATCOUNTER_URL }}
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
