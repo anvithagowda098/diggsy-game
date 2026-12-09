@@ -15,6 +15,7 @@
     "node": ">=22.18"
   },
   "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"

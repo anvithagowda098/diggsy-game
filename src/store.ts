@@ -8,6 +8,9 @@ export type Play = {
   done: boolean;
 };
 
+/** Something they kept: a rabbit hole, a card from Scroll. */
+export type Find = { title: string; link: string; img?: string; from?: string; n?: number };
+
 export type State = {
   v: 1;
   plays: Record<string, Play>;
@@ -15,13 +18,17 @@ export type State = {
   best: number;
   lastN: number; // the last live Dig they finished
   shields: number; // each one covers a single missed day
-  name: string; // optional, only for the share card
-  burrow: { n: number; title: string; link: string }[]; // rabbit holes they opened
+  name: string; // optional, only for share cards
+  burrow: Find[]; // saved finds, newest first
+  bests: Record<string, number>; // best run in each endless lane
+  runs: number; // endless runs played
+  seen: number; // Scroll cards seen
+  intro: boolean; // has seen the welcome screen
 };
 
 const KEY = "diggsy:v1";
 const MAX_SHIELDS = 2;
-const fresh = (): State => ({ v: 1, plays: {}, streak: 0, best: 0, lastN: 0, shields: 0, name: "", burrow: [] });
+const fresh = (): State => ({ v: 1, plays: {}, streak: 0, best: 0, lastN: 0, shields: 0, name: "", burrow: [], bests: {}, runs: 0, seen: 0, intro: false });
 
 export function load(): State {
   try {
@@ -32,12 +39,27 @@ export function load(): State {
 }
 
 export function save(s: State) {
-  // Keep it small: the last 60 plays are plenty.
+  // Keep it small: the last 60 plays and 300 finds are plenty.
   const ns = Object.keys(s.plays).map(Number).sort((a, b) => b - a);
   for (const n of ns.slice(60)) delete s.plays[n];
+  s.burrow = s.burrow.slice(0, 300);
   try {
     localStorage.setItem(KEY, JSON.stringify(s));
   } catch {}
+}
+
+export const isSaved = (s: State, link: string) => s.burrow.some((b) => b.link === link);
+
+/** Save or unsave a find. Returns true when it is now saved. */
+export function toggleFind(s: State, f: Find): boolean {
+  if (isSaved(s, f.link)) {
+    s.burrow = s.burrow.filter((b) => b.link !== f.link);
+    save(s);
+    return false;
+  }
+  s.burrow.unshift(f);
+  save(s);
+  return true;
 }
 
 /** Call once when a Dig is finished. Only live Digs (today's) move the streak. */

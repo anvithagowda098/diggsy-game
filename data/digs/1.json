@@ -4,83 +4,102 @@
   "dataDate": "2026-12-08",
   "rounds": [
     {
-      "kind": "hol",
-      "prompt": "Which did the internet read more about on Wikipedia yesterday?",
-      "a": {
-        "title": ".xyz",
-        "sub": "Internet top-level domain",
-        "value": 70221,
-        "link": "https://en.wikipedia.org/wiki/.xyz"
-      },
-      "b": {
-        "title": "Grand Theft Auto VI",
-        "sub": "2026 video game",
-        "value": 49811,
-        "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
-      },
-      "unit": "reads",
-      "source": "Wikipedia's most-read articles, worldwide"
-    },
-    {
       "kind": "what",
-      "label": "Who's behind it?",
-      "prompt": "This song is in Apple Music's top 50 right now. Who's behind it?",
-      "title": "“SURREAL”",
+      "label": "Trending",
+      "icon": "crown",
+      "prompt": "What is it?",
+      "title": "Avengers: Doomsday",
       "options": [
-        "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
-        "Kelly Clarkson",
-        "Wham!",
-        "Don Toliver"
+        "2nd-century AD work by Lucian of Samosata",
+        "Macintosh computer turned into a nano aquarium",
+        "1893 United States Supreme Court case",
+        "Upcoming Marvel Studios film"
       ],
       "answer": 3,
-      "extract": "“SURREAL (feat. SAILORR)” by Don Toliver is #17 on Apple Music's most-played songs (US).",
-      "link": "https://music.apple.com/us/album/surreal-feat-sailorr/6842594048?i=6842594072",
-      "source": "Apple Music most-played songs, US"
+      "extract": "Avengers: Doomsday is an upcoming American superhero film based on the Marvel Comics superhero team the Avengers.",
+      "link": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+      "img": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "blur": true
     },
     {
       "kind": "realfake",
-      "prompt": "Is this a real Wikipedia article?",
-      "title": "La Bougie du Sapeur",
+      "label": "Real or cap",
+      "icon": "cap",
+      "prompt": "Real Wikipedia article, or cap?",
+      "title": "Interactive Spin",
       "blurb": "",
-      "real": true,
-      "reveal": "Real. La Bougie du Sapeur is a French satirical newspaper launched in 1980 that is published only on Leap Day, making it the world's least frequently published newspaper.",
-      "link": "https://en.wikipedia.org/wiki/La_Bougie_du_Sapeur",
-      "source": "Wikipedia: Unusual articles"
-    },
-    {
-      "kind": "guess",
-      "label": "Closest guess",
-      "prompt": "Yesterday's peak on Steam: how many people were playing this at the same time?",
-      "title": "PUBG: BATTLEGROUNDS",
-      "answer": 826316,
-      "unit": "players",
-      "link": "https://store.steampowered.com/app/578080/",
-      "source": "Steam's most-played games (official Steam API)"
+      "real": false,
+      "reveal": "Cap. Made up."
     },
     {
       "kind": "hol",
-      "label": "Higher or lower",
-      "prompt": "Both are trending on AniList this week. Which has more fans?",
+      "label": "Theme restaurants",
+      "icon": "compass",
+      "prompt": "Which got more views this month?",
       "a": {
-        "title": "The Apothecary Diaries Season 3",
-        "sub": "Drama, Mystery anime",
-        "value": 121559,
-        "link": "https://anilist.co/anime/195516"
+        "title": "L&L Hawaiian Barbecue",
+        "sub": "Hawaii-themed franchise restaurant chain",
+        "value": 1328,
+        "link": "https://en.wikipedia.org/wiki/L%26L_Hawaiian_Barbecue",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/L_and_L_San_Diego.jpg/500px-L_and_L_San_Diego.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
       },
       "b": {
-        "title": "Overgeared",
-        "sub": "Action, Adventure, Comedy anime",
-        "value": 83710,
-        "link": "https://anilist.co/anime/212888"
+        "title": "Walkabout",
+        "sub": "Chain of Australian-themed nightclubs",
+        "value": 545,
+        "link": "https://en.wikipedia.org/wiki/Walkabout_(pub_chain)",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Walkabout_Chelmsford.jpg/500px-Walkabout_Chelmsford.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
       },
-      "unit": "fans",
-      "source": "AniList trending anime; fans = people with it on their list"
+      "unit": "views"
+    },
+    {
+      "kind": "hol",
+      "label": "Characters",
+      "icon": "star",
+      "prompt": "Who has more fans?",
+      "a": {
+        "title": "Ken Takakura",
+        "sub": "DAN DA DAN",
+        "value": 4735,
+        "link": "https://anilist.co/character/222593",
+        "img": "https://s4.anilist.co/file/anilistcdn/character/large/b222593-qBqUvpodooAI.png"
+      },
+      "b": {
+        "title": "Ram",
+        "sub": "Re:ZERO -Starting Life in Another World-",
+        "value": 4299,
+        "link": "https://anilist.co/character/88576",
+        "img": "https://s4.anilist.co/file/anilistcdn/character/large/b88576-NWkotUiJ3mK3.png"
+      },
+      "unit": "fans"
+    },
+    {
+      "kind": "hol",
+      "label": "Books",
+      "icon": "book",
+      "prompt": "Which book has more readers?",
+      "a": {
+        "title": "Adventures of Huckleberry Finn",
+        "sub": "Mark Twain",
+        "value": 1672,
+        "link": "https://openlibrary.org/works/OL53908W",
+        "img": "https://covers.openlibrary.org/b/id/8157718-L.jpg"
+      },
+      "b": {
+        "title": "Holes",
+        "sub": "Louis Sachar",
+        "value": 2440,
+        "link": "https://openlibrary.org/works/OL116250W",
+        "img": "https://covers.openlibrary.org/b/id/19797-L.jpg"
+      },
+      "unit": "readers"
     }
   ],
   "hole": {
-    "title": "Hans Langseth",
-    "extract": "Hans Nilson Langseth was a Norwegian-American who held the record for the world's longest beard.",
-    "link": "https://en.wikipedia.org/wiki/Hans_Langseth"
+    "title": "A True Story",
+    "extract": "A True Story (Ancient Greek: Ἀληθῆ διηγήματα, Alēthē diēgēmata; Latin: Vera Historia or Latin: Verae Historiae), also translated as True History, is a long novella or short novel written in the second century AD by the Syrian author Lucian of Samosata. The novel is a satire of outlandish tales that had been reported in ancient sources, particularly those that presented fantastic or mythical events as if they were true. It is Lucian's best-known work.",
+    "link": "https://en.wikipedia.org/wiki/A_True_Story",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/William_Strang_spider_battle_in_1894_True_History.svg/500px-William_Strang_spider_battle_in_1894_True_History.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
-  "builtAt": "2026-12-09T06:51:43.481Z"
+  "builtAt": "2026-12-09T12:14:26.602Z"
 }
