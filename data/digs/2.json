@@ -1,0 +1,99 @@
+{
+  "n": 2,
+  "date": "2026-12-10",
+  "dataDate": "2026-12-08",
+  "rounds": [
+    {
+      "kind": "hol",
+      "label": "Trending",
+      "icon": "crown",
+      "prompt": "Which got more reads yesterday?",
+      "a": {
+        "title": "Jack Lowden",
+        "sub": "Scottish actor (born 1990)",
+        "value": 39024,
+        "link": "https://en.wikipedia.org/wiki/Jack_Lowden",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Jack_Lowden_at_the_England_Is_Mine_Q%26A%28Genesis_Cinema%29.jpg/330px-Jack_Lowden_at_the_England_Is_Mine_Q%26A%28Genesis_Cinema%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      "b": {
+        "title": "Avengers: Doomsday",
+        "sub": "Upcoming Marvel Studios film",
+        "value": 105352,
+        "link": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+        "img": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      },
+      "unit": "reads"
+    },
+    {
+      "kind": "realfake",
+      "label": "Real or cap",
+      "icon": "cap",
+      "prompt": "Real Wikipedia article, or cap?",
+      "title": "Cock ale",
+      "blurb": "",
+      "real": true,
+      "reveal": "Real. Cock ale, popular in 17th- and 18th-century England, was an ale whose recipe consisted of normal ale, to which was later added a bag stuffed with a parboiled, skinned and gutted cock, and various fruits and spices.",
+      "link": "https://en.wikipedia.org/wiki/Cock_ale"
+    },
+    {
+      "kind": "guess",
+      "label": "Steam",
+      "icon": "gamepad",
+      "prompt": "How many were playing at once yesterday?",
+      "title": "Deadlock",
+      "answer": 172675,
+      "unit": "players",
+      "link": "https://store.steampowered.com/app/1422450/",
+      "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/aa249c5e8cc8f90941bd1dbdc311773cd1afe065/header.jpg?t=1790716179"
+    },
+    {
+      "kind": "hol",
+      "label": "Anime",
+      "icon": "onigiri",
+      "prompt": "Which has more fans?",
+      "a": {
+        "title": "Fool Night",
+        "sub": "Drama, Psychological, Sci-Fi anime",
+        "value": 53994,
+        "link": "https://anilist.co/anime/213457",
+        "img": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213457-gN5p1GZjK3zi.jpg"
+      },
+      "b": {
+        "title": "So What's Wrong with Getting Reborn as a Goblin?",
+        "sub": "Action, Adventure, Comedy anime",
+        "value": 26734,
+        "link": "https://anilist.co/anime/209219",
+        "img": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209219-3yhKlRx0LX3p.jpg"
+      },
+      "unit": "fans"
+    },
+    {
+      "kind": "hol",
+      "label": "GitHub",
+      "icon": "branch",
+      "prompt": "Which repo has more stars?",
+      "a": {
+        "title": "Piped",
+        "sub": "An alternative privacy-friendly YouTube frontend which is efficient by design.",
+        "value": 10343,
+        "link": "https://github.com/TeamPiped/Piped",
+        "img": "https://avatars.githubusercontent.com/u/74294114?v=4&s=400"
+      },
+      "b": {
+        "title": "FreeTube",
+        "sub": "An Open Source YouTube app for privacy",
+        "value": 22666,
+        "link": "https://github.com/FreeTubeApp/FreeTube",
+        "img": "https://avatars.githubusercontent.com/u/35975737?v=4&s=400"
+      },
+      "unit": "stars"
+    }
+  ],
+  "hole": {
+    "title": "Bicycle infantry",
+    "extract": "Bicycle infantry are infantry soldiers who maneuver on (or, more often, between) battlefields using military bicycles. The term dates from the late 19th century, when the \"safety bicycle\" became popular in Europe, the United States, and Australia. Historically, bicycles lessened the need for horses, fuel and vehicle maintenance.",
+    "link": "https://en.wikipedia.org/wiki/Bicycle_infantry",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bantam_cykel.jpg/500px-Bantam_cykel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-10T04:48:24.557Z"
+}
