@@ -1,56 +1,92 @@
 # Diggsy
 
-The daily dig into what the internet is obsessed with: games, music, anime, memes and Wikipedia's weirdest articles. No login, no database, no server. It costs ₹0 a month to run.
+**You were going to scroll anyway. Brain rot, reversed.**
+
+An endless, WikiTok-random feed of the whole internet: space, physics, weird life, brains, maths, online lore, games, music, stories, words, history, maps, art, plus what the internet is talking about today. Every card explains itself in a few lines and links out. A pop quiz drops in every few swipes. No login, no database, no server. It costs ₹0 a month to run.
 
 Four tabs:
 
-- **Today:** the Daily Dig. Five rounds, the same for everyone, drop around 8 pm IST, then a share card that gives nothing away and one rabbit hole.
-- **Clock it:** "Clock the internet", endless lanes with three lives and a personal best per lane: Gamer brain (Steam and Pokémon), On repeat (chart songs and artists' fan counts), Anime arc (shows and characters), Main character (Wikipedia's most read), Meme lore, Real or cap, Side quest (random Wikipedia categories, GitHub repos and books) and Chaos mode (everything mixed). A score link (`/clock/<lane>/?s=12&n=Sam`) dares a friend to beat it.
-- **Scroll:** a WikiTok-style feed. Full-screen cards of strange real Wikipedia articles, trending pages, memes, anime, games and songs, with a pop quiz every 3 to 7 cards. Each card is drawn from a random pool, with no weighting. Double-tap or the heart saves a card to the Burrow. When the pools run out, it loads random Wikipedia articles straight from Wikipedia's API.
+- **Scroll** (home, `/`): full-screen cards, each drawn from one of about 30 sources at random, with no weighting or ranking. Each card has a kicker (where it's from), a title, a short explanation and link chips (Wikipedia, the newsletter, the video, the museum page). A pop quiz drops in every 3 to 7 cards. Double-tap or the heart saves a card to the Burrow. When the day's cards run out, it loads random Wikipedia articles live.
+- **Daily** (`/daily/`): the Daily Dig. Five questions about what the internet did this week (memes, slang, who everyone looked up, why things trended), each in a different format, the same for everyone. Then a share card that gives nothing away and one rabbit hole.
+- **Endless** (`/clock/`): lanes with three lives and a personal best each: This week online, Weird life, Brain bugs, Online lore, Word nerd, History's weird corners, Map brain and Chaos mode (every genre). Each question picks a format at random first (never the same one twice running), so no lane is all one kind of question. A score link (`/clock/<lane>/?s=12&n=Sam`) dares a friend to beat it.
 - **Burrow:** streak, shields, personal bests and saved finds. All of it stays on the device.
 
-The look is "sticker-brutal": cream paper with a dot grid, thick ink outlines, hard shadows, pastel fills and stamp stickers ("Called it", "Cooked"). There are no emojis: every icon is a custom inline SVG in `src/icons.ts`. Nothing on screen names its data source; each card's own link credits it. First-time visitors get one welcome screen with a single Play button. There's a dark mode, and motion follows the device's reduce-motion setting.
+The look is "sticker-brutal": cream paper with a dot grid, thick ink outlines, hard shadows, pastel fills and stamp stickers. There are no emojis: every icon is a custom inline SVG in `src/icons.ts`. First-time visitors get one welcome screen with a single button. There's a dark mode, and motion follows the device's reduce-motion setting.
 
 ## How it works
 
 ```
 GitHub Actions, daily ~8 pm IST             GitHub Pages (or Cloudflare Pages)
-  npm run dig    → data/digs/<n>.json   →     /                 Today (today's Dig inline in the HTML)
+  npm run dig    → public/feed/*.json   →     /                 Scroll
+                 → public/qs/*.json           /daily/           the Daily Dig (inline in the HTML)
                  → public/pools/*.json        /clock/, /clock/<lane>/
-  npm run build  → dist/                      /scroll/, /burrow/
-                                              /dig/<n>/, /dig/  past Digs, answers in the HTML for search
+                 → data/digs/<n>.json         /burrow/, /scroll/ (old links)
+  npm run build  → dist/                      /dig/<n>/, /dig/  past Digs, answers in the HTML for search
 ```
 
-- **Data builder** (`scripts/build-dig.mts`): makes today's Dig and refreshes the twelve pools behind the endless lanes and the feed. Every answer comes from data, never from AI. Each day draws at random from every source, seeded by the date, so no two days follow the same pattern:
+### The feed (`scripts/feed.mts`)
 
-  | Pool | Source (all free, no keys) | Random each day |
-  |---|---|---|
-  | `games` | Steam's most played | |
-  | `pokemon` | PokéAPI | 40 of 1,025 |
-  | `music` | Apple Music top 100 | 3 countries of 26 (India left out) |
-  | `artists` | Deezer fan counts | the artists charting in those countries |
-  | `anime`, `characters` | AniList | trending plus random pages |
-  | `wiki` | Wikipedia's most read, last 7 days | |
-  | `topics` | Wikipedia categories (cryptids, energy drinks, isekai...) | 8 of 61 |
-  | `oddities` | Wikipedia's Unusual articles, plus made-up titles | 360 of ~3,500 |
-  | `repos` | GitHub search | 3 topics of 30 |
-  | `books` | Open Library reader counts | 3 shelves of 22 |
-  | `memes` | Wikipedia's "Internet memes introduced in..." | rebuilt weekly |
-- **Page builder** (`scripts/pages.mts`): writes every tab as its own HTML page, so links and refreshes work, plus the home-screen ticker.
-- **The game** (`src/`): plain TypeScript, no framework, about 17 KB of code and 7 KB of styles after compression, plus the Bricolage Grotesque font (self-hosted). `today.ts`, `clock.ts`, `scroll.ts` and `burrow.ts` are the tabs; `app.ts` routes between them without reloading.
-- **Player data** (streak, shields, bests, saved finds, optional name): stays in the player's browser (`localStorage`).
+All sources are official, free and keyless. Each day draws from them at random, seeded by the date.
 
-### The five rounds
+| Feed | Source |
+|---|---|
+| `trends` | Google Trends daily searches (5 random countries), Bluesky trending topics (politics left out), Mastodon trending links |
+| `pulse` | Internet-culture newsletters and sites: Garbage Day, Embedded, Today in Tabs, Know Your Meme, 404 Media, Platformer, Rest of World, The Verge, Polygon, Kotaku, Pitchfork and more |
+| `reads` | ~40 science, ideas and history feeds: Quanta, Nautilus, Atlas Obscura, Public Domain Review, Aeon, Psyche, The Pudding, Our World in Data, Construction Physics, Works in Progress, xkcd... (26 a day) |
+| `hn` | Hacker News front page, with each link's own description |
+| `watch` | YouTube channel feeds of ~35 explainers: Veritasium, Kurzgesagt, 3Blue1Brown, Tom Scott, Technology Connections, Adam Neely, NativLang... (22 a day) |
+| `facts` | Wikipedia's "Did you know" hooks: today's and two random archive months |
+| `myths` | Wikipedia's lists of common misconceptions |
+| `today` | On this day (Wikimedia feed) |
+| `words` | Wikipedia's lists of English words by origin, plus word categories |
+| `art` | Cleveland Museum of Art open access (CC0): random works with their "did you know" notes |
+| `space` ... `weird` | 12 genres of Wikipedia categories (black holes, extremophiles, cognitive biases, esoteric programming languages, phantom islands, cryptids...), 3 to 5 random categories each a day |
 
-There's no fixed lineup. The date's seed shuffles fifteen kinds of round and the Dig takes the first five that work, one per source and at most three higher-or-lowers: Wikipedia reads, "What is it?", a song from a random country's chart, real or cap, Steam players (guess or higher-or-lower), anime fans, character fans, artist fans, Pokémon height (guess or higher-or-lower), GitHub stars, book readers, meme views, and a random Wikipedia category. The real-or-cap fake is written by AI if `GROQ_API_KEY` is set; otherwise two real titles swap a word. If a source is down, the Dig simply draws a different round.
+Reddit, X and Instagram have no free open feed, so their trends arrive through the newsletters that cover them. The culture pools in `public/pools/` (Steam, AniList, Apple Music charts from 3 random countries, GitHub, memes, Wikipedia's most read and Unusual articles) are mixed into the feed too.
 
-The content is global internet culture, not one country. The builder leaves out:
+### The questions (`scripts/quiz.mts`)
 
-- adult content, tragedies, crime and people who have just died
-- politics, religion and current wars
-- country-specific film, TV and celebrity news (for example Indian film and TV), which tops Wikipedia's charts but doesn't travel
-- Steam tools that aren't games (for example Wallpaper Engine)
-- emoji, and text in scripts most players can't read
+Every answer key is computed from data, never written by AI:
+
+| Format | Data |
+|---|---|
+| Which is bigger | Wikidata (rivers, mountains, countries' area and population, islands, moons and planets, the density of well-known metals); exact arithmetic for maths (2¹⁰ vs 10³, 10! vs 2²²...) |
+| Which came first | Wikidata release and founding dates (games, programming languages, websites, companies, books, films) |
+| What links these three | three pages from one Wikipedia category; wrong answers are categories none of the three belong to |
+| Word origins | Wikipedia's word-origin lists (words on more than one list are left out; only words people actually read about) |
+| Phobias | Wikipedia's list of phobias |
+| Spot the real one | a "Did you know" fact next to a copy with one number changed |
+| Myth or fact | a misconception from Wikipedia's lists, reworded by `openai/gpt-oss-120b` and checked blind by `qwen/qwen3.8-27b`; anything that fails is dropped. Only runs when `GROQ_API_KEY` is set |
+| Whose flag, Capitals, Money talk | Wikidata: current sovereign states' flags, capitals and currencies (countries with two capitals or two currencies are left out) |
+| Where in the world | Wikidata landmarks (castles, temples, bridges, towers, waterfalls...) with a photo; pick the country |
+| Who made it | Wikidata video games and their one developer |
+| When did this happen | Wikipedia's On this day events, with four years to pick from |
+| Guess the year | Wikidata dates (Daily Dig only, when trends run thin) |
+
+Wikidata answers are cached in `data/wikidata.json` for a week; a query that times out keeps last week's rows. Disputed dates (when an element was "discovered", when the bicycle was "invented") are left out on purpose.
+
+### This week online (`scripts/trends.mts`)
+
+The Daily Dig and the "This week online" lane. All sources are free and keyless:
+
+- Wikipedia's "Internet memes introduced in" this year and last (6-7, aura farming, Italian brainrot, Clanker...), ranked by how much they were read in the last 30 days
+- Wikipedia's most read articles of the last 7 days: who and what everyone looked up
+- Google Trends daily searches (6 English-speaking countries) with the news story behind each, Bluesky's trending topics with their summaries
+- Know Your Meme, Dexerto and Tubefilter headlines
+
+| Format | Answer comes from |
+|---|---|
+| What it means | the meme's own Wikipedia definition; wrong answers are other memes' definitions |
+| Where it blew up | the platform the meme's article names first (TikTok, Roblox, Twitch...); wrong answers are platforms the article never mentions |
+| Name the meme | the meme's picture |
+| Who's this | a photo of someone everyone looked up this week; wrong answers are other trending people in the same line of work |
+| What is it | the Wikipedia short description of a trending film, show, game or song |
+| Why it's trending | the news story Google or Bluesky attached to the trend; wrong answers are other trends' stories with their names hidden |
+| Fill the headline | a Know Your Meme, Dexerto or Tubefilter headline with a trending name blanked out |
+
+The Daily takes five of these, each a different format and about a different thing. If a week is thin, the rest come from the other genres. TikTok, Instagram and X have no open feed; their trends arrive through these outlets.
+
+The builder leaves out adult content, tragedies, crime, politics, religion, current wars, sports results, country-specific celebrity news, emoji, and text in scripts most players can't read.
 
 ### On the player's device
 
@@ -58,13 +94,13 @@ The content is global internet culture, not one country. The builder leaves out:
 - **Shields:** one is earned for every 7 days in a row, up to 2. A shield covers one missed day.
 - **Burrow:** keeps every rabbit hole the player opened and every card they saved from the feed.
 - **Personal bests:** one per endless lane.
-- **Share link:** `?b=<dig>.<right/wrong bits>.<streak>.<name>`. A friend who opens it sees "Can you beat 4/5?". After they play, they see who won.
+- **Share link:** `/daily/?b=<dig>.<right/wrong bits>.<streak>.<name>`. A friend who opens it sees "Can you beat 4/5?". After they play, they see who won.
 
 ## Run it locally
 
 ```powershell
 npm install
-npm run dig        # builds today's Dig into data/digs/
+npm run dig        # builds the feed, questions, pools and today's Dig (about 8 minutes)
 npm run dev        # http://localhost:5173
 ```
 
@@ -73,7 +109,8 @@ Other commands:
 - `npm run dig -- --date 2026-12-09`: build a given day.
 - `npm run dig -- --force`: rebuild a day that already exists.
 - `npm run dig -- --dry`: print the Dig without saving it.
-- `npm run dig -- --pools-only`: refresh the endless-lane and feed pools only.
+- `npm run dig -- --pools-only`: refresh the feed, questions and pools; leave the Dig alone.
+- `node scripts/try-feed.mts`: build only the feed and the questions.
 - `npm run dig -- --fresh-memes`: rebuild the meme pool now instead of weekly.
 - `npm run build`: build the site into `dist/`.
 - `npm run preview`: serve `dist/` locally.

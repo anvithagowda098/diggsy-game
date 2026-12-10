@@ -539,3 +539,93 @@ body.feed-mode .answers { display: none; }
 .note-pill { margin: 0 8px 10px 0; background: var(--mint); color: var(--on); }
 .banner.contain { aspect-ratio: 16 / 10; background: color-mix(in srgb, var(--yellow) 35%, var(--card)); }
 .banner.contain img { object-fit: contain; padding: 8px; }
+
+/* ---------- Scroll: explained cards with links ---------- */
+.polaroid { width: min(82%, 340px, 40dvh); }
+.polaroid.short { width: min(60%, 250px, 27dvh); padding-bottom: 20px; }
+.slide-title-long { font-size: clamp(21px, 6.2vw, 28px); line-height: 1.12; letter-spacing: -0.015em; }
+.slide-title-big { font-size: clamp(32px, 9.6vw, 46px); }
+.slide-title-big.slide-title-long { font-size: clamp(24px, 7.2vw, 34px); }
+.slide-text { -webkit-line-clamp: 6; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-right: 60px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 12px 7px; border: 2px solid #17130f; border-radius: 999px;
+  background: #fffdf6; color: #17130f; font: 800 14px/1.1 var(--display); text-decoration: none; box-shadow: 3px 3px 0 #17130f;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chip .ico { width: 14px; height: 14px; stroke-width: 2.8; }
+.chip:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* ---------- questions ---------- */
+.quiz { display: grid; gap: 14px; }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.clues li {
+  padding: 12px 16px; border: var(--bw) solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: var(--sh-s);
+  font: 800 21px/1.15 var(--display); letter-spacing: -0.01em; overflow-wrap: anywhere;
+}
+.clues li:nth-child(2) { rotate: 0.6deg; }
+.clues li:nth-child(3) { rotate: -0.5deg; }
+.clue {
+  padding: 18px 18px 20px; border: var(--bw) solid var(--line); border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: var(--sh);
+  font: 800 clamp(30px, 9vw, 40px)/1.05 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; text-align: center;
+}
+.clue-long { font-size: clamp(19px, 5.4vw, 23px); line-height: 1.25; text-align: left; letter-spacing: -0.005em; }
+.opts-two { grid-template-columns: 1fr 1fr; }
+.opts-two .opt { justify-content: center; font-size: 19px; }
+.opts-long .opt { align-items: flex-start; text-align: left; font: 700 16px/1.35 var(--body, inherit); }
+.opts-long .opt .k { margin-top: 1px; }
+.slide .clues li, .slide .clue, .slide .opt { border-color: #17130f; box-shadow: 3px 3px 0 #17130f; }
+.slide .clues li { font-size: 18px; padding: 9px 14px; }
+.slide .clue { font-size: clamp(24px, 7vw, 32px); }
+.slide .clue-long { font-size: 18px; }
+.slide .hl .pic { min-height: 132px; border-color: #17130f; box-shadow: 4px 4px 0 #17130f; }
+.slide .hl .pic-body { min-height: 132px; padding: 12px 14px; }
+.slide .hl .pic-title { font-size: 20px; }
+.slide .hl .pic-value { font-size: 22px; }
+.slide .opts-long .opt { font-size: 15px; padding-top: 10px; padding-bottom: 10px; }
+.slide-quiz .slide-title { margin: 4px 0 12px; font-size: clamp(26px, 7.6vw, 36px); }
+.slide-quiz .verdict { margin-top: 12px; }
+.slide-quiz .verdict p:not(.verdict-title) { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- welcome and Daily ---------- */
+.welcome-sub { display: block; margin-top: 10px; font-size: 0.62em; color: var(--pink-ink, var(--ink)); opacity: 0.75; letter-spacing: -0.01em; }
+.welcome h1 { max-width: 14ch; }
+.genre-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.genre-row .pill { font-size: 13px; padding: 4px 10px; background: #fffdf6; color: #17130f; border-color: #17130f; }
+.genre-row .pill .ico { width: 16px; height: 16px; }
+.i-planet, .i-sigma { --accent: var(--yellow); }
+.i-atom, .i-hourglass { --accent: var(--lilac); }
+.i-leaf { --accent: var(--lime); }
+.i-brain { --accent: var(--pink); }
+.i-chip, .i-map { --accent: var(--mint); }
+.i-eye { --accent: var(--blue); }
+.sticker .ico { --accent: #fffdf6; }
+/* In the feed's short duo cards the stamp sits bottom-right, beside the revealed number, clear of the title. */
+.slide .hl .pic .stamp { top: auto; left: auto; bottom: 12px; right: 12px; font-size: 20px; padding: 5px 10px; }
+.clue-word { font-size: clamp(20px, 6.2vw, 30px); }
+.slide .clue-word { font-size: clamp(19px, 5.8vw, 26px); }
+/* The three clues are stickers, not rows, so they never look like answers. */
+.clues { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin-bottom: 4px; }
+.clues li, .slide .clues li {
+  max-width: 100%; padding: 8px 16px 9px; border-radius: 999px; border-color: #17130f; background: #fffdf6; color: #17130f;
+  box-shadow: 3px 3px 0 #17130f; font-size: 19px; text-align: center;
+}
+.clues li:nth-child(1) { rotate: -1.5deg; }
+.clues li:nth-child(2) { rotate: 1.2deg; }
+.clues li:nth-child(3) { rotate: -0.6deg; }
+
+/* ---------- question pictures: a face, a flag, a meme, a landmark ---------- */
+.quiz-pic {
+  margin: 0 auto 4px; width: min(100%, 300px); padding: 8px 8px 22px; background: #fffdf6; border: var(--bw) solid #17130f; border-radius: 6px;
+  box-shadow: 5px 5px 0 #17130f; rotate: -1.5deg;
+}
+.quiz-pic img { display: block; width: 100%; max-height: 34dvh; object-fit: cover; border: 2px solid #17130f; background: #eee6d6; }
+.quiz-flag { width: min(100%, 240px); padding-bottom: 8px; rotate: 1deg; }
+.quiz-flag img { object-fit: contain; max-height: 22dvh; border: 1px solid #17130f; background: #fffdf6; }
+.quiz-pic.noimg { display: none; }
+.slide .quiz-pic { width: min(100%, 230px); }
+.slide .quiz-pic img { max-height: 24dvh; }
+/* A fixed frame, so the question doesn't jump when the picture arrives; faces crop from the top. */
+.quiz-pic img { aspect-ratio: 4 / 3; }
+.quiz-pic-who img, .quiz-pic-memepic img { aspect-ratio: 1; object-position: 50% 22%; }
+.quiz-flag img { aspect-ratio: 3 / 2; }

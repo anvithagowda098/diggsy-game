@@ -1,4 +1,4 @@
-// Today: the welcome screen, the home screen and the Daily Dig (five rounds, same for everyone).
+// Daily: the Daily Dig (five questions, same for everyone), its result and sharing.
 
 import { ROUND_NAMES, type Card, type Dig, type Round } from "./types.ts";
 import { boot, cleanName, mount, nav, setFocusMode, state, topbar } from "./app.ts";
@@ -6,6 +6,8 @@ import { BASE, W_WORDS, boom, buzz, countUp, exact, fmt, h, nice, pic, rand, sha
 import { currentStreak, finish, save, type Play } from "./store.ts";
 import { track } from "./track.ts";
 import { LANES } from "./lanes.ts";
+import { FORMAT, GENRE } from "./genres.ts";
+import { quizAnswer, quizBody } from "./quizui.ts";
 import { laneTile } from "./clock.ts";
 import { badge, icon, type IconName } from "./icons.ts";
 import { dock, nextButton, optButton, picCard, rfButtons, subject, verdict } from "./widgets.ts";
@@ -15,9 +17,11 @@ let dig: Dig;
 let live = true;
 
 const squares = (right: boolean[]) => right.map((r) => (r ? "🟩" : "⬜")).join("");
-const digUrl = (n: number) => (n === boot.latest ? BASE : `${BASE}dig/${n}/`);
+const digUrl = (n: number) => (n === boot.latest ? `${BASE}daily/` : `${BASE}dig/${n}/`);
 const playFor = (n: number): Play => (state.plays[n] ??= { picks: [], right: [], points: [], done: false });
-const art = (r: Round): IconName => (r.icon as IconName) || (r.kind === "realfake" ? "cap" : r.kind === "guess" ? "bolt" : "crown");
+const art = (r: Round): IconName => (r.kind === "quiz" ? GENRE[r.q.g].icon : (r.icon as IconName) || (r.kind === "realfake" ? "cap" : r.kind === "guess" ? "clock" : "crown"));
+const label = (r: Round) => (r.kind === "quiz" ? `${GENRE[r.q.g].name} · ${FORMAT[r.q.f]}` : r.label || ROUND_NAMES[r.kind]);
+const prompt = (r: Round) => (r.kind === "quiz" ? r.q.prompt : r.prompt);
 
 // ---------- the friend who sent the link ----------
 
@@ -34,8 +38,6 @@ const friendScore = (f: Friend) => `${f.right.filter(Boolean).length}/${f.right.
 
 // ---------- entry ----------
 
-const firstVisit = () => !state.intro && !Object.keys(state.plays).length && !state.runs && !state.burrow.length;
-
 export function todayView(which: "today" | "archive") {
   dig = which === "archive" && boot.dig ? boot.dig : boot.today;
   live = dig.n === boot.latest;
@@ -43,57 +45,12 @@ export function todayView(which: "today" | "archive") {
   if (play?.done) renderResult();
   else if (play && play.picks.length) renderRound(play.picks.length);
   else if (friend) renderLanding(friend);
-  else if (which === "today" && firstVisit()) renderWelcome();
   else renderHome();
 }
 
 export function listView() {
   setFocusMode(false);
-  mount(h("section", { class: "enter" }, topbar(), h("h1", { tabindex: "-1", text: "Past Digs", style: "font-size:40px;margin:10px 0 16px" }), nav(BASE, { class: "btn f-lime" }, "Play today's Dig", icon("play"))));
-}
-
-// ---------- welcome: one screen, one button ----------
-
-function renderWelcome() {
-  setFocusMode(true);
-  const begin = (then: () => void) => {
-    state.intro = true;
-    save(state);
-    then();
-  };
-  const float = (name: IconName, cls: string) => badge(name, `float ${cls}`);
-  mount(
-    h(
-      "section",
-      { class: "welcome" },
-      h(
-        "div",
-        { class: "welcome-art", "aria-hidden": "true" },
-        float("gamepad", "w1 f-lime"),
-        float("vinyl", "w2 f-pink"),
-        float("onigiri", "w3 f-orange"),
-        float("cap", "w4 f-lilac"),
-        float("shades", "w5 f-mint"),
-        float("crown", "w6 f-blue"),
-        h("span", { class: "welcome-word" }, "diggsy", icon("spade", "logo-mark")),
-      ),
-      h("h1", { tabindex: "-1", text: "The internet, as a game." }),
-      h(
-        "button",
-        {
-          class: "btn btn-ink btn-xl",
-          onClick: () =>
-            begin(() => {
-              track("welcome-play");
-              start();
-            }),
-        },
-        "Play",
-        icon("play"),
-      ),
-      h("a", { class: "link welcome-skip", href: `${BASE}scroll/`, "data-nav": "", onClick: () => begin(() => track("welcome-scroll")) }, "or just scroll"),
-    ),
-  );
+  mount(h("section", { class: "enter" }, topbar(), h("h1", { tabindex: "-1", text: "Past Digs", style: "font-size:40px;margin:10px 0 16px" }), nav(`${BASE}daily/`, { class: "btn f-lime" }, "Play today's Dig", icon("play"))));
 }
 
 // ---------- home ----------
@@ -103,7 +60,7 @@ function ticker() {
   const item = (t: { i: string; t: string }, hidden: boolean) => h("span", { "aria-hidden": hidden ? "true" : null }, icon(t.i as IconName), t.t);
   return h(
     "div",
-    { class: "ticker", role: "marquee", "aria-label": "Yesterday on the internet" },
+    { class: "ticker", role: "marquee", "aria-label": "Today on the internet" },
     h("div", { class: "ticker-track" }, ...boot.ticker.map((t) => item(t, false)), ...boot.ticker.map((t) => item(t, true))),
   );
 }
@@ -120,6 +77,9 @@ function renderHome() {
   setFocusMode(false);
   const s = currentStreak(state, boot.latest);
   const play = state.plays[dig.n];
+  // What kinds of question today: "What it means", "Who's this", "Name the meme"...
+  const kinds = dig.rounds.flatMap((r) => (r.kind === "quiz" ? [{ label: FORMAT[r.q.f], g: r.q.g }] : []));
+  const today = kinds.filter((k, i) => kinds.findIndex((x) => x.label === k.label) === i);
   mount(
     h(
       "section",
@@ -130,7 +90,8 @@ function renderHome() {
         "div",
         { class: "daily f-yellow" },
         h("span", { class: "sticker", text: live ? `Daily Dig #${dig.n}` : `Dig #${dig.n} · ${nice(dig.date)}` }),
-        h("h1", { tabindex: "-1", text: live ? "What was the internet into yesterday?" : `The internet on ${nice(dig.dataDate)}` }),
+        h("h1", { tabindex: "-1", text: live ? "What the internet did this week, in five questions." : `Dig #${dig.n}` }),
+        today.length ? h("div", { class: "genre-row", "aria-label": "Today's questions" }, ...today.map((k) => h("span", { class: "pill" }, icon(GENRE[k.g].icon), k.label))) : null,
         dots(play, dig.rounds.length),
         h("button", { class: "btn btn-ink", onClick: start }, live ? "Play" : `Play #${dig.n}`, icon("play")),
       ),
@@ -140,22 +101,10 @@ function renderHome() {
         h("span", { class: "pill", "aria-label": `${s} day streak` }, icon("flame"), `${s} day streak`),
         state.shields ? h("span", { class: "pill", "aria-label": `${state.shields} streak shields` }, icon("shield"), String(state.shields)) : null,
       ),
-      !live && h("p", { class: "center", style: "margin-top:16px" }, nav(BASE, { class: "link", text: "Today's Dig" })),
-      h("div", { class: "sec" }, h("h2", { text: "Clock the internet" })),
+      !live && h("p", { class: "center", style: "margin-top:16px" }, nav(`${BASE}daily/`, { class: "link", text: "Today's Dig" })),
+      h("div", { class: "sec" }, h("h2", { text: "Endless" })),
       h("div", { class: "lanes" }, ...LANES.map(laneTile)),
-      h("div", { class: "sec" }, h("h2", { text: "Doomscroll, but smart" })),
-      scrollPromo(),
     ),
-  );
-}
-
-export function scrollPromo() {
-  return nav(
-    `${BASE}scroll/`,
-    { class: "promo f-lilac" },
-    h("div", { class: "stackpics", "aria-hidden": "true" }, badge("compass"), badge("cap"), badge("star")),
-    h("h2", { text: "Scroll the weird web" }),
-    h("span", { class: "btn f-card" }, "Start", icon("down")),
   );
 }
 
@@ -231,9 +180,15 @@ function score(r: Round, pick: number): { right: boolean; points: number } {
       return { right, points: right ? POINTS : 0 };
     }
     case "guess": {
+      if (r.year) {
+        const years = Math.abs(pick - r.answer);
+        return { right: years <= 3, points: Math.round(POINTS * Math.max(0, 1 - years / 40)) };
+      }
       const off = Math.abs(pick - r.answer) / r.answer;
       return { right: off <= 0.25, points: Math.round(POINTS * Math.max(0, 1 - off)) };
     }
+    case "quiz":
+      return { right: pick === r.q.answer, points: pick === r.q.answer ? POINTS : 0 };
   }
 }
 
@@ -286,6 +241,9 @@ function renderRound(i: number, revealed = false) {
     body.append(subject(r.title, r.blurb || null));
     body.append(rfButtons(revealed, r.real, pick, (k) => answer(i, k)));
     if (revealed) feedback = verdict(right, play.points[i], r.reveal, r.link, r.real ? r.img : undefined);
+  } else if (r.kind === "quiz") {
+    body.append(quizBody(r.q, revealed, pick, (k) => answer(i, k)));
+    if (revealed) feedback = verdict(right, play.points[i], r.q.why, r.q.link, r.q.img);
   } else {
     const box = subject(r.title, null);
     // Steam headers are wide; anything else (Pokémon art, covers) is shown whole.
@@ -293,7 +251,7 @@ function renderRound(i: number, revealed = false) {
     if (banner) box.prepend(banner);
     body.append(box);
     if (!revealed) {
-      const input = h("input", { id: "guess", class: "input", type: "number", inputmode: "numeric", min: "0", step: "1", placeholder: "Your guess", required: true }) as HTMLInputElement;
+      const input = h("input", { id: "guess", class: "input", type: "number", inputmode: "numeric", min: "0", step: "1", placeholder: r.year ? "Year" : "Your guess", required: true }) as HTMLInputElement;
       body.append(
         h(
           "form",
@@ -313,14 +271,19 @@ function renderRound(i: number, revealed = false) {
       );
     } else {
       const g = pick ?? 0;
-      const off = Math.round((Math.abs(g - r.answer) / r.answer) * 100);
-      feedback = verdict(right, play.points[i], `${exact(r.answer)} ${r.unit}. You said ${exact(g)}, ${off}% off.`, r.link);
+      if (r.year) {
+        const years = Math.abs(g - r.answer);
+        feedback = verdict(right, play.points[i], `${r.why || `${r.title}: ${r.answer}.`} You said ${g}${years ? `, ${years} year${years === 1 ? "" : "s"} off` : ", spot on"}.`, r.link);
+      } else {
+        const off = Math.round((Math.abs(g - r.answer) / r.answer) * 100);
+        feedback = verdict(right, play.points[i], `${exact(r.answer)} ${r.unit}. You said ${exact(g)}, ${off}% off.`, r.link);
+      }
     }
   }
 
   const last = i === dig.rounds.length - 1;
   const next = revealed ? nextButton(last ? "See your score" : "Next", () => renderRound(i + 1), last) : null;
-  const heading = h("h2", { class: "prompt", tabindex: "-1", text: r.prompt });
+  const heading = h("h2", { class: "prompt", tabindex: "-1", text: prompt(r) });
   const screen = h(
     "section",
     { class: `${revealed ? "" : "enter"} ${next ? "has-dock" : ""}` },
@@ -334,7 +297,7 @@ function renderRound(i: number, revealed = false) {
         ...dig.rounds.map((_, k) => h("span", { class: `seg ${k < play.right.length ? (play.right[k] ? "ok" : "no") : k === i ? "now" : ""}` })),
       ),
     ),
-    h("div", { class: "label-row" }, h("span", { class: "sticker" }, icon(art(r)), r.label || ROUND_NAMES[r.kind])),
+    h("div", { class: "label-row" }, h("span", { class: `sticker ${r.kind === "quiz" ? `f-${GENRE[r.q.g].color}` : ""}` }, icon(art(r)), label(r))),
     heading,
     body,
     feedback,
@@ -374,7 +337,7 @@ function shareText() {
   return [`Diggsy #${dig.n} · ${got}/${play.right.length}${streak > 1 ? ` · ${streak}-day streak` : ""}`, squares(play.right), `Can you beat me? ${shareLink()}`].join("\n");
 }
 
-const HYPE = ["Humbling.", "Humbling.", "Warming up.", "Solid dig.", "Big brain.", "Perfect. Chronically online (compliment)."];
+const HYPE = ["Humbling.", "Humbling.", "Warming up.", "Solid dig.", "Big brain.", "Perfect. Brain fully un-rotted."];
 
 function renderResult(news?: { usedShield: boolean; newShield: boolean }) {
   setFocusMode(false);
@@ -472,7 +435,7 @@ function renderResult(news?: { usedShield: boolean; newShield: boolean }) {
       h("div", { class: "lanes" }, laneTile(LANES[LANES.length - 1]), ...LANES.slice(0, -1).sort(() => Math.random() - 0.5).slice(0, 2).map(laneTile)),
       h("div", { class: "sec" }, h("h2", { text: "Rabbit hole" })),
       holeCard(),
-      live ? h("p", { class: "next-drop", text: nextDropText(), "data-next": "" }) : h("div", { style: "margin-top:16px" }, nav(BASE, { class: "btn", text: "Today's Dig" })),
+      live ? h("p", { class: "next-drop", text: nextDropText(), "data-next": "" }) : h("div", { style: "margin-top:16px" }, nav(`${BASE}daily/`, { class: "btn", text: "Today's Dig" })),
       h("details", { class: "card" }, h("summary", { text: "Answers" }), recap),
     ),
   );
@@ -490,7 +453,9 @@ function recapLine(r: Round) {
     case "realfake":
       return `“${r.title}” was ${r.real ? "real" : "cap"}`;
     case "guess":
-      return `${r.title}: ${fmt(r.answer)} ${r.unit}`;
+      return r.year ? `${r.title}: ${r.answer}` : `${r.title}: ${fmt(r.answer)} ${r.unit}`;
+    case "quiz":
+      return quizAnswer(r.q);
   }
 }
 

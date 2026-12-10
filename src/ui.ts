@@ -50,7 +50,7 @@ export function pic(src: string | undefined, alt = "", cls = ""): HTMLImageEleme
   if (!src) return null;
   const el = h("img", { src, alt, class: cls || null, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" }) as HTMLImageElement;
   el.addEventListener("error", () => {
-    const box = el.closest(".pic, .polaroid, .art, .banner, .saved-card, .hole");
+    const box = el.closest(".pic, .polaroid, .art, .banner, .saved-card, .hole, .quiz-pic");
     el.remove();
     box?.classList.add("noimg");
   });

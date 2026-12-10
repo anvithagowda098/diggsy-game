@@ -1,5 +1,6 @@
 // The shapes the build script writes and the page plays.
-// Every answer comes from data. AI only ever writes a fake title in "Real or cap".
+// Every answer key is computed from data (Wikidata, Wikipedia, word lists, arithmetic).
+// AI only rewords: a myth into a claim, a fake title in "Real or cap".
 // `label` is the short context on a round's sticker; `icon` is its picture.
 
 export type Card = { title: string; sub: string; value: number; link: string; img?: string };
@@ -10,7 +11,8 @@ export type Round =
   | (Base & { kind: "hol"; a: Card; b: Card; unit: string })
   | (Base & { kind: "what"; title: string; options: string[]; answer: number; extract: string; link: string; img?: string; blur?: boolean })
   | (Base & { kind: "realfake"; title: string; blurb: string; real: boolean; reveal: string; link?: string; img?: string })
-  | (Base & { kind: "guess"; title: string; answer: number; unit: string; link: string; img?: string });
+  | (Base & { kind: "guess"; title: string; answer: number; unit: string; link: string; img?: string; year?: boolean; why?: string })
+  | { kind: "quiz"; q: Quiz; label?: string; icon?: string };
 
 export type Hole = { title: string; extract: string; link: string; img?: string };
 
@@ -28,7 +30,55 @@ export const ROUND_NAMES: Record<Round["kind"], string> = {
   what: "What is it?",
   realfake: "Real or cap",
   guess: "Closest guess",
+  quiz: "Quiz",
 };
+
+// ---------- questions (the Daily Dig, the endless lanes and pop quizzes in Scroll) ----------
+
+export type Genre = "trending" | "space" | "physics" | "life" | "brain" | "maths" | "tech" | "games" | "words" | "history" | "maps";
+export const GENRES: Genre[] = ["trending", "space", "physics", "life", "brain", "maths", "tech", "games", "words", "history", "maps"];
+
+/**
+ * bigger / first: two things, one wins on a number (shown on reveal as `v`).
+ * link: what joins the clues. origin: which language gave English a word.
+ * phobia: what a phobia is the fear of. spot: which of two statements is true.
+ * myth: myth or fact.
+ */
+export type Format =
+  | "bigger" | "first" | "link" | "origin" | "phobia" | "spot" | "myth"
+  // this week on the internet
+  | "means" | "where" | "memepic" | "who" | "whatis" | "why" | "blank"
+  // the lanes
+  | "flag" | "capital" | "landmark" | "currency" | "maker" | "when";
+export type Opt = { t: string; sub?: string; img?: string; v?: string };
+export type Quiz = {
+  f: Format;
+  g: Genre;
+  prompt: string;
+  clue?: string; // the thing being asked about (a word, a statement)
+  clues?: string[]; // several things (What links these?)
+  opts: Opt[];
+  answer: number;
+  why: string; // one line, shown on reveal
+  link: string; // dig deeper
+  img?: string; // shown with the answer
+  pic?: string; // shown with the question (a flag, a face, a meme)
+};
+export type QuizSet = { id: Genre; builtAt: string; qs: Quiz[] };
+
+/** A year (or closest number) to guess. Only the Daily Dig uses these. */
+export type Estimate = { g: Genre; prompt: string; title: string; answer: number; unit: string; year?: boolean; why: string; link: string; img?: string };
+
+// ---------- the Scroll feed ----------
+
+export type Link = { t: string; u: string };
+/** One card: a kicker (where it's from), a title, an explanation and where to read more. */
+export type Post = { k: string; title: string; text: string; links: Link[]; img?: string; sub?: string; icon?: string };
+export type FeedId =
+  | "trends" | "pulse" | "hn" | "reads" | "watch" | "facts" | "myths" | "today" | "words" | "art"
+  | "space" | "physics" | "life" | "brain" | "maths" | "tech" | "games" | "music" | "stories" | "history" | "maps" | "weird";
+export const FEED_IDS: FeedId[] = ["trends", "pulse", "hn", "reads", "watch", "facts", "myths", "today", "words", "art", "space", "physics", "life", "brain", "maths", "tech", "games", "music", "stories", "history", "maps", "weird"];
+export type Feed = { id: FeedId; builtAt: string; posts: Post[] };
 
 // ---------- pools (endless lanes and the Scroll feed) ----------
 
@@ -44,4 +94,4 @@ export type Item = { title: string; sub: string; value: number; link: string; im
 
 export type Pool = { id: PoolId; builtAt: string; items: Item[] };
 
-export type LaneId = "games" | "music" | "anime" | "wiki" | "memes" | "oddities" | "side";
+export type LaneId = Genre;

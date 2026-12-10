@@ -43,6 +43,16 @@ const P = {
   branch: `<circle class="a" cx="6.5" cy="5.5" r="2.3"/><circle class="a" cx="6.5" cy="18.5" r="2.3"/><circle class="a" cx="17.5" cy="7.5" r="2.3"/><path d="M6.5 7.8v8.4M17.5 9.8c0 4.3-5.4 3.1-10 6.5"/>`,
   book: `<path class="a" d="M4.5 5.5c2.5-1.3 5-1.3 7.5 0v14c-2.5-1.3-5-1.3-7.5 0v-14Z"/><path d="M12 5.5c2.5-1.3 5-1.3 7.5 0v14c-2.5-1.3-5-1.3-7.5 0"/>`,
   compass: `<circle cx="12" cy="12" r="9"/><path class="a" d="M16 8 13.4 13.4 8 16l2.6-5.4L16 8Z"/>`,
+  // genres
+  planet: `<circle class="a" cx="12" cy="12" r="5.6"/><path d="M6.1 13.9C3.4 15.6 2 17.2 2.6 18.1c.9 1.5 6.2-.3 11.6-4.1s9-8.2 8.1-9.7c-.5-.9-2.6-.6-5.3.6"/>`,
+  atom: `<ellipse cx="12" cy="12" rx="9.6" ry="3.7"/><ellipse cx="12" cy="12" rx="9.6" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.6" ry="3.7" transform="rotate(-60 12 12)"/><circle class="a" cx="12" cy="12" r="2.3"/>`,
+  leaf: `<path class="a" d="M4.5 19.5C4.5 10 10 4.5 19.5 4.5 19.5 14 14 19.5 4.5 19.5Z"/><path d="M4.5 19.5 13.5 10.5M9.5 14.5h3.6M12.4 11.6V8.2"/>`,
+  brain: `<path class="a" d="M12 5.4a3.4 3.4 0 0 0-6.3 1.2 3.4 3.4 0 0 0-1.8 5.9 3.5 3.5 0 0 0 3.3 5.4A3 3 0 0 0 12 19.6Z"/><path class="a" d="M12 5.4a3.4 3.4 0 0 1 6.3 1.2 3.4 3.4 0 0 1 1.8 5.9 3.5 3.5 0 0 1-3.3 5.4A3 3 0 0 1 12 19.6Z"/><path d="M8.2 10.4c1.1.3 1.9 1.1 2.3 2.2M15.8 10.4c-1.1.3-1.9 1.1-2.3 2.2"/>`,
+  sigma: `<rect class="a" x="3.5" y="3.5" width="17" height="17" rx="4.2"/><path d="M16 7.6H8.6l4.4 4.4-4.4 4.4H16"/>`,
+  chip: `<rect class="a" x="6.5" y="6.5" width="11" height="11" rx="2.2"/><rect class="k" x="10" y="10" width="4" height="4" rx=".7"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>`,
+  hourglass: `<path class="a" d="M7.2 3.5h9.6c0 4.4-2.9 6-4.8 8.5 1.9 2.5 4.8 4.1 4.8 8.5H7.2c0-4.4 2.9-6 4.8-8.5-1.9-2.5-4.8-4.1-4.8-8.5Z"/><path d="M5.5 3.5h13M5.5 20.5h13"/>`,
+  link: `<path d="M10.2 13.8a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/>`,
+  eye: `<path class="a" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle class="k" cx="12" cy="12" r="3"/>`,
 } as const;
 
 export type IconName = keyof typeof P;

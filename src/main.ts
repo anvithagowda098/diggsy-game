@@ -14,9 +14,9 @@ import { burrowView } from "./burrow.ts";
 import { initTracking } from "./track.ts";
 
 const TABS: { page: Page; path: string; art: IconName; label: string }[] = [
-  { page: "today", path: BASE, art: "home", label: "Today" },
-  { page: "clock", path: `${BASE}clock/`, art: "clock", label: "Clock it" },
-  { page: "scroll", path: `${BASE}scroll/`, art: "feed", label: "Scroll" },
+  { page: "scroll", path: BASE, art: "feed", label: "Scroll" },
+  { page: "today", path: `${BASE}daily/`, art: "spade", label: "Daily" },
+  { page: "clock", path: `${BASE}clock/`, art: "bolt", label: "Endless" },
   { page: "burrow", path: `${BASE}burrow/`, art: "hole", label: "Burrow" },
 ];
 const TAB_OF: Record<Page, Page> = { today: "today", archive: "today", list: "today", clock: "clock", lane: "clock", scroll: "scroll", burrow: "burrow" };
@@ -42,16 +42,16 @@ function render() {
 
   switch (r.page) {
     case "clock":
-      document.title = "Clock the internet · Diggsy";
+      document.title = "Endless · Diggsy";
       return clockView();
     case "lane": {
       const l = laneById(r.lane || "");
       document.title = l ? `${l.name} · Diggsy` : "Diggsy";
       return laneView(r.lane || "");
     }
-    case "scroll":
-      document.title = "Scroll the weird web · Diggsy";
-      return scrollView();
+    case "today":
+      document.title = "Daily Dig · Diggsy";
+      return todayView("today");
     case "burrow":
       document.title = "Your Burrow · Diggsy";
       return burrowView();
@@ -62,8 +62,8 @@ function render() {
       document.title = `Diggsy #${boot.dig?.n ?? ""}`;
       return todayView("archive");
     default:
-      document.title = "Diggsy";
-      return todayView("today");
+      document.title = "Diggsy · Brain rot, reversed";
+      return scrollView();
   }
 }
 

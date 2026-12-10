@@ -1,8 +1,9 @@
 // Turns the built index.html into every page of the site:
-//   /               Today: the home screen and today's Dig, inline (nothing to fetch)
-//   /clock/         Clock the internet: the endless lanes
+//   /               Scroll, the home page: the endless feed
+//   /daily/         the Daily Dig, inline (nothing to fetch)
+//   /clock/         the endless lanes
 //   /clock/<lane>/  one lane (its own page, so a challenge link opens straight into it)
-//   /scroll/        the feed
+//   /scroll/        the feed again (old links)
 //   /burrow/        the player's saved stuff and stats
 //   /dig/<n>/       each past Dig, with its answers in the HTML for search engines
 //   /dig/           the list of every Dig
@@ -11,7 +12,7 @@
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Dig, Item, Pool, Round } from "../src/types.ts";
+import type { Dig, Feed, Round } from "../src/types.ts";
 import { LANES } from "../src/lanes.ts";
 
 export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow";
@@ -31,9 +32,9 @@ export async function loadDigs(): Promise<Dig[]> {
   return digs.sort((a, b) => a.n - b.n);
 }
 
-async function pool(id: string): Promise<Pool | null> {
+async function feed(id: string): Promise<Feed | null> {
   try {
-    return JSON.parse(await readFile(new URL(`../public/pools/${id}.json`, import.meta.url), "utf8"));
+    return JSON.parse(await readFile(new URL(`../public/feed/${id}.json`, import.meta.url), "utf8"));
   } catch {
     return null;
   }
@@ -41,31 +42,24 @@ async function pool(id: string): Promise<Pool | null> {
 
 export type Tick = { i: string; t: string };
 
-/** The strip on the home screen: one random thing from each pool, in a random order. */
+/** The strip on the Daily page: a few random things from today's feed. */
 export async function loadTicker(): Promise<Tick[]> {
-  const any = (p: Pool | null, ok: (i: Item) => boolean = () => true) => {
-    const list = (p?.items || []).filter(ok);
-    return list.length ? list[Math.floor(Math.random() * list.length)] : null;
-  };
-  const song = (t: string) => t.replace(/\s*[([].*?[)\]]/g, "");
-  const lines: [string, (i: Item) => string, ((i: Item) => boolean)?][] = [
-    ["wiki", (i) => `${i.title} · ${fmt(i.value)} reads in a day`],
-    ["games", (i) => `${i.title} · ${fmt(i.value)} playing at once`],
-    ["music", (i) => `#${i.value} in ${i.group}: ${song(i.title)} · ${i.sub}`, (i) => i.value <= 10],
-    ["anime", (i) => `${i.title} · ${fmt(i.value)} fans`],
-    ["characters", (i) => `${i.title} · ${fmt(i.value)} fans`],
-    ["artists", (i) => `${i.title} · ${fmt(i.value)} fans`],
-    ["topics", (i) => `${i.group}: ${i.title}`],
-    ["oddities", (i) => `Real article: ${i.title}`, (i) => Boolean(i.real)],
-    ["repos", (i) => `${i.title} · ${fmt(i.value)} stars`],
-    ["pokemon", (i) => `${i.title} is ${fmt(i.value)} cm tall`],
-    ["memes", (i) => `${i.title} · ${fmt(i.value)} views`],
-  ];
-  const ICON: Record<string, string> = { wiki: "crown", games: "gamepad", music: "vinyl", anime: "onigiri", characters: "star", artists: "mic", topics: "compass", oddities: "cap", repos: "branch", pokemon: "ruler", memes: "shades" };
   const out: Tick[] = [];
-  for (const [id, line, ok] of lines) {
-    const it = any(await pool(id), ok);
-    if (it) out.push({ i: ICON[id], t: line(it) });
+  const short = (s: string) => (s.length > 80 ? `${s.slice(0, 78).replace(/\s+\S*$/, "")}…` : s);
+  const from: [string, string, (t: string) => string][] = [
+    ["trends", "bolt", (t) => `Trending: ${t}`],
+    ["facts", "sparkle", (t) => t],
+    ["myths", "cap", (t) => `Myth-busted: ${t}`],
+    ["today", "clock", (t) => t],
+    ["words", "book", (t) => `Word: ${t}`],
+    ["reads", "book", (t) => t],
+  ];
+  for (const [id, icon, line] of from) {
+    const posts = ((await feed(id))?.posts || []).filter((p) => id !== "words" || p.k === "Word origins");
+    for (let k = 0; k < 2 && posts.length; k++) {
+      const p = posts[Math.floor(Math.random() * posts.length)];
+      out.push({ i: icon, t: short(line(p.title)) });
+    }
   }
   return out.sort(() => Math.random() - 0.5);
 }
@@ -75,6 +69,11 @@ function topics(d: Dig) {
   for (const r of d.rounds) {
     if (r.kind === "hol") names.push(r.a.title, r.b.title);
     else if (r.kind === "what" || r.kind === "guess") names.push(r.title.replace(/[“”]/g, ""));
+    else if (r.kind === "quiz") {
+      // “6-7” from "What does “6-7” mean?", else the clue, else the answer (a face, a flag).
+      const named = r.q.prompt.match(/“([^”]+)”/)?.[1];
+      names.push((named || (r.q.clue && r.q.clue.length < 40 ? r.q.clue : r.q.clues?.[0] || r.q.opts[r.q.answer].t)).replace(/[.!?]$/, ""));
+    }
   }
   return names.slice(0, 5).join(", ");
 }
@@ -90,7 +89,12 @@ function answerLine(r: Round) {
     case "realfake":
       return `“${esc(r.title)}” is ${r.real ? `a real Wikipedia article. <a href="${esc(r.link || "")}">Read it</a>.` : "made up."}`;
     case "guess":
-      return `<a href="${esc(r.link)}">${esc(r.title)}</a>: ${r.answer.toLocaleString("en-US")} ${esc(r.unit)}.`;
+      return `<a href="${esc(r.link)}">${esc(r.title)}</a>: ${r.year ? r.answer : `${r.answer.toLocaleString("en-US")} ${esc(r.unit)}`}.`;
+    case "quiz": {
+      const q = r.q;
+      const ask = q.clues?.length ? `${q.prompt} ${q.clues.join(", ")}` : q.clue ? `${q.prompt} “${q.clue}”` : q.prompt;
+      return `${esc(ask)} <strong>${esc(q.opts[q.answer].t)}</strong>. ${esc(q.why)} <a href="${esc(q.link)}">Dig deeper</a>.`;
+    }
   }
 }
 
@@ -104,7 +108,7 @@ function meta(o: PageOpts): { path: string; title: string; description: string; 
       return {
         path: `${base}dig/${o.dig!.n}/`,
         title: `Diggsy #${o.dig!.n}, ${nice(o.dig!.date)}: ${topics(o.dig!)}`,
-        description: `Dig #${o.dig!.n} from ${nice(o.dig!.date)}. Five rounds about what the internet was into.`,
+        description: `Dig #${o.dig!.n} from ${nice(o.dig!.date)}. Five questions, one shot, same for everyone.`,
         og: `Diggsy #${o.dig!.n}`,
       };
     case "list":
@@ -112,32 +116,32 @@ function meta(o: PageOpts): { path: string; title: string; description: string; 
     case "clock":
       return {
         path: `${base}clock/`,
-        title: "Clock the internet · Diggsy",
-        description: "Endless rounds. Three lives. Beat your best.",
-        og: "Clock the internet: endless rounds, three lives",
+        title: "Endless · Diggsy",
+        description: "Endless questions on weird life, brain bugs, online lore, words, history and maps. Three lives. Beat your best.",
+        og: "Endless questions, three lives",
       };
     case "lane":
       return {
         path: `${base}clock/${lane!.id}/`,
         title: `${lane!.name} · Diggsy`,
-        description: `${lane!.tag}. Endless rounds, three lives.`,
+        description: `${lane!.tag}. Endless questions, three lives.`,
         og: `${lane!.name}: can you beat my score?`,
       };
-    case "scroll":
+    case "today":
       return {
-        path: `${base}scroll/`,
-        title: "Scroll the weird web · Diggsy",
-        description: "An endless feed of the weird web.",
-        og: "Scroll the weird web",
+        path: `${base}daily/`,
+        title: `Daily Dig #${today.n} · Diggsy`,
+        description: "Five questions a day on what the internet did this week: memes, slang, who everyone's looking up and why. Same for everyone.",
+        og: "Can you beat my Diggsy score?",
       };
     case "burrow":
       return { path: `${base}burrow/`, title: "Your Burrow · Diggsy", description: "Your streak, bests and saved finds.", og: "Diggsy" };
     default:
       return {
         path: base,
-        title: "Diggsy",
-        description: "The internet, as a game. Games, music, anime, memes and the weirdest corners of Wikipedia.",
-        og: "Can you beat my Diggsy score?",
+        title: "Diggsy · You were going to scroll anyway",
+        description: "Brain rot, reversed. An endless feed of space, science, history, maps, words, art and what the internet is talking about, with a pop quiz every few swipes.",
+        og: "You were going to scroll anyway. Brain rot, reversed.",
       };
   }
 }
@@ -198,9 +202,9 @@ export function routeOf(path: string, base: string, digs: Dig[]): { page: Page; 
   if (/^clock\/?$/.test(p)) return { page: "clock" };
   const l = p.match(/^clock\/([a-z]+)\/?$/);
   if (l && LANES.some((x) => x.id === l[1])) return { page: "lane", lane: l[1] };
-  if (/^scroll\/?$/.test(p)) return { page: "scroll" };
+  if (/^daily\/?$/.test(p)) return { page: "today" };
   if (/^burrow\/?$/.test(p)) return { page: "burrow" };
-  return { page: "today" };
+  return { page: "scroll" };
 }
 
 async function main() {
@@ -218,7 +222,8 @@ async function main() {
     await mkdir(`${dist}${dir}`, { recursive: true });
     await writeFile(`${dist}${dir}index.html`, renderPage(template, { ...o, today, base, site, ticker }));
   };
-  await write("", { page: "today" });
+  await write("", { page: "scroll" });
+  await write("daily/", { page: "today" });
   await write("clock/", { page: "clock" });
   for (const l of LANES) await write(`clock/${l.id}/`, { page: "lane", lane: l.id });
   await write("scroll/", { page: "scroll" });
@@ -227,12 +232,12 @@ async function main() {
   await write("dig/", { page: "list", all: digs });
 
   if (site) {
-    const urls = [base, `${base}clock/`, ...LANES.map((l) => `${base}clock/${l.id}/`), `${base}scroll/`, `${base}dig/`, ...digs.map((d) => `${base}dig/${d.n}/`)];
+    const urls = [base, `${base}daily/`, `${base}clock/`, ...LANES.map((l) => `${base}clock/${l.id}/`), `${base}scroll/`, `${base}dig/`, ...digs.map((d) => `${base}dig/${d.n}/`)];
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(site + u)}</loc></url>`).join("\n")}\n</urlset>\n`;
     await writeFile(`${dist}sitemap.xml`, sitemap);
     await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${site}${base}sitemap.xml\n`);
   }
-  console.info(`Wrote Today (Dig #${today.n}), Clock, ${LANES.length} lanes, Scroll, Burrow, ${digs.length} archive pages and the list${site ? ", sitemap and robots.txt" : ""}.`);
+  console.info(`Wrote Scroll, Daily (Dig #${today.n}), Endless, ${LANES.length} lanes, Burrow, ${digs.length} archive pages and the list${site ? ", sitemap and robots.txt" : ""}.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1,20 +1,19 @@
-// The endless lanes in "Clock the internet". Shared by the page builder and the game.
-// Each lane mixes a few pools at random; Chaos mixes all of them.
+// The endless lanes. Each one draws questions at random from its genres; Chaos draws from all of them.
 
-import { POOL_IDS, type LaneId, type PoolId } from "./types.ts";
+import { GENRES, type Genre, type LaneId } from "./types.ts";
 
 export type LaneKey = LaneId | "chaos";
-export type Lane = { id: LaneKey; icon: string; name: string; tag: string; color: string; pools: PoolId[] };
+export type Lane = { id: LaneKey; icon: string; name: string; tag: string; color: string; genres: Genre[] };
 
 export const LANES: Lane[] = [
-  { id: "games", icon: "gamepad", name: "Gamer brain", tag: "Players and Pokémon", color: "lime", pools: ["games", "pokemon"] },
-  { id: "music", icon: "vinyl", name: "On repeat", tag: "Songs and fanbases", color: "pink", pools: ["music", "artists"] },
-  { id: "anime", icon: "onigiri", name: "Anime arc", tag: "Shows and characters", color: "orange", pools: ["anime", "characters"] },
-  { id: "wiki", icon: "crown", name: "Main character", tag: "Who's trending", color: "blue", pools: ["wiki"] },
-  { id: "memes", icon: "shades", name: "Meme lore", tag: "Meme vs meme", color: "mint", pools: ["memes"] },
-  { id: "oddities", icon: "cap", name: "Real or cap", tag: "Real or fake?", color: "lilac", pools: ["oddities"] },
-  { id: "side", icon: "map", name: "Side quest", tag: "Random rabbit holes", color: "coral", pools: ["topics", "repos", "books"] },
-  { id: "chaos", icon: "dice", name: "Chaos mode", tag: "All of it", color: "yellow", pools: POOL_IDS },
+  { id: "trending", icon: "bolt", name: "This week online", tag: "Memes, slang, who everyone's googling", color: "pink", genres: ["trending"] },
+  { id: "life", icon: "leaf", name: "Weird life", tag: "Animals, plants, microbes", color: "lime", genres: ["life"] },
+  { id: "brain", icon: "brain", name: "Brain bugs", tag: "Biases, illusions, phobias", color: "lilac", genres: ["brain"] },
+  { id: "tech", icon: "chip", name: "Online lore", tag: "Games, code, the early web", color: "blue", genres: ["tech", "games"] },
+  { id: "words", icon: "book", name: "Word nerd", tag: "Where words come from", color: "coral", genres: ["words"] },
+  { id: "history", icon: "hourglass", name: "History's weird corners", tag: "Dates, firsts, lost things", color: "orange", genres: ["history"] },
+  { id: "maps", icon: "map", name: "Map brain", tag: "Flags, capitals, landmarks", color: "mint", genres: ["maps"] },
+  { id: "chaos", icon: "dice", name: "Chaos mode", tag: "Memes to moons, all mixed", color: "yellow", genres: GENRES },
 ];
 
 export const laneById = (id: string) => LANES.find((l) => l.id === id);

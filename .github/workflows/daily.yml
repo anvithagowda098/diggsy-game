@@ -33,7 +33,7 @@ jobs:
         if: github.event_name != 'push'
         env:
           DIGGSY_CONTACT: ${{ vars.DIGGSY_CONTACT }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # optional, free tier: writes the fake in Real or fake
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # optional, free tier: rewords myths for "Myth or fact", checked by a second model
         run: npm run dig
 
       - name: Save it to the repo
@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/digs public/pools
+          git add data public/pools public/feed public/qs
           git diff --cached --quiet || git commit -m "Dig for $(TZ=Asia/Kolkata date +%F)"
           git push
 

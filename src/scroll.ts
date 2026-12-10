@@ -1,29 +1,75 @@
-// Scroll: a WikiTok-style feed. Every card comes from a source picked at random
-// (no weighting, no ranking), with a pop quiz every few swipes, also at random.
-// Double-tap or the heart keeps a card in your Burrow. Random Wikipedia articles,
-// fetched in the browser, are mixed in and keep the feed going forever.
+// Scroll, the home page: an endless, WikiTok-random feed of the whole internet.
+// Each card picks one of ~30 sources at random (no weighting, no ranking): what's
+// trending, newsletters and deep reads, explainer videos, Did-you-know facts,
+// myths, On this day, word origins, museum finds, rabbit holes from twelve
+// genres, culture charts, and random Wikipedia articles fetched live. Every card
+// explains itself in a few lines and links out. A pop quiz drops in every few
+// swipes. Double-tap or the heart keeps a card in your Burrow.
 
-import type { Item, PoolId } from "./types.ts";
-import { POOL_IDS } from "./types.ts";
-import { loadPool, logo, nav, onLeave, state } from "./app.ts";
-import { BASE, COLORS, boom, buzz, countUp, h, pic, rand, shareOut, shuffle, toast } from "./ui.ts";
+import type { FeedId, Genre, Item, Link, PoolId, Post, Quiz } from "./types.ts";
+import { FEED_IDS, GENRES } from "./types.ts";
+import { loadFeed, loadPool, loadQs, logo, mount, nav, onLeave, setFocusMode, state } from "./app.ts";
+import { BASE, COLORS, boom, buzz, fmt, h, pic, rand, shareOut, shuffle, toast } from "./ui.ts";
 import { save, toggleFind, isSaved } from "./store.ts";
 import { okay } from "./filters.ts";
-import { POOL } from "./pools.ts";
+import { GENRE, FORMAT } from "./genres.ts";
 import { badge, icon, type IconName } from "./icons.ts";
-import { picCard, rfButtons, verdict } from "./widgets.ts";
+import { verdict } from "./widgets.ts";
+import { quizBody } from "./quizui.ts";
 import { track } from "./track.ts";
 
-type CardSlide = { kind: "card"; title: string; sub?: string; text?: string; img?: string; link: string; tag: string; art: IconName };
-type Slide = CardSlide | { kind: "rf"; item: Item } | { kind: "duel"; pool: PoolId; a: Item; b: Item };
-type Source = PoolId | "random";
+type Card = Post & { from: string };
+type Slide = { kind: "card"; card: Card } | { kind: "quiz"; q: Quiz };
+type Bucket = FeedId | "steam" | "anime" | "charts" | "repos" | "memes" | "mostread" | "odd" | "random";
 
-const toCard = (pool: PoolId, i: Item): CardSlide | null => {
-  if (!i.link || (pool === "oddities" && !i.real)) return null;
-  return { kind: "card", title: i.title, sub: i.sub || undefined, text: i.text, img: i.img, link: i.link, tag: POOL[pool].tag(i), art: POOL[pool].icon };
+const FEED_ICON: Partial<Record<FeedId, IconName>> = {
+  trends: "bolt", pulse: "shades", hn: "branch", reads: "book", watch: "play", facts: "sparkle", myths: "cap", today: "clock", words: "book", art: "eye",
+  space: "planet", physics: "atom", life: "leaf", brain: "brain", maths: "sigma", tech: "chip", games: "gamepad", music: "vinyl", stories: "star", history: "hourglass", maps: "map", weird: "compass",
 };
 
+const wiki = (u: string): Link[] => [{ t: "Wikipedia", u }];
+
+/** The culture pools (charts, Steam, anime...) as cards: each says why it's here. */
+function fromPool(pool: PoolId, i: Item): Card | null {
+  if (!i.link) return null;
+  switch (pool) {
+    case "games":
+      return i.text ? { k: "Steam right now", from: pool, title: i.title, sub: `${fmt(i.value)} playing at once`, text: i.text, img: i.img, icon: "gamepad", links: [{ t: "Steam", u: i.link }] } : null;
+    case "pokemon":
+      return i.text ? { k: "Pokédex", from: pool, title: i.title, sub: `${i.sub}, ${fmt(i.value)} cm`, text: i.text, img: i.img, icon: "ruler", links: [{ t: "Pokédex", u: i.link }] } : null;
+    case "anime":
+    case "characters":
+      return i.text ? { k: pool === "anime" ? "Anime" : "Characters", from: pool, title: i.title, sub: i.sub, text: i.text, img: i.img, icon: pool === "anime" ? "onigiri" : "star", links: [{ t: "AniList", u: i.link }] } : null;
+    case "music":
+      return { k: `#${i.value} in ${i.group || "the charts"}`, from: pool, title: i.title, sub: i.sub, text: `Number ${i.value} on Apple Music's ${i.group ? `${i.group} ` : ""}chart today. Diggsy reads a different country's chart every day.`, img: i.img, icon: "vinyl", links: [{ t: "Apple Music", u: i.link }] };
+    case "repos":
+      return i.sub ? { k: "On GitHub", from: pool, title: i.title, sub: `${fmt(i.value)} stars`, text: i.sub, img: i.img, icon: "branch", links: [{ t: "GitHub", u: i.link }] } : null;
+    case "memes":
+      return i.text ? { k: "Meme lore", from: pool, title: i.title, sub: i.sub, text: i.text, img: i.img, icon: "shades", links: wiki(i.link) } : null;
+    case "wiki":
+      return i.text ? { k: "Most read this week", from: pool, title: i.title, sub: `${fmt(i.value)} reads`, text: i.text, img: i.img, icon: "crown", links: wiki(i.link) } : null;
+    case "oddities":
+      return i.real && i.text ? { k: "Unusual article", from: pool, title: i.title, sub: i.sub || undefined, text: i.text, img: i.img, icon: "cap", links: wiki(i.link) } : null;
+    default:
+      return null;
+  }
+}
+
+const POOLS_OF: [Bucket, PoolId[]][] = [
+  ["steam", ["games", "pokemon"]],
+  ["anime", ["anime", "characters"]],
+  ["charts", ["music"]],
+  ["repos", ["repos"]],
+  ["memes", ["memes"]],
+  ["mostread", ["wiki"]],
+  ["odd", ["oddities"]],
+];
+
+const firstVisit = () => !state.intro && !Object.keys(state.plays).length && !state.runs && !state.burrow.length;
+
 export function scrollView() {
+  if (firstVisit()) return welcome();
+  setFocusMode(false);
   document.body.classList.add("feed-mode");
   onLeave(() => document.body.classList.remove("feed-mode"));
 
@@ -36,8 +82,8 @@ export function scrollView() {
   window.scrollTo({ top: 0 });
 
   const quiz = { right: 0, played: 0 };
-  const buckets = new Map<Source, CardSlide[]>();
-  const pools = new Map<PoolId, Item[]>();
+  const buckets = new Map<Bucket, Card[]>();
+  const quizzes = new Map<Genre, Quiz[]>();
   let count = 0;
   let nextQuiz = 3 + Math.floor(Math.random() * 4);
   let busy = false;
@@ -76,37 +122,35 @@ export function scrollView() {
     if (alive) buckets.set("random", [...(buckets.get("random") || []), ...got]);
   }
 
+  // A genre at random, then a format at random (not the last one), then a question in it.
+  let lastF = "";
   function quizSlide(): Slide | null {
-    const odd = pools.get("oddities") || [];
-    const duelPools = POOL_IDS.filter((p) => POOL[p].hl && (pools.get(p) || []).length > 4);
-    const kinds = [...(odd.length ? ["rf"] : []), ...(duelPools.length ? ["duel"] : [])];
-    if (!kinds.length) return null;
-    if (rand(kinds) === "rf") {
-      const fakes = odd.filter((i) => !i.real);
-      const item = Math.random() < 0.5 && fakes.length ? rand(fakes) : rand(odd.filter((i) => i.real));
-      return item ? { kind: "rf", item } : null;
-    }
-    const pool = rand(duelPools);
-    const list = pools.get(pool)!;
-    for (let t = 0; t < 20; t++) {
-      const a = rand(list);
-      const b = rand(pool === "topics" && a.group ? list.filter((x) => x.group === a.group) : list);
-      if (a.title !== b.title && a.value !== b.value) return { kind: "duel", pool, a, b };
-    }
-    return null;
+    const have = [...quizzes.keys()].filter((g) => quizzes.get(g)!.length);
+    if (!have.length) return null;
+    const list = quizzes.get(rand(have))!;
+    const formats = [...new Set(list.map((q) => q.f))];
+    const f = rand(formats.length > 1 ? formats.filter((x) => x !== lastF) : formats);
+    const [q] = list.splice(list.findIndex((x) => x.f === f), 1);
+    if (!q) return null;
+    lastF = q.f;
+    return { kind: "quiz", q };
   }
 
   function draw(): Slide | null {
     count += 1;
+    // A quiz is due: if the questions haven't loaded yet, it comes on the next card instead.
     if (count >= nextQuiz) {
-      nextQuiz = count + 3 + Math.floor(Math.random() * 5);
       const q = quizSlide();
-      if (q) return q;
+      if (q) {
+        nextQuiz = count + 3 + Math.floor(Math.random() * 5);
+        return q;
+      }
     }
     const live = [...buckets.keys()].filter((k) => buckets.get(k)!.length);
     if ((buckets.get("random")?.length || 0) < 4) void topUp();
     if (!live.length) return null;
-    return buckets.get(rand(live))!.pop() || null;
+    const card = buckets.get(rand(live))!.pop();
+    return card ? { kind: "card", card } : null;
   }
 
   async function more(n: number) {
@@ -137,25 +181,27 @@ export function scrollView() {
 
   function slide(s: Slide, i: number): HTMLElement {
     const el = h("section", { class: "slide", style: `--c: var(--${COLORS[i % COLORS.length]}); --tilt: ${rand([-3, -2, 2, 3])}deg` });
-    if (s.kind === "card") cardSlide(el, s, i);
-    else if (s.kind === "rf") rfSlide(el, s.item);
-    else duelSlide(el, s);
+    if (s.kind === "card") cardSlide(el, s.card, i);
+    else quizCard(el, s.q);
     return el;
   }
 
-  function cardSlide(el: HTMLElement, s: CardSlide, i: number) {
+  function cardSlide(el: HTMLElement, s: Card, i: number) {
     el.setAttribute("aria-label", s.title);
+    const art = (s.icon as IconName) || FEED_ICON[s.from as FeedId] || "compass";
+    const link = s.links[0]?.u || "";
     const img = pic(s.img, "");
-    const polaroid = h("div", { class: `polaroid ${img ? "" : "noimg"}`, "aria-hidden": "true" }, img, h("div", { class: "art-fallback" }, badge(s.art)));
-    const find = { title: s.title, link: s.link, img: s.img, from: s.tag };
-    const heart = h("button", { "aria-label": "Save", "aria-pressed": String(isSaved(state, s.link)), class: isSaved(state, s.link) ? "on" : "" }, icon("heart"));
+    const long = s.text.length + s.title.length > 300;
+    const polaroid = img ? h("div", { class: `polaroid ${long ? "short" : ""}`, "aria-hidden": "true" }, img, h("div", { class: "art-fallback" }, badge(art))) : null;
+    const find = { title: s.title, link, img: s.img, from: s.k };
+    const heart = h("button", { "aria-label": "Save", "aria-pressed": String(isSaved(state, link)), class: isSaved(state, link) ? "on" : "" }, icon("heart"));
     const setHeart = (on: boolean) => {
       heart.classList.toggle("on", on);
       heart.setAttribute("aria-pressed", String(on));
       savedPill.replaceChildren(icon("heart"), String(state.burrow.length));
     };
     const like = (force?: boolean) => {
-      if (force && isSaved(state, s.link)) return;
+      if (force && isSaved(state, link)) return;
       const on = toggleFind(state, find);
       setHeart(on);
       if (on) {
@@ -178,85 +224,124 @@ export function scrollView() {
     });
     const parts: (Node | null)[] = [
       polaroid,
-      h("span", { class: `sticker ${i % 2 ? "r" : ""}` }, icon(s.art), s.tag),
-      h("h2", { class: "slide-title", text: s.title }),
+      h("span", { class: `sticker ${i % 2 ? "r" : ""}` }, icon(art), s.k),
+      h("h2", { class: `slide-title ${s.title.length > 90 ? "slide-title-long" : ""} ${polaroid ? "" : "slide-title-big"}`, text: s.title }),
       s.sub ? h("p", { class: "slide-sub", text: s.sub }) : null,
-      s.text ? h("p", { class: "slide-text", text: s.text }) : null,
-      i === 1 ? h("p", { class: "hint", "aria-hidden": "true" }, icon("chevron")) : null,
+      h("p", { class: "slide-text", text: s.text }),
       h(
         "div",
-        { class: "rail" },
-        heart,
-        h("a", { href: s.link, target: "_blank", rel: "noopener", "aria-label": "Open", onClick: () => track("scroll-open") }, icon("open")),
-        h("button", { "aria-label": "Share", onClick: () => shareOut(s.title, s.link) }, icon("share")),
+        { class: "links" },
+        ...s.links.slice(0, 3).map((l) => h("a", { class: "chip", href: l.u, target: "_blank", rel: "noopener", onClick: () => track("scroll-open") }, l.t, icon("open"))),
       ),
+      i === 1 ? h("p", { class: "hint", "aria-hidden": "true" }, icon("chevron")) : null,
+      h("div", { class: "rail" }, heart, h("button", { "aria-label": "Share", onClick: () => shareOut(s.title, link) }, icon("share"))),
     ];
     el.append(...parts.filter((x): x is Node => Boolean(x)));
   }
 
-  function scoreQuiz(right: boolean) {
-    quiz.played += 1;
-    if (right) quiz.right += 1;
-    quizPill.replaceChildren(icon("cap"), `${quiz.right}/${quiz.played}`);
-    buzz(right ? 14 : [30, 40, 30]);
-  }
-
-  function rfSlide(el: HTMLElement, item: Item) {
+  function quizCard(el: HTMLElement, q: Quiz) {
     el.classList.add("slide-quiz");
+    const g = GENRE[q.g];
     const holder = h("div", {});
-    const answer = (k: number) => {
-      const right = (k === 0) === Boolean(item.real);
-      scoreQuiz(right);
-      const v = verdict(right, null, item.real ? item.text || "" : "Made up.", item.real ? item.link : undefined, item.real ? item.img : undefined);
-      holder.replaceChildren(v);
-      if (right) boom(v);
-    };
-    holder.append(rfButtons(false, Boolean(item.real), null, answer));
-    el.append(h("span", { class: "sticker" }, icon("cap"), "Real or cap?"), h("h2", { class: "slide-title", text: item.title }), holder);
-  }
-
-  function duelSlide(el: HTMLElement, s: { pool: PoolId; a: Item; b: Item }) {
-    el.classList.add("slide-quiz");
-    const spec = POOL[s.pool];
-    const hl = spec.hl!;
-    const grid = h("div", { class: "mini-hl" });
     const out = h("div", {});
+    const draw = (pick: number | null) => holder.replaceChildren(quizBody(q, pick != null, pick, answer));
     const answer = (k: number) => {
-      const win = s.a.value >= s.b.value ? 0 : 1;
-      const right = k === win;
-      scoreQuiz(right);
-      grid.querySelectorAll<HTMLButtonElement>(".pic").forEach((b, j) => {
-        b.disabled = true;
-        b.classList.add(j === win ? "win" : "lose");
-        const v = j ? s.b.value : s.a.value;
-        const val = h("span", {}, hl.year ? String(v) : "0");
-        b.querySelector(".pic-body")!.append(h("span", { class: "pic-value" }, val, h("small", { text: hl.unit ? ` ${hl.unit}` : "" })));
-        if (!hl.year) countUp(val, v);
-      });
-      out.replaceChildren(verdict(right, null, ""));
-      if (right) boom(grid);
+      const right = k === q.answer;
+      quiz.played += 1;
+      if (right) quiz.right += 1;
+      quizPill.replaceChildren(icon("cap"), `${quiz.right}/${quiz.played}`);
+      buzz(right ? 14 : [30, 40, 30]);
+      draw(k);
+      const v = verdict(right, null, q.why, q.link);
+      out.replaceChildren(v);
+      if (right) boom(v);
+      track("scroll-quiz");
     };
-    [s.a, s.b].forEach((it, k) => grid.append(picCard({ title: it.title, sub: "", img: it.img }, spec.icon, k ? "pink" : "blue", null, { onClick: () => answer(k) })));
-    const q = hl.year ? "Which is newer?" : `Which has more ${hl.unit}?`;
-    el.append(h("span", { class: "sticker" }, icon(spec.icon), s.pool === "topics" && s.a.group ? s.a.group : "Pop quiz"), h("h2", { class: "slide-title", text: q }), grid, out);
+    draw(null);
+    el.append(h("span", { class: `sticker f-${g.color}` }, icon(g.icon), `Pop quiz · ${FORMAT[q.f]}`), h("h2", { class: "slide-title", text: q.prompt }), holder, out);
   }
 
-  // Load every pool; whichever arrive first start the feed.
+  // Load every source; start once a few are in, and keep filling as the rest arrive.
   void topUp();
-  Promise.allSettled(POOL_IDS.map((p) => loadPool(p))).then((got) => {
-    if (!alive) return;
-    got.forEach((g, k) => {
-      if (g.status !== "fulfilled") return;
-      const id = POOL_IDS[k];
-      pools.set(id, g.value.items);
-      buckets.set(id, shuffle(g.value.items.map((i) => toCard(id, i)).filter((x): x is CardSlide => Boolean(x))));
-    });
+  const feeds = FEED_IDS.map((id) =>
+    loadFeed(id).then((f) => {
+      if (alive) buckets.set(id, shuffle(f.posts.map((p) => ({ ...p, from: id }))));
+    }),
+  );
+  const pools = POOLS_OF.map(([b, ids]) =>
+    Promise.allSettled(ids.map((p) => loadPool(p))).then((got) => {
+      const cards: Card[] = [];
+      got.forEach((g, k) => {
+        if (g.status !== "fulfilled") return;
+        for (const it of g.value.items) {
+          const c = fromPool(ids[k], it);
+          if (c) cards.push(c);
+        }
+      });
+      if (alive && cards.length) buckets.set(b, shuffle(cards));
+    }),
+  );
+  const qs = GENRES.map((g) =>
+    loadQs(g).then((s) => {
+      if (alive) quizzes.set(g, shuffle(s.qs));
+    }),
+  );
+  let started = false;
+  const begin = () => {
+    if (started || !alive) return;
+    started = true;
     void more(8);
-  });
+  };
+  [...feeds, ...pools].forEach((p) =>
+    p.then(
+      () => [...buckets.values()].filter((b) => b.length).length >= 6 && begin(),
+      () => {},
+    ),
+  );
+  void Promise.allSettled([...feeds, ...pools, ...qs]).then(begin);
+}
+
+// ---------- the first visit: one screen, one button ----------
+
+function welcome() {
+  setFocusMode(true);
+  const float = (name: IconName, cls: string) => badge(name, `float ${cls}`);
+  mount(
+    h(
+      "section",
+      { class: "welcome" },
+      h(
+        "div",
+        { class: "welcome-art", "aria-hidden": "true" },
+        float("planet", "w1 f-blue"),
+        float("brain", "w2 f-pink"),
+        float("hourglass", "w3 f-orange"),
+        float("leaf", "w4 f-lime"),
+        float("map", "w5 f-mint"),
+        float("atom", "w6 f-lilac"),
+        h("span", { class: "welcome-word" }, "diggsy", icon("spade", "logo-mark")),
+      ),
+      h("h1", { tabindex: "-1" }, "You were going to scroll anyway.", h("span", { class: "welcome-sub", text: "Brain rot, reversed." })),
+      h(
+        "button",
+        {
+          class: "btn btn-ink btn-xl",
+          onClick: () => {
+            state.intro = true;
+            save(state);
+            track("welcome-scroll");
+            scrollView();
+          },
+        },
+        "Start scrolling",
+        icon("down"),
+      ),
+    ),
+  );
 }
 
 /** Random articles straight from Wikipedia, like WikiTok, filtered for the game. */
-async function randomArticles(): Promise<CardSlide[]> {
+async function randomArticles(): Promise<Card[]> {
   const qs = new URLSearchParams({
     action: "query",
     format: "json",
@@ -273,19 +358,19 @@ async function randomArticles(): Promise<CardSlide[]> {
     piprop: "thumbnail",
     pithumbsize: "500",
   });
-  const res = await fetch(`https://en.wikipedia.org/w/api.php?${qs}`, { headers: { "Api-User-Agent": "DiggsyGame/0.3 (https://github.com/anvithagowda098/diggsy-game)" } });
+  const res = await fetch(`https://en.wikipedia.org/w/api.php?${qs}`, { headers: { "Api-User-Agent": "DiggsyGame/0.5 (https://github.com/anvithagowda098/diggsy-game)" } });
   const j = await res.json();
   const pages: any[] = j?.query?.pages || [];
   return pages
     .filter((p) => p.extract && p.extract.length > 120 && !/^List of/i.test(p.title) && okay(`${p.title} ${p.description || ""} ${p.extract}`) && (p.thumbnail || p.extract.length > 280))
     .map((p) => ({
-      kind: "card" as const,
+      from: "random",
+      k: rand(["Random article", "Wikipedia roulette", "Pulled at random"]),
       title: String(p.title),
       sub: p.description ? String(p.description).charAt(0).toUpperCase() + String(p.description).slice(1) : undefined,
       text: String(p.extract),
       img: p.thumbnail?.source,
-      link: `https://en.wikipedia.org/wiki/${encodeURIComponent(String(p.title).replace(/ /g, "_"))}`,
-      tag: rand(["Random article", "Wikipedia roulette", "Pulled at random"]),
-      art: "dice" as IconName,
+      icon: "dice",
+      links: wiki(`https://en.wikipedia.org/wiki/${encodeURIComponent(String(p.title).replace(/ /g, "_"))}`),
     }));
 }

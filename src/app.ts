@@ -1,7 +1,7 @@
 // What every screen shares: the boot data written into the page, the player's
 // state, in-app navigation, pool loading and the page chrome.
 
-import type { Dig, Pool, PoolId } from "./types.ts";
+import type { Dig, Feed, FeedId, Genre, Pool, PoolId, QuizSet } from "./types.ts";
 import { currentStreak, load, type State } from "./store.ts";
 import { BASE, h, type Child } from "./ui.ts";
 import { icon } from "./icons.ts";
@@ -20,7 +20,9 @@ export type Route = { page: Page; lane?: string; n?: number };
 export function parseRoute(path = location.pathname): Route {
   let p = path.startsWith(BASE) ? path.slice(BASE.length) : path.replace(/^\//, "");
   p = p.replace(/index\.html$/, "");
-  if (!p) return { page: "today" };
+  // Scroll is home. An old shared Dig link (/?b=...) still opens the Dig.
+  if (!p) return { page: new URLSearchParams(location.search).has("b") ? "today" : "scroll" };
+  if (/^daily\/?$/.test(p)) return { page: "today" };
   if (/^dig\/?$/.test(p)) return { page: "list" };
   const d = p.match(/^dig\/(\d+)\/?$/);
   if (d) return { page: "archive", n: Number(d[1]) };
@@ -29,7 +31,7 @@ export function parseRoute(path = location.pathname): Route {
   if (l) return { page: "lane", lane: l[1] };
   if (/^scroll\/?$/.test(p)) return { page: "scroll" };
   if (/^burrow\/?$/.test(p)) return { page: "burrow" };
-  return { page: "today" };
+  return { page: "scroll" };
 }
 
 // ---------- navigation ----------
@@ -69,23 +71,26 @@ export const setFocusMode = (on: boolean) => document.body.classList.toggle("foc
 
 // ---------- pools for the endless lanes and Scroll ----------
 
-const pools = new Map<PoolId, Promise<Pool>>();
-export function loadPool(id: PoolId): Promise<Pool> {
-  if (!pools.has(id))
-    pools.set(
-      id,
-      fetch(`${BASE}pools/${id}.json`)
+const cache = new Map<string, Promise<any>>();
+function loadJson<T>(path: string): Promise<T> {
+  if (!cache.has(path))
+    cache.set(
+      path,
+      fetch(`${BASE}${path}`)
         .then((r) => {
-          if (!r.ok) throw new Error(`pool ${id}: ${r.status}`);
-          return r.json() as Promise<Pool>;
+          if (!r.ok) throw new Error(`${path}: ${r.status}`);
+          return r.json() as Promise<T>;
         })
         .catch((e) => {
-          pools.delete(id);
+          cache.delete(path);
           throw e;
         }),
     );
-  return pools.get(id)!;
+  return cache.get(path)!;
 }
+export const loadPool = (id: PoolId) => loadJson<Pool>(`pools/${id}.json`);
+export const loadFeed = (id: FeedId) => loadJson<Feed>(`feed/${id}.json`);
+export const loadQs = (g: Genre) => loadJson<QuizSet>(`qs/${g}.json`);
 
 // ---------- chrome ----------
 
