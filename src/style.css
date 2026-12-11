@@ -324,24 +324,28 @@ body.feed-mode .wrap { padding: 0; max-width: none; }
   --fill: var(--c);
   --tilt: -2deg;
   position: relative; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: center; gap: 0;
+  display: flex; flex-direction: column; justify-content: center; justify-content: safe center; gap: 0;
   padding: 72px 20px calc(var(--tabs-h) + 34px + env(safe-area-inset-bottom));
   background-color: var(--c); color: var(--on); user-select: none;
 }
 .slide::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgb(23 19 15 / 0.13) 1.2px, transparent 1.7px); background-size: 18px 18px; pointer-events: none; }
 .slide > * { position: relative; max-width: 480px; width: 100%; margin-left: auto; margin-right: auto; }
+/* The words never give way: on a short screen (a phone with its browser bars showing) the picture
+   shrinks to the space that's left, and the explanation keeps whole lines. */
+.slide > :not(.polaroid) { flex-shrink: 0; }
 .polaroid {
   align-self: center; width: min(82%, 340px); padding: 10px 10px 30px; background: #fffdf6; border: var(--bw) solid #17130f;
   border-radius: 6px; box-shadow: 6px 6px 0 #17130f; transform: rotate(var(--tilt)); margin-bottom: 4px;
+  flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
 }
-.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid #17130f; background: color-mix(in srgb, var(--c) 35%, #fffdf6); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid #17130f; background: color-mix(in srgb, var(--c) 35%, #fffdf6); flex: 1 1 auto; min-height: 0; }
 .art-fallback { display: none; }
-.polaroid.noimg .art-fallback { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 2px solid #17130f; background: color-mix(in srgb, var(--c) 55%, #fff); }
+.polaroid.noimg .art-fallback { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 2px solid #17130f; background: color-mix(in srgb, var(--c) 55%, #fff); flex: 1 1 auto; min-height: 0; }
 .polaroid .art-fallback .badge { width: 104px; height: 104px; transform: rotate(-8deg); }
 .slide .sticker { align-self: flex-start; margin: 22px 0 10px; }
 .slide-title { font: 800 clamp(28px, 8.4vw, 40px)/1.02 var(--display); letter-spacing: -0.03em; padding-right: 60px; overflow-wrap: anywhere; }
 .slide-sub { margin-top: 6px; font: 700 15px/1.3 var(--display); opacity: 0.75; padding-right: 60px; }
-.slide-text { margin-top: 10px; padding-right: 60px; font-size: 15.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.slide-text { margin-top: 10px; padding-right: 60px; font-size: 15.5px; line-height: 1.45; }
 .rail { position: absolute; z-index: 3; right: 14px; bottom: calc(var(--tabs-h) + 38px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; margin: 0; width: auto; max-width: none; }
 .rail button, .rail a {
   width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: var(--bw) solid #17130f; border-radius: 50%;
@@ -546,7 +550,6 @@ body.feed-mode .answers { display: none; }
 .slide-title-long { font-size: clamp(21px, 6.2vw, 28px); line-height: 1.12; letter-spacing: -0.015em; }
 .slide-title-big { font-size: clamp(32px, 9.6vw, 46px); }
 .slide-title-big.slide-title-long { font-size: clamp(24px, 7.2vw, 34px); }
-.slide-text { -webkit-line-clamp: 6; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-right: 60px; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 12px 7px; border: 2px solid #17130f; border-radius: 999px;
@@ -585,7 +588,6 @@ body.feed-mode .answers { display: none; }
 .slide .opts-long .opt { font-size: 15px; padding-top: 10px; padding-bottom: 10px; }
 .slide-quiz .slide-title { margin: 4px 0 12px; font-size: clamp(26px, 7.6vw, 36px); }
 .slide-quiz .verdict { margin-top: 12px; }
-.slide-quiz .verdict p:not(.verdict-title) { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- welcome and Daily ---------- */
 .welcome-sub { display: block; margin-top: 10px; font-size: 0.62em; color: var(--pink-ink, var(--ink)); opacity: 0.75; letter-spacing: -0.01em; }
@@ -629,3 +631,161 @@ body.feed-mode .answers { display: none; }
 .quiz-pic img { aspect-ratio: 4 / 3; }
 .quiz-pic-who img, .quiz-pic-memepic img { aspect-ratio: 1; object-position: 50% 22%; }
 .quiz-flag img { aspect-ratio: 3 / 2; }
+
+
+/* ================= every screen: phones, tablets, laptops, landscape ================= */
+
+/* The words of a card sit in one block; scroll.ts fits that block by whole sentences. */
+.slide-body { display: flex; flex-direction: column; }
+.slide.nopic .polaroid { display: none; }
+.slide .hint[hidden] { display: none; }
+/* Last resort (a tiny screen and one very long sentence): nothing is cut; the card scrolls inside. */
+.slide.squeezed { overflow-y: auto; scrollbar-width: none; }
+.slide.squeezed::-webkit-scrollbar { display: none; }
+/* A quiz card can outgrow a short screen once its answer shows: it scrolls inside, then the feed moves on. */
+.slide-quiz { overflow-y: auto; scrollbar-width: none; }
+.slide-quiz::-webkit-scrollbar { display: none; }
+
+/* Short screens: a phone with its browser bars showing (iPhone Safari is about 390×660). */
+@media (max-height: 760px) {
+  .slide { padding-top: 70px; padding-bottom: calc(var(--tabs-h) + 22px + env(safe-area-inset-bottom)); }
+  .slide .sticker { margin: 12px 0 8px; }
+  .slide-title { font-size: clamp(25px, 7.2vw, 34px); }
+  .slide-title-big { font-size: clamp(28px, 8.4vw, 38px); }
+  .slide-title-long, .slide-title-big.slide-title-long { font-size: clamp(19px, 5.4vw, 24px); }
+  .slide-sub { font-size: 14px; margin-top: 4px; }
+  .slide-text { margin-top: 8px; font-size: 15px; line-height: 1.42; }
+  .polaroid { padding: 8px 8px 16px; }
+  .polaroid.short { padding-bottom: 14px; }
+  .links { margin-top: 10px; }
+  .hint { margin-top: 8px; }
+  .slide-quiz .slide-title { margin: 2px 0 10px; font-size: clamp(23px, 6.6vw, 30px); }
+  .slide .quiz-pic img { max-height: 20dvh; }
+}
+
+/* Tablets standing up: a wider card, bigger words, the buttons beside the card, not at the screen edge. */
+@media (min-width: 700px) {
+  .slide { --col: 600px; }
+  .slide > * { max-width: var(--col); }
+  .polaroid { width: min(78%, 440px, 40dvh); }
+  .polaroid.short { width: min(60%, 320px, 30dvh); }
+  .slide-title { font-size: clamp(34px, 5vw, 48px); }
+  .slide-title-long, .slide-title-big.slide-title-long { font-size: clamp(24px, 3.4vw, 32px); }
+  .slide-title-big { font-size: clamp(38px, 6vw, 56px); }
+  .slide-sub { font-size: 17px; }
+  .slide-text { font-size: 17.5px; }
+  .chip { font-size: 15px; padding: 7px 14px 8px; }
+  .rail { right: max(14px, calc((100% - var(--col)) / 2 - 76px)); }
+}
+
+/* Wide screens (laptops, tablets on their side, phones on their side): the picture beside the words. */
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
+  .slide:not(.slide-quiz):not(.slide-end) {
+    --col: 1060px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; align-content: center;
+    column-gap: clamp(24px, 4vw, 64px);
+    padding-left: max(28px, calc((100% - var(--col)) / 2)); padding-right: max(84px, calc((100% - var(--col)) / 2 + 40px));
+  }
+  .slide:not(.slide-quiz):not(.slide-end) > * { max-width: none; margin: 0; }
+  .slide .polaroid { grid-column: 1; justify-self: center; width: min(100%, 520px, calc((100dvh - 200px) * 1.2)); margin: 0; }
+  .slide .polaroid.short { width: min(100%, 520px, calc((100dvh - 200px) * 1.2)); }
+  .slide-body { grid-column: 2; }
+  .slide.nopic .slide-body, .slide.textonly .slide-body { grid-column: 1 / -1; max-width: 760px; justify-self: center; }
+  .slide-title, .slide-sub, .slide-text, .links { padding-right: 0; }
+  .rail { right: max(14px, calc((100% - var(--col)) / 2 - 20px)); }
+  /* Quiz cards: the options two by two. */
+  .slide-quiz { --col: 760px; }
+  .slide-quiz .opts:not(.opts-long) { grid-template-columns: 1fr 1fr; }
+}
+
+/* The other pages: a wider column and more per row on big screens. */
+@media (min-width: 900px) {
+  .wrap { max-width: 860px; }
+  body.focus .wrap { max-width: 640px; }
+  .lanes { grid-template-columns: repeat(3, 1fr); }
+  .lane-wide { grid-column: 1 / -1; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .answers { max-width: 760px; }
+}
+
+/* Very short screens (a phone on its side): a slim tab bar with the label beside the icon. */
+@media (max-height: 500px) {
+  :root { --tabs-h: 50px; }
+  .tabs { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .tabs-in { padding: 4px; border-radius: 18px; width: min(460px, 100%); }
+  .tab { flex-direction: row; gap: 6px; min-height: 36px; font-size: 12.5px; border-radius: 13px; }
+  .tab .ico { width: 21px; height: 21px; }
+  .slide { padding-top: 58px; padding-bottom: calc(var(--tabs-h) + 16px + env(safe-area-inset-bottom)); }
+  .feed-top { padding: 8px 12px; }
+  .feed-top .logo { font-size: 20px; }
+  .slide .sticker { margin: 4px 0 6px; }
+  .slide-title, .slide-title-big { font-size: clamp(22px, 3.6vw, 30px); }
+  .slide-title-long, .slide-title-big.slide-title-long { font-size: clamp(18px, 2.6vw, 22px); }
+  .rail { gap: 8px; bottom: calc(var(--tabs-h) + 20px + env(safe-area-inset-bottom)); }
+  .rail button, .rail a { width: 44px; height: 44px; }
+  .verdict { margin: 12px 0 10px; }
+}
+
+/* A question on a phone on its side: the picture on the left, the answers two by two on the right,
+   so the whole question fits without scrolling. */
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  body.focus .wrap { max-width: 860px; }
+  .quiz:has(.quiz-pic) { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; column-gap: 22px; }
+  .quiz:has(.quiz-pic) > .quiz-pic { grid-row: 1 / span 3; grid-column: 1; margin: 0; width: 100%; }
+  .quiz:has(.quiz-pic) > :not(.quiz-pic) { grid-column: 2; }
+  .quiz-pic img { max-height: 54dvh; }
+  .quiz-flag img { max-height: 40dvh; }
+  .opts:not(.opts-long) { grid-template-columns: 1fr 1fr; }
+  .opt { min-height: 46px; }
+  .slide .quiz-pic { width: 100%; }
+  .slide .quiz-pic img { max-height: 44dvh; }
+}
+
+/* A pop quiz in Scroll on a phone on its side: the question on the left, the answers on the right. */
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  .slide-quiz {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 26px; align-content: center; align-content: safe center;
+    padding-left: max(24px, calc((100% - 900px) / 2)); padding-right: max(24px, calc((100% - 900px) / 2));
+  }
+  .slide-quiz > * { max-width: none; margin: 0; }
+  .slide-quiz .quiz-holder, .slide-quiz .quiz { display: contents; }
+  .slide-quiz > .sticker, .slide-quiz > .slide-title, .slide-quiz .clue, .slide-quiz .clues, .slide-quiz .quiz > .quiz-pic { grid-column: 1; }
+  .slide-quiz > .sticker { justify-self: start; }
+  .slide-quiz .opts, .slide-quiz .hl { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+  .slide-quiz .opts:not(.opts-long) { grid-template-columns: 1fr; }
+  .slide-quiz .quiz-out { grid-column: 1 / -1; }
+  .slide-quiz .slide-title { font-size: clamp(22px, 3.4vw, 28px); margin: 2px 0 10px; }
+  .slide-quiz .clue { margin: 0; }
+  .slide-quiz .quiz > .quiz-pic { width: min(100%, 260px); justify-self: start; }
+  .slide-quiz .quiz > .quiz-pic img { max-height: 30dvh; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  /* The two cards of "Which is bigger" side by side, the VS sticker between them. */
+  .slide-quiz .hl { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+  .slide-quiz .hl .vs { margin: auto -14px; align-self: center; }
+  .slide-quiz .hl .pic, .slide-quiz .hl .pic-body { min-height: min(170px, calc(100dvh - 150px)); }
+  .slide-quiz .hl .pic-title { font-size: 17px; }
+  /* Answers a little tighter, so four of them fit beside the question. */
+  .slide-quiz .opts { gap: 8px; }
+  .slide-quiz .opt { min-height: 40px; padding: 6px 12px; font-size: 14.5px; }
+  .slide-quiz .opt .k { width: 26px; height: 26px; font-size: 13px; }
+  .slide-quiz .clue { font-size: clamp(18px, 3vw, 24px); padding: 10px 14px; }
+  .slide-quiz .clues li { font-size: 15px; padding: 6px 12px; }
+  .slide-quiz > .sticker { margin: 0 0 6px; }
+}
+/* A pop quiz on a short phone screen standing up: tighter, so the four answers sit above the tab bar. */
+@media (max-height: 700px) and (max-aspect-ratio: 5/4) {
+  .slide-quiz { padding-top: 62px; }
+  .slide-quiz > .sticker { margin: 4px 0 6px; }
+  .slide-quiz .slide-title { margin: 0 0 8px; font-size: clamp(22px, 6.2vw, 28px); }
+  .slide-quiz .quiz { gap: 10px; }
+  .slide-quiz .opts { gap: 7px; }
+  .slide-quiz .opt { min-height: 44px; padding: 7px 12px; font-size: 15px; }
+  .slide-quiz .opt .k { width: 26px; height: 26px; font-size: 13px; }
+  .slide-quiz .opts-long .opt { font-size: 14px; padding-top: 7px; padding-bottom: 7px; }
+  .slide-quiz .clues { gap: 6px 8px; }
+  .slide-quiz .clues li { font-size: 15.5px; padding: 6px 12px 7px; }
+  .slide-quiz .clue { font-size: clamp(19px, 5.6vw, 24px); }
+  .slide-quiz .clue-long { font-size: 16px; }
+  .slide .hl .pic, .slide .hl .pic-body { min-height: 112px; }
+}

@@ -45,11 +45,17 @@ export const L_WORDS = ["L", "Nope", "Not it", "Plot twist", "Oof", "Down bad", 
 
 export const COLORS = ["lime", "pink", "blue", "orange", "lilac", "mint", "yellow"];
 
-/** A picture from a public CDN: lazy, no referrer, and it removes itself if it fails. */
+/** A picture from a public CDN: lazy, no referrer, one retry (phones drop images on mobile data), then it removes itself. */
 export function pic(src: string | undefined, alt = "", cls = ""): HTMLImageElement | null {
   if (!src) return null;
   const el = h("img", { src, alt, class: cls || null, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" }) as HTMLImageElement;
+  let retried = false;
   el.addEventListener("error", () => {
+    if (!retried) {
+      retried = true;
+      setTimeout(() => (el.src = `${src}${src.includes("?") ? "&" : "?"}retry=1`), 1500);
+      return;
+    }
     const box = el.closest(".pic, .polaroid, .art, .banner, .saved-card, .hole, .quiz-pic");
     el.remove();
     box?.classList.add("noimg");

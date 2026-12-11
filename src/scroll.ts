@@ -29,6 +29,29 @@ const FEED_ICON: Partial<Record<FeedId, IconName>> = {
 
 const wiki = (u: string): Link[] => [{ t: "Wikipedia", u }];
 
+/**
+ * "First one. Second one. And a third that the source cut off…" → ["First one.", "Second one."].
+ * A last piece that doesn't end a sentence (a feed's "…" or a bare cut) goes, as long as a whole
+ * sentence comes before it; a card never ends mid-thought.
+ */
+function sentencesOf(text: string): string[] {
+  const bits = text
+    .replace(/<!\[CDATA\[|\]\]>/g, "") // leftovers from a feed's markup
+    .trim()
+    .split(/(?<=[.!?]["”’)]?)\s+(?=[\p{Lu}\p{N}“"‘(])/u)
+    .filter(Boolean);
+  // "Dr. Who", "the U.S. Army", "J. R. R. Tolkien": not the end of a sentence.
+  const parts: string[] = [];
+  for (const b of bits) {
+    const last = parts[parts.length - 1];
+    if (last && /(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|Prof|Gen|Sgt|Mt|vs|etc|approx|No|Vol|Inc|Ltd|Co|U\.S|U\.K|e\.g|i\.e|[A-Z])\.$/.test(last)) parts[parts.length - 1] = `${last} ${b}`;
+    else parts.push(b);
+  }
+  const ends = (s: string) => /[.!?]["”’)]?$/.test(s) && !/(\.\.\.|…)$/.test(s);
+  while (parts.length > 1 && !ends(parts[parts.length - 1])) parts.pop();
+  return parts;
+}
+
 /** The culture pools (charts, Steam, anime...) as cards: each says why it's here. */
 function fromPool(pool: PoolId, i: Item): Card | null {
   if (!i.link) return null;
@@ -173,6 +196,10 @@ export function scrollView() {
         el.dataset.i = String(count);
         feed.append(el);
         io.observe(el);
+        if (s.kind === "card") {
+          fit(el);
+          prefit.observe(el);
+        }
       }
     } finally {
       busy = false;
@@ -193,6 +220,7 @@ export function scrollView() {
     const img = pic(s.img, "");
     const long = s.text.length + s.title.length > 300;
     const polaroid = img ? h("div", { class: `polaroid ${long ? "short" : ""}`, "aria-hidden": "true" }, img, h("div", { class: "art-fallback" }, badge(art))) : null;
+    if (!polaroid) el.classList.add("textonly");
     const find = { title: s.title, link, img: s.img, from: s.k };
     const heart = h("button", { "aria-label": "Save", "aria-pressed": String(isSaved(state, link)), class: isSaved(state, link) ? "on" : "" }, icon("heart"));
     const setHeart = (on: boolean) => {
@@ -222,28 +250,105 @@ export function scrollView() {
         lastTap = 0;
       } else lastTap = now;
     });
-    const parts: (Node | null)[] = [
-      polaroid,
+    const text = h("p", { class: "slide-text", text: s.text });
+    texts.set(el, sentencesOf(s.text));
+    const body = h(
+      "div",
+      { class: "slide-body" },
       h("span", { class: `sticker ${i % 2 ? "r" : ""}` }, icon(art), s.k),
       h("h2", { class: `slide-title ${s.title.length > 90 ? "slide-title-long" : ""} ${polaroid ? "" : "slide-title-big"}`, text: s.title }),
-      s.sub ? h("p", { class: "slide-sub", text: s.sub }) : null,
-      h("p", { class: "slide-text", text: s.text }),
+      ...(s.sub ? [h("p", { class: "slide-sub", text: s.sub })] : []),
+      text,
       h(
         "div",
         { class: "links" },
         ...s.links.slice(0, 3).map((l) => h("a", { class: "chip", href: l.u, target: "_blank", rel: "noopener", onClick: () => track("scroll-open") }, l.t, icon("open"))),
       ),
-      i === 1 ? h("p", { class: "hint", "aria-hidden": "true" }, icon("chevron")) : null,
-      h("div", { class: "rail" }, heart, h("button", { "aria-label": "Share", onClick: () => shareOut(s.title, link) }, icon("share"))),
-    ];
+      ...(i === 1 ? [h("p", { class: "hint", "aria-hidden": "true" }, icon("chevron"))] : []),
+    );
+    const parts: (Node | null)[] = [polaroid, body, h("div", { class: "rail" }, heart, h("button", { "aria-label": "Share", onClick: () => shareOut(s.title, link) }, icon("share")))];
     el.append(...parts.filter((x): x is Node => Boolean(x)));
   }
+
+  // ---------- fitting each card to the screen it's on ----------
+  // A card shows as many whole sentences as fit, never a line cut in half. If even one sentence
+  // won't fit beside a decent picture, the picture goes and the words stay.
+  const texts = new WeakMap<HTMLElement, string[]>();
+  const PIC_MIN = 120;
+  const sizeKey = () => `${innerWidth}x${innerHeight}`;
+
+  function fit(el: HTMLElement) {
+    const all = texts.get(el);
+    const text = el.querySelector<HTMLElement>(".slide-text");
+    if (!all || !text || !el.isConnected) return;
+    const pol = el.querySelector<HTMLElement>(".polaroid");
+    const hint = el.querySelector<HTMLElement>(".hint");
+    const side = getComputedStyle(el).display === "grid"; // picture beside the words (wide screens)
+    el.classList.remove("nopic", "squeezed");
+    if (hint) hint.hidden = false;
+    const pad = (k: "paddingTop" | "paddingBottom") => parseFloat(getComputedStyle(el)[k]) || 0;
+    const over = () => {
+      const r = el.getBoundingClientRect();
+      const floor = r.bottom - pad("paddingBottom") + 2;
+      const roof = r.top + pad("paddingTop") - 14; // a tilted picture pokes up a little
+      return [...el.children].some((k) => {
+        if (k.classList.contains("rail") || k.classList.contains("heart-pop")) return false;
+        const b = k.getBoundingClientRect();
+        return b.height > 0 && (b.bottom > floor || b.top < roof); // a hidden picture has no box
+      });
+    };
+    const tight = () => !side && !!pol && !el.classList.contains("nopic") && pol.getBoundingClientRect().height < PIC_MIN;
+    let n = all.length;
+    const show = (k: number) => (text.textContent = all.slice(0, k).join(" "));
+    show(n);
+    if ((over() || tight()) && hint) hint.hidden = true;
+    while (n > 1 && (over() || tight())) show(--n);
+    if ((over() || tight()) && pol) {
+      // No room for a picture worth looking at: drop it, then give the words back.
+      el.classList.add("nopic");
+      while (n < all.length) {
+        show(n + 1);
+        if (over()) {
+          show(n);
+          break;
+        }
+        n += 1;
+      }
+    }
+    if (over()) el.classList.add("squeezed"); // a tiny screen and a very long headline: the last resort
+    el.dataset.fit = sizeKey();
+  }
+
+  // Cards near the screen are refitted when the window changes size or turns; the rest when they come close.
+  const prefit = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting && (e.target as HTMLElement).dataset.fit !== sizeKey()) fit(e.target as HTMLElement);
+    },
+    { root: feed, rootMargin: "150% 0px" },
+  );
+  let resizing = 0;
+  const refitNear = () => {
+    cancelAnimationFrame(resizing);
+    resizing = requestAnimationFrame(() => {
+      const box = feed.getBoundingClientRect();
+      for (const el of feed.querySelectorAll<HTMLElement>(".slide")) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > box.top - box.height * 1.5 && r.top < box.bottom + box.height * 1.5) fit(el);
+      }
+    });
+  };
+  addEventListener("resize", refitNear);
+  void document.fonts?.ready.then(refitNear);
+  onLeave(() => {
+    prefit.disconnect();
+    removeEventListener("resize", refitNear);
+  });
 
   function quizCard(el: HTMLElement, q: Quiz) {
     el.classList.add("slide-quiz");
     const g = GENRE[q.g];
-    const holder = h("div", {});
-    const out = h("div", {});
+    const holder = h("div", { class: "quiz-holder" });
+    const out = h("div", { class: "quiz-out" });
     const draw = (pick: number | null) => holder.replaceChildren(quizBody(q, pick != null, pick, answer));
     const answer = (k: number) => {
       const right = k === q.answer;
@@ -255,6 +360,10 @@ export function scrollView() {
       const v = verdict(right, null, q.why, q.link);
       out.replaceChildren(v);
       if (right) boom(v);
+      // On a short screen the verdict lands below the tab bar: bring it up inside the card.
+      requestAnimationFrame(() => {
+        if (el.scrollHeight > el.clientHeight + 4) el.scrollTo({ top: el.scrollHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
       track("scroll-quiz");
     };
     draw(null);

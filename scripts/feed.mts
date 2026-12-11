@@ -145,7 +145,8 @@ export const domain = (u: string) => {
 };
 export const tag = (xml: string, name: string) => {
   const m = xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, "i"));
-  return m ? m[1].replace(/^<!\[CDATA\[|\]\]>$/g, "").trim() : "";
+  // CDATA wrappers anywhere in the value, whitespace or not ("text ]]>" slipped through before).
+  return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, "").trim() : "";
 };
 const attr = (xml: string, name: string, a: string) => xml.match(new RegExp(`<${name}\\s[^>]*${a}="([^"]+)"`, "i"))?.[1] || "";
 export const httpsOnly = (u?: string) => (u && /^https:\/\//.test(u) ? u : undefined);
@@ -211,12 +212,19 @@ async function youtube(r: Rand): Promise<Post[]> {
     for (const b of entries) {
       const title = clean(tag(b, "title"));
       const vid = tag(b, "yt:videoId");
-      // Descriptions open with the hook and end in links and sponsors: keep the hook.
-      const desc = tag(b, "media:description")
-        .split(/\n+/)
-        .map(decode)
-        .filter((l) => !/https?:\/\/|sponsor|patreon|merch|use code|discount|subscribe|follow us|#\w|^\W*$|ad-free|nebula|brilliant|squarespace|curiositystream/i.test(l))
-        .join(" ");
+      // Descriptions open with the hook and end in links, chapters and credits: keep the hook,
+      // and stop at the first list ("Timestamps:", "0:00 - Intro", "On arithmetic codes:", "Music by").
+      const lines: string[] = [];
+      for (const raw of tag(b, "media:description").split(/\n+/)) {
+        const l = decode(raw).trim();
+        if (/^(timestamps|chapters|links|sources|references|resources|credits|further reading|related|music|thanks|special thanks|other connections|support|written by|animation|edited by)\b|^\d{1,2}:\d{2}|^[-–•*]\s|:$/i.test(l)) {
+          if (lines.length) break;
+          continue;
+        }
+        if (/https?:\/\/|sponsor|patreon|merch|use code|discount|subscribe|follow us|#\w|^\W*$|ad-free|nebula|brilliant|squarespace|curiositystream/i.test(l)) continue;
+        lines.push(l);
+      }
+      const desc = lines.join(" ");
       const why = explain(noEmoji(desc), 260);
       if (!vid || !title || why.length < 50 || !calm(`${title} ${why}`) || /#shorts/i.test(b)) continue;
       out.push({ k: name, title, text: why, img: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, icon: "play", links: [{ t: "YouTube", u: `https://www.youtube.com/watch?v=${vid}` }] });
