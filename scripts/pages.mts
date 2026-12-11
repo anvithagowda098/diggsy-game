@@ -212,7 +212,8 @@ export function routeOf(path: string, base: string, digs: Dig[]): { page: Page; 
 
 async function main() {
   const base = process.env.BASE_PATH || "/";
-  const site = process.env.SITE_URL?.replace(/\/+$/, "");
+  // Cloudflare Pages sets CF_PAGES during its builds: the site lives at diggsy.pages.dev.
+  const site = (process.env.SITE_URL || (process.env.CF_PAGES ? "https://diggsy.pages.dev" : "")).replace(/\/+$/, "") || undefined;
   const dist = fileURLToPath(new URL("../dist/", import.meta.url));
   const template = await readFile(`${dist}index.html`, "utf8");
   if (!template.includes("<!--diggsy:body-->")) throw new Error("dist/index.html has no <!--diggsy:body--> placeholder");

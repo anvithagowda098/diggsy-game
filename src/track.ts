@@ -1,8 +1,8 @@
 // Free, cookie-free counting with GoatCounter (no consent banner needed).
-// Set VITE_GOATCOUNTER to your endpoint, e.g. https://diggsy.goatcounter.com/count.
-// Unset, every call here does nothing.
+// Counts at diggsy.goatcounter.com unless VITE_GOATCOUNTER names another endpoint.
+// GoatCounter's script skips localhost, so local previews aren't counted.
 
-const ENDPOINT = import.meta.env.VITE_GOATCOUNTER as string | undefined;
+const ENDPOINT = (import.meta.env.VITE_GOATCOUNTER as string | undefined) || "https://diggsy.goatcounter.com/count";
 
 export function initTracking() {
   if (!ENDPOINT) return;
