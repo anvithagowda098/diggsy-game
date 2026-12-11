@@ -100,6 +100,9 @@ function answerLine(r: Round) {
 
 type PageOpts = { page: Page; today: Dig; dig?: Dig; lane?: string; base: string; site?: string; all?: Dig[]; ticker: Tick[] };
 
+/** A path on this copy ("/diggsy-game/daily/") as the same page at the home address. */
+const home = (o: { site?: string; base: string }, path: string) => `${o.site}/${path.startsWith(o.base) ? path.slice(o.base.length) : path.replace(/^\//, "")}`;
+
 function meta(o: PageOpts): { path: string; title: string; description: string; og: string } {
   const { base, today } = o;
   const lane = LANES.find((l) => l.id === o.lane);
@@ -155,12 +158,13 @@ export function renderPage(html: string, o: PageOpts): string {
     `<meta property="og:title" content="${esc(m.og)}">`,
     `<meta property="og:description" content="${esc(m.description)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    o.site ? `<meta property="og:image" content="${esc(o.site + o.base)}og.png">` : "",
+    // SITE_URL is the home site's root; this copy's own folder (/diggsy-game/ on GitHub Pages) is dropped.
+    o.site ? `<meta property="og:image" content="${esc(home(o, o.base))}og.png">` : "",
     // Size and words for the preview, so WhatsApp and X draw it right away.
     o.site ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : "",
     o.site ? `<meta property="og:image:alt" content="Diggsy: You were going to scroll anyway. Brain rot, reversed.">` : "",
-    o.site ? `<meta property="og:url" content="${esc(o.site + m.path)}">` : "",
-    o.site ? `<link rel="canonical" href="${esc(o.site + m.path)}">` : "",
+    o.site ? `<meta property="og:url" content="${esc(home(o, m.path))}">` : "",
+    o.site ? `<link rel="canonical" href="${esc(home(o, m.path))}">` : "",
   ]
     .filter(Boolean)
     .join("\n    ");
@@ -237,9 +241,9 @@ async function main() {
 
   if (site) {
     const urls = [base, `${base}daily/`, `${base}clock/`, ...LANES.map((l) => `${base}clock/${l.id}/`), `${base}scroll/`, `${base}dig/`, ...digs.map((d) => `${base}dig/${d.n}/`)];
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(site + u)}</loc></url>`).join("\n")}\n</urlset>\n`;
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(home({ site, base }, u))}</loc></url>`).join("\n")}\n</urlset>\n`;
     await writeFile(`${dist}sitemap.xml`, sitemap);
-    await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${site}${base}sitemap.xml\n`);
+    await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${home({ site, base }, base)}sitemap.xml\n`);
   }
   console.info(`Wrote Scroll, Daily (Dig #${today.n}), Endless, ${LANES.length} lanes, Burrow, ${digs.length} archive pages and the list${site ? ", sitemap and robots.txt" : ""}.`);
 }
