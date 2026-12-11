@@ -1,0 +1,144 @@
+{
+  "n": 3,
+  "date": "2026-12-11",
+  "dataDate": "2026-12-10",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Mogging"
+          },
+          {
+            "t": "Clanker"
+          },
+          {
+            "t": "Malfoid"
+          },
+          {
+            "t": "Steal a Brainrot"
+          }
+        ],
+        "answer": 2,
+        "why": "Malfoid is a fan-made trend of depicting a gender-bend (or \"Rule 63\") version of the Harry Potter franchise character Draco Malfoy.",
+        "link": "https://en.wikipedia.org/wiki/Malfoid",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Malfoid_by_Precipitation24.png/500px-Malfoid_by_Precipitation24.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Malfoid_by_Precipitation24.png/500px-Malfoid_by_Precipitation24.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "prompt": "What is “Steal a Brainrot”?",
+        "opts": [
+          {
+            "t": "A 2025 multiplayer video game developed by SpyderSammy"
+          },
+          {
+            "t": "A series of internet memes characterized by AI-generated absurd and surrealist images of creatures who are mostly given ___-inspired names"
+          },
+          {
+            "t": "A wild raccoon living in Seattle, Washington, United States"
+          },
+          {
+            "t": "A colloquialism denoting the act of cultivating an appearance of effortless charisma"
+          }
+        ],
+        "answer": 0,
+        "why": "Steal a Brainrot is a 2025 multiplayer video game developed by SpyderSammy (or simply known as Sammy) released on Roblox. The game centers around buying and stealing Brainrots—characters drawn from the Italian brainrot memes.",
+        "link": "https://en.wikipedia.org/wiki/Steal_a_Brainrot"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "Rob Lowe"
+          },
+          {
+            "t": "Nathan Fielder"
+          },
+          {
+            "t": "Elon Musk"
+          },
+          {
+            "t": "Maddie Ziegler"
+          }
+        ],
+        "answer": 2,
+        "why": "Elon Musk admits Tesla is rushing Cybercab sales to make Marques Brownlee shave his head",
+        "link": "https://www.dexerto.com/youtube/elon-musk-admits-tesla-is-rushing-cybercab-sales-to-make-marques-brownlee-shave-his-head-3435506/",
+        "clue": "_____ admits Tesla is rushing Cybercab sales to make Marques Brownlee shave his head"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “Ebenezer”?",
+        "opts": [
+          {
+            "t": "Film by Ti West"
+          },
+          {
+            "t": "2027 American film"
+          },
+          {
+            "t": "American television series (2025–present)"
+          },
+          {
+            "t": "2004 film by Alex Proyas"
+          }
+        ],
+        "answer": 0,
+        "why": "Ebenezer (also known as Ebenezer: A Christmas Carol) is a 2026 Gothic film directed and co-edited by Ti West, and written by Nathaniel Halpern, based on the 1843 novel A Christmas Carol by Charles Dickens. Johnny Depp stars as Ebenezer Scrooge, alongside Rupert Grint, Andrea Riseborough, Sam Claflin, Daisy Ridley, Tramell Tillman, and Ian McKellen.",
+        "link": "https://en.wikipedia.org/wiki/Ebenezer_(2026_film)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "Jennifer Lawrence"
+          },
+          {
+            "t": "Olivia Colman"
+          },
+          {
+            "t": "Malin Akerman"
+          },
+          {
+            "t": "Sara Boustany"
+          }
+        ],
+        "answer": 0,
+        "why": "Jennifer Lawrence: American actress and film producer (born 1990). One of the most looked-up people on Wikipedia this week.",
+        "link": "https://en.wikipedia.org/wiki/Jennifer_Lawrence",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg/500px-Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg/500px-Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    }
+  ],
+  "hole": {
+    "title": "U.S. Route 101",
+    "extract": "A former section of U.S. Route 101 was nicknamed the \"Bloody Bayshore\" for its frequent collisions. U.S. Route 101, or U.S. Highway 101 (US 101), is a major north–south highway that traverses the states of California, Oregon, and Washington on the West Coast of the United States.",
+    "link": "https://en.wikipedia.org/wiki/U.S._Route_101",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/US_101.svg/500px-US_101.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-11T06:56:21.723Z"
+}
