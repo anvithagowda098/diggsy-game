@@ -789,3 +789,9 @@ body.feed-mode .answers { display: none; }
   .slide-quiz .clue-long { font-size: 16px; }
   .slide .hl .pic, .slide .hl .pic-body { min-height: 112px; }
 }
+
+/* The written description of Diggsy for search engines and readers without JavaScript (pages.mts). */
+.about-static { max-width: 640px; margin: 0 auto; padding: 24px 16px 120px; font-size: 17px; line-height: 1.5; }
+.about-static h1 { font-size: 34px; margin-bottom: 12px; }
+.about-static p, .about-static ul { margin: 0 0 12px; }
+.js .about-static { display: none; }

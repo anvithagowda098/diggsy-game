@@ -171,6 +171,20 @@ export function renderPage(html: string, o: PageOpts): string {
 
   const boot = { page: o.page, latest: o.today.n, today: o.today, dig: o.page === "archive" ? o.dig : undefined, ticker: o.page === "today" ? o.ticker : [], lane: o.lane };
   let body = `<script type="application/json" id="dig-data">${safeJson(boot)}</script>`;
+  // What Diggsy is, in plain words, for anything that reads the page without running it: search
+  // engines, link previews, research tools. The app hides it (html.js) and draws itself instead.
+  body += `
+  <section class="about-static" aria-label="About Diggsy">
+    <h1>Diggsy: a doomscroll that teaches you things</h1>
+    <p>You were going to scroll anyway. Brain rot, reversed. Diggsy is a free, endless, full-screen feed of random knowledge: space, physics, weird animals, word origins, history rabbit holes, maps, museum art, explainer videos and what the internet is talking about this week. Every card explains itself in a few sentences and links out to read more.</p>
+    <p>Games are built in:</p>
+    <ul>
+      <li><a href="${o.base}">Scroll</a>: the endless feed, with a pop quiz every few cards.</li>
+      <li><a href="${o.base}daily/">Daily Dig</a>: five questions about what the internet did this week (memes, slang, who everyone is looking up and why). The same for everyone, new every evening.</li>
+      <li><a href="${o.base}clock/">Endless</a>: trivia lanes with three lives: this week online, flags and capitals, word origins, brain bugs, history and more.</li>
+    </ul>
+    <p>No login, no ads, no cookies. Today's Daily Dig #${o.today.n}: ${esc(topics(o.today))}. <a href="${o.base}dig/">Past Digs and their answers</a>.</p>
+  </section>`;
   if (o.page === "archive" && o.dig) {
     const d = o.dig;
     body += `

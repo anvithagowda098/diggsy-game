@@ -7,6 +7,7 @@
       // Diggsy lives at diggsy.pages.dev now. The old github.io address sends players on, with
       // their streak and saved finds in the link's #fragment (which never goes to any server);
       // the new address takes them in if it has nothing of its own yet.
+      document.documentElement.classList.add("js"); // the app draws the page; the written version hides
       (function () {
         var K = "diggsy:v1", HOME = "https://diggsy.pages.dev";
         try {
@@ -34,7 +35,7 @@
   </head>
   <body>
     <main id="app" class="wrap">
-      <noscript><p>Diggsy is a two-minute daily game. It needs JavaScript to play.</p></noscript>
+      <noscript><p>Diggsy needs JavaScript to scroll and play.</p></noscript>
     </main>
     <!--diggsy:body-->
     <script type="module" src="/src/main.ts"></script>
