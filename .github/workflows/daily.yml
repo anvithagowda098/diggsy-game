@@ -52,7 +52,7 @@ jobs:
         env:
           BASE_PATH: ${{ vars.BASE_PATH || format('{0}/', steps.pages.outputs.base_path) }}
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
-          VITE_GOATCOUNTER: ${{ vars.GOATCOUNTER_URL }}
+          VITE_GOATCOUNTER: ${{ vars.GOATCOUNTER_URL || 'https://diggsy.goatcounter.com/count' }} # free, cookie-free counting
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

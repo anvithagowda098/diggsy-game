@@ -156,6 +156,9 @@ export function renderPage(html: string, o: PageOpts): string {
     `<meta property="og:description" content="${esc(m.description)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     o.site ? `<meta property="og:image" content="${esc(o.site + o.base)}og.png">` : "",
+    // Size and words for the preview, so WhatsApp and X draw it right away.
+    o.site ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : "",
+    o.site ? `<meta property="og:image:alt" content="Diggsy: You were going to scroll anyway. Brain rot, reversed.">` : "",
     o.site ? `<meta property="og:url" content="${esc(o.site + m.path)}">` : "",
     o.site ? `<link rel="canonical" href="${esc(o.site + m.path)}">` : "",
   ]
