@@ -16,7 +16,7 @@ The look is "sticker-brutal": cream paper with a dot grid, thick ink outlines, h
 ## How it works
 
 ```
-GitHub Actions, daily ~8 pm IST             GitHub Pages (or Cloudflare Pages)
+GitHub Actions, daily ~8 pm IST             Cloudflare Pages (diggsy.pages.dev)
   npm run dig    → public/feed/*.json   →     /                 Scroll
                  → public/qs/*.json           /daily/           the Daily Dig (inline in the HTML)
                  → public/pools/*.json        /clock/, /clock/<lane>/
@@ -118,9 +118,17 @@ Other commands:
 **Before launch:**
 
 - Delete the test Digs in `data/digs/` so launch day is Dig #1.
-- Run `python scripts/assets/make-images.py` once to redraw the icons and the WhatsApp/link preview image (`og.png`).
+- The link preview (`public/og.png`) and the home-screen icons are drawn from `scripts/assets/og.html` and `scripts/assets/icon.html`. To redraw one, screenshot it with Chrome or Edge in headless mode at its size, for example `msedge --headless=new --window-size=1200,630 --screenshot=public/og.png scripts/assets/og.html`. Headless browsers won't open a window under about 500px, so draw `icon-512.png` and shrink it to make `apple-touch-icon.png` (180×180).
 
-## Put it online for free (GitHub Pages)
+## Where it lives
+
+The site is at **https://diggsy.pages.dev**, on Cloudflare Pages (free). Cloudflare builds it with `npm run build` into `dist` on every push to `main`, including the evening commit with the new Dig. During those builds Cloudflare sets `CF_PAGES`, and the build then uses `https://diggsy.pages.dev` as the site address. Node 24 comes from `.node-version`.
+
+The GitHub Pages copy at `anvithagowda098.github.io/diggsy-game` still builds every evening, but only to send people on. A script at the top of every page moves visitors to the same page on diggsy.pages.dev. Their streak and saved finds travel in the link's `#fragment`, which never reaches a server, and the new address keeps them only if it has nothing saved yet.
+
+Visits are counted, cookie-free, at `diggsy.goatcounter.com`.
+
+## Put a copy online for free (GitHub Pages)
 
 1. Create a **public** repo. Free accounts can only use GitHub Pages on public repos. That is fine here: there are no secrets in the code.
 2. Push this folder to the repo's `main` branch.
@@ -135,8 +143,8 @@ Optional settings, under **Settings → Secrets and variables → Actions**:
 |---|---|---|
 | `DIGGSY_CONTACT` | variable | The site URL or an email for the User-Agent. Wikimedia asks every client for a contact. |
 | `GROQ_API_KEY` | secret | Free tier. Writes better fakes for Real or cap. |
-| `GOATCOUNTER_URL` | variable | For example `https://diggsy.goatcounter.com/count`. Turns on free, cookie-free counting of plays, shares and link taps. |
-| `SITE_URL`, `BASE_PATH` | variables | Set these only with a custom domain: for example `https://diggsy.in` and `/`. |
+| `GOATCOUNTER_URL` | variable | Where visits are counted. Defaults to `https://diggsy.goatcounter.com/count`. |
+| `SITE_URL`, `BASE_PATH` | variables | The home address. Defaults to `https://diggsy.pages.dev`; change both for a custom domain, for example `https://diggsy.app` and `/`. |
 
 **Cloudflare Pages instead:**
 

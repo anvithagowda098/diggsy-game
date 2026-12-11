@@ -3,9 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script>
+      // Diggsy lives at diggsy.pages.dev now. The old github.io address sends players on, with
+      // their streak and saved finds in the link's #fragment (which never goes to any server);
+      // the new address takes them in if it has nothing of its own yet.
+      (function () {
+        var K = "diggsy:v1", HOME = "https://diggsy.pages.dev";
+        try {
+          if (/\.github\.io$/.test(location.hostname)) {
+            window.__diggsyMoving = true;
+            var s = localStorage.getItem(K);
+            var rest = location.pathname.replace(/^\/[^/]+/, "") || "/";
+            location.replace(HOME + rest + location.search + (s ? "#carry=" + encodeURIComponent(s) : location.hash));
+          } else if (location.hash.indexOf("#carry=") === 0) {
+            var v = decodeURIComponent(location.hash.slice(7));
+            JSON.parse(v);
+            if (!localStorage.getItem(K)) localStorage.setItem(K, v);
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>Diggsy</title>
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fff3dc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141118" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">

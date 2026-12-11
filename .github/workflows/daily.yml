@@ -1,5 +1,5 @@
 # Builds the day's Dig around 8 pm IST, saves it in the repo, and publishes the
-# site to GitHub Pages. Free on a public repo. Also runs on every push to main.
+# site: Cloudflare Pages (diggsy.pages.dev) rebuilds on that commit; the GitHub Pages copy forwards there.
 name: Daily Dig
 
 on:
@@ -51,7 +51,7 @@ jobs:
       - name: Build the site
         env:
           BASE_PATH: ${{ vars.BASE_PATH || format('{0}/', steps.pages.outputs.base_path) }}
-          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://diggsy.pages.dev' }} # the home address; this copy forwards there
           VITE_GOATCOUNTER: ${{ vars.GOATCOUNTER_URL || 'https://diggsy.goatcounter.com/count' }} # free, cookie-free counting
         run: npm run build
 

@@ -78,5 +78,8 @@ document.addEventListener("click", (e) => {
 });
 window.addEventListener("popstate", render);
 
-initTracking();
-render();
+// On the old github.io address the page is already on its way to diggsy.pages.dev (see index.html).
+if (!(window as unknown as { __diggsyMoving?: boolean }).__diggsyMoving) {
+  initTracking();
+  render();
+}

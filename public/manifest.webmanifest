@@ -1,15 +1,15 @@
 {
   "name": "Diggsy",
   "short_name": "Diggsy",
-  "description": "The daily two-minute dig into what India is curious about.",
+  "description": "You were going to scroll anyway. Brain rot, reversed.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f6f2",
-  "theme_color": "#1f62d8",
+  "background_color": "#fff3dc",
+  "theme_color": "#fff3dc",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
     { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ]
 }
