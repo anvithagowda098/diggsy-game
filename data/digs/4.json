@@ -1,0 +1,144 @@
+{
+  "n": 4,
+  "date": "2026-12-12",
+  "dataDate": "2026-12-11",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Silksong Sea of Sorrow update” trending?",
+        "opts": [
+          {
+            "t": "The singer says \"Anxiety\" uses \"Somebody That I Used to Know\" without a royalty agreement."
+          },
+          {
+            "t": "Users turn music group names into food puns, like Led Zeppole and The Rolling Scones."
+          },
+          {
+            "t": "A Utah-focused advocacy group's disturbing commercials warn about AI chatbots' risks to children."
+          },
+          {
+            "t": "Team Cherry's free Hollow Knight expansion takes players to Pharloom's long-forgotten sea."
+          }
+        ],
+        "answer": 3,
+        "why": "Team Cherry's free Hollow Knight expansion takes players to Pharloom's long-forgotten sea.",
+        "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/d072e16a3d4d"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "Sylvester Stallone"
+          },
+          {
+            "t": "Leigh Francis"
+          },
+          {
+            "t": "Rufus Sewell"
+          },
+          {
+            "t": "Alan Ritchson"
+          }
+        ],
+        "answer": 2,
+        "why": "Rufus Sewell: British actor (born 1967). One of the most looked-up people on Wikipedia this week.",
+        "link": "https://en.wikipedia.org/wiki/Rufus_Sewell",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Rufus_Sewell_%28cropped%29.png/500px-Rufus_Sewell_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Rufus_Sewell_%28cropped%29.png/500px-Rufus_Sewell_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "Slay the Spire 2"
+          },
+          {
+            "t": "The Game Awards 2026"
+          },
+          {
+            "t": "Stardew Valley"
+          },
+          {
+            "t": "Rocket League"
+          }
+        ],
+        "answer": 1,
+        "why": "Everything announced at The Game Awards 2026",
+        "link": "https://www.dexerto.com/gaming/everything-announced-at-the-game-awards-2026-3435783/",
+        "clue": "Everything announced at _____"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Clanker"
+          },
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "Italian brainrot"
+          },
+          {
+            "t": "Mogging"
+          }
+        ],
+        "answer": 2,
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Ironmouse” take off?",
+        "opts": [
+          {
+            "t": "Twitch"
+          },
+          {
+            "t": "Roblox"
+          },
+          {
+            "t": "X (Twitter)"
+          },
+          {
+            "t": "Discord"
+          }
+        ],
+        "answer": 0,
+        "why": "Ironmouse (born January 11) is a Puerto Rican VTuber, singer, and Twitch streamer. Active since 2017, she was a founding member of the U.S.-based VTuber agency VShojo and was part of the organization from November 2020 until her departure in July 2025.",
+        "link": "https://en.wikipedia.org/wiki/Ironmouse"
+      }
+    }
+  ],
+  "hole": {
+    "title": "German Mission House",
+    "extract": "Over the course of several decades, the missionaries of New Zealand's German Mission House failed to convert a single person. The German Mission House (also known as the Maunganui Stone Cottage) is a 19th-century stone cottage at Maunganui on northern Chatham Island, New Zealand.",
+    "link": "https://en.wikipedia.org/wiki/German_Mission_House",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Stone_Cottage_%2852785346873%29.jpg/500px-Stone_Cottage_%2852785346873%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-12T06:55:02.955Z"
+}
