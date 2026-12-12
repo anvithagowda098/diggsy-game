@@ -126,7 +126,7 @@ The site is at **https://diggsy.pages.dev**, on Cloudflare Pages (free). Cloudfl
 
 The GitHub Pages copy at `anvithagowda098.github.io/diggsy-game` still builds every evening, but only to send people on. A script at the top of every page moves visitors to the same page on diggsy.pages.dev. Their streak and saved finds travel in the link's `#fragment`, which never reaches a server, and the new address keeps them only if it has nothing saved yet.
 
-Visits are counted, cookie-free, at `diggsy.goatcounter.com`.
+Visits are counted, cookie-free, at `diggsy.goatcounter.com`. To see whether people come back, the app also sends plain event names, worked out on the player's own device from what it already stores, with no ID or anything about the person: `visit-day-1` for someone new, `visit-day-2`/`3`/`5`/`7`/`14`/`30`… on their nth different day, `back-next-day`, `back-within-a-week` or `back-after-a-week` once per day they return, and `streak-2`/`3`/`5`/`7`… when a Daily streak reaches that length.
 
 ## Put a copy online for free (GitHub Pages)
 

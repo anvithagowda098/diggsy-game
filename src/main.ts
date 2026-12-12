@@ -3,7 +3,8 @@
 
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "./style.css";
-import { boot, parseRoute, runLeave, setRenderer, go, type Page } from "./app.ts";
+import { boot, parseRoute, runLeave, setRenderer, go, state, type Page } from "./app.ts";
+import { markVisit, save } from "./store.ts";
 import { BASE, h } from "./ui.ts";
 import { icon, type IconName } from "./icons.ts";
 import { laneById } from "./lanes.ts";
@@ -11,7 +12,7 @@ import { listView, todayView } from "./today.ts";
 import { clockView, laneView } from "./clock.ts";
 import { scrollView } from "./scroll.ts";
 import { burrowView } from "./burrow.ts";
-import { initTracking } from "./track.ts";
+import { initTracking, track } from "./track.ts";
 
 const TABS: { page: Page; path: string; art: IconName; label: string }[] = [
   { page: "scroll", path: BASE, art: "feed", label: "Scroll" },
@@ -81,5 +82,11 @@ window.addEventListener("popstate", render);
 // On the old github.io address the page is already on its way to diggsy.pages.dev (see index.html).
 if (!(window as unknown as { __diggsyMoving?: boolean }).__diggsyMoving) {
   initTracking();
+  // Once a day: count that they came back (anonymously, see markVisit in store.ts).
+  const returns = markVisit(state);
+  if (returns.length) {
+    save(state);
+    returns.forEach(track);
+  }
   render();
 }

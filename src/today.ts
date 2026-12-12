@@ -3,7 +3,7 @@
 import { ROUND_NAMES, type Card, type Dig, type Round } from "./types.ts";
 import { boot, cleanName, mount, nav, setFocusMode, state, topbar } from "./app.ts";
 import { BASE, W_WORDS, boom, buzz, countUp, exact, fmt, h, nice, pic, rand, shareOut, toast, whatsapp, type Child } from "./ui.ts";
-import { currentStreak, finish, save, type Play } from "./store.ts";
+import { MILESTONES, currentStreak, finish, save, type Play } from "./store.ts";
 import { track } from "./track.ts";
 import { LANES } from "./lanes.ts";
 import { FORMAT, GENRE } from "./genres.ts";
@@ -313,6 +313,8 @@ function endGame() {
   const play = playFor(dig.n);
   if (!play.done) {
     const r = finish(state, dig.n, live);
+    // A Daily streak reaching 2, 3, 5, 7... days: counted with no ID, like return visits.
+    if (r.streakMoved && MILESTONES.includes(state.streak)) track(`streak-${state.streak}`);
     save(state);
     track(live ? "dig-finish" : "dig-finish-archive");
     renderResult(r);
