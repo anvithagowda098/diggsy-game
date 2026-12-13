@@ -1,0 +1,142 @@
+{
+  "n": 5,
+  "date": "2026-12-13",
+  "dataDate": "2026-12-12",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “The Gilded Age”?",
+        "opts": [
+          {
+            "t": "British television series"
+          },
+          {
+            "t": "American historical drama television series"
+          },
+          {
+            "t": "2026 video game"
+          },
+          {
+            "t": "Annual video game awards ceremony"
+          }
+        ],
+        "answer": 1,
+        "why": "The Gilded Age is an American historical drama television series created and written by Julian Fellowes for HBO that is set in the United States during the Gilded Age, the boom years of the 1880s, in New York City. Originally announced in 2018 for NBC, it was later announced in May 2019 that the show had been moved to HBO.",
+        "link": "https://en.wikipedia.org/wiki/The_Gilded_Age_(TV_series)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "John Bennett Ramsey"
+          },
+          {
+            "t": "Dario Amodei"
+          },
+          {
+            "t": "Mel Brooks"
+          },
+          {
+            "t": "Leigh Francis"
+          }
+        ],
+        "answer": 1,
+        "why": "Dario Amodei: American businessman (born 1983). In the news: Anthropic CEO Dario Amodei says he turns to a horse named Calypso before major decisions.",
+        "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/67f1ad128312",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Dario_Amodei_at_TechCrunch_Disrupt_2023_01_%28cropped%29.jpg/500px-Dario_Amodei_at_TechCrunch_Disrupt_2023_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Dario_Amodei_at_TechCrunch_Disrupt_2023_01_%28cropped%29.jpg/500px-Dario_Amodei_at_TechCrunch_Disrupt_2023_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Male characters who aren't toxic” trending?",
+        "opts": [
+          {
+            "t": "The new flagship model for coding and professional work understands audio and video natively"
+          },
+          {
+            "t": "Users name fictional men, from Aragorn to Louis Creed, who avoid ___ masculinity."
+          },
+          {
+            "t": "Capcom's courtroom series gets a new entry, and a teaser has longtime fans guessing about Phoenix Wright."
+          },
+          {
+            "t": "The Nancy Grace ___ Space ___ debut pictures were unveiled in a live broadcast and press conference."
+          }
+        ],
+        "answer": 1,
+        "why": "Users name fictional men, from Aragorn to Louis Creed, who avoid toxic masculinity.",
+        "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/de0e39710173"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "prompt": "What is “Italian brainrot”?",
+        "opts": [
+          {
+            "t": "A colloquialism denoting the act of cultivating an appearance of effortless charisma"
+          },
+          {
+            "t": "A neologism and slang term denoting superiority over others"
+          },
+          {
+            "t": "A series of internet memes characterized by AI-generated absurd and surrealist images of creatures who are mostly given ___-inspired names"
+          },
+          {
+            "t": "A meme and social media trend associated with a growing affection for ___ culture"
+          }
+        ],
+        "answer": 2,
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names. The phenomenon quickly spread across social media platforms such as TikTok and Instagram, going viral owing to a combination of sloppy aesthetics, synthesized Italian voiceovers, grotesque or humorous visuals, abstract nature, and nonsensical narrative.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Misery” take off?",
+        "opts": [
+          {
+            "t": "TikTok"
+          },
+          {
+            "t": "Discord"
+          },
+          {
+            "t": "Reddit"
+          },
+          {
+            "t": "X (Twitter)"
+          }
+        ],
+        "answer": 0,
+        "why": "\"Misery\" (stylized as \"misery.\") is a song by the American singer Pupsies. It was released on March 18, 2026, and went viral on TikTok in the months following its release.",
+        "link": "https://en.wikipedia.org/wiki/Misery_(Pupsies_song)"
+      }
+    }
+  ],
+  "hole": {
+    "title": "1964 New York World's Fair pavilions",
+    "extract": "A New York man built a house with materials from several 1964 New York World's Fair pavilions. The 1964 New York World's Fair took place at Flushing Meadows–Corona Park in Queens, New York, United States, during 1964 and 1965. The fair included 139 pavilions with exhibits by 80 nations, 24 U.S. states, and 350 corporations.",
+    "link": "https://en.wikipedia.org/wiki/1964_New_York_World's_Fair_pavilions",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/1965_new_york_world_fair.jpg/500px-1965_new_york_world_fair.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-13T05:30:45.208Z"
+}
