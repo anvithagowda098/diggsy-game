@@ -1,0 +1,142 @@
+{
+  "n": 6,
+  "date": "2026-12-14",
+  "dataDate": "2026-12-13",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Grow a Garden” take off?",
+        "opts": [
+          {
+            "t": "Roblox"
+          },
+          {
+            "t": "YouTube"
+          },
+          {
+            "t": "X (Twitter)"
+          },
+          {
+            "t": "TikTok"
+          }
+        ],
+        "answer": 0,
+        "why": "Grow a Garden (colloquially abbreviated as GAG) is a free-to-play multiplayer idle video game released on Roblox on March 26, 2025. In it, players tend to their garden by buying seeds and harvesting crops for money.",
+        "link": "https://en.wikipedia.org/wiki/Grow_a_Garden"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “The Odyssey”?",
+        "opts": [
+          {
+            "t": "Upcoming film by Robert Eggers"
+          },
+          {
+            "t": "File-sharing website"
+          },
+          {
+            "t": "American historical drama television series"
+          },
+          {
+            "t": "Film by Christopher Nolan"
+          }
+        ],
+        "answer": 3,
+        "why": "The Odyssey is a 2026 epic action fantasy film written and directed by Christopher Nolan, who produced it with his wife Emma Thomas. An adaptation of Homer's ancient Greek epic poem the Odyssey, it stars an ensemble cast including Matt Damon, Tom Holland, Anne Hathaway, Robert Pattinson, Lupita Nyong'o, Samantha Morton,  Zendaya, and Charlize Theron.",
+        "link": "https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "The Game Awards"
+          },
+          {
+            "t": "Stardew Valley"
+          },
+          {
+            "t": "Yu-Gi-Oh! Master Duel"
+          },
+          {
+            "t": "It Takes Two"
+          }
+        ],
+        "answer": 0,
+        "why": "GTA 6 beats Clair Obsur’s record at The Game Awards, but there’s a catch",
+        "link": "https://www.dexerto.com/gta/gta-6-beats-clair-obsurs-record-at-the-game-awards-but-theres-a-catch-3435993/",
+        "clue": "GTA 6 beats Clair Obsur’s record at _____, but there’s a catch"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Dick Van Dyke turns 101” trending?",
+        "opts": [
+          {
+            "t": "Users celebrate the legendary actor and comedian, born December 13, 1925, on his birthday."
+          },
+          {
+            "t": "Users share how closely they match companions like Shadowheart, Gale, Karlach and Astarion."
+          },
+          {
+            "t": "___ gives publishers late 2027 cut-off for ordering discs for new games, but games can release in 2028"
+          },
+          {
+            "t": "The \"Saved by the Bell\" actress posted a cheeky video that stunned Gen X and millennial fans."
+          }
+        ],
+        "answer": 0,
+        "why": "Users celebrate the legendary actor and comedian, born December 13, 1925, on his birthday.",
+        "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5a00d396e6c8"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "Steal a Brainrot"
+          },
+          {
+            "t": "Performative male"
+          },
+          {
+            "t": "Becoming Chinese"
+          }
+        ],
+        "answer": 0,
+        "why": "Jimothy (born est. 2026) is a wild raccoon living in Seattle, Washington, United States.",
+        "link": "https://en.wikipedia.org/wiki/Jimothy",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Regulations on children's television programming in the United States",
+    "extract": "To comply with broadcasting regulations, some American TV stations claimed that tabloid shows and a Christmas special were educational. The broadcast of educational children's programming by terrestrial television stations in the United States is mandated by the Federal Communications Commission (FCC), under regulations colloquially referred to as the Children's Television Act (CTA), the E/I rules, or the Kid Vid rules.",
+    "link": "https://en.wikipedia.org/wiki/Regulations_on_children's_television_programming_in_the_United_States",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Jack_Hanna_feeds_a_giraffe.jpg/500px-Jack_Hanna_feeds_a_giraffe.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-14T04:48:05.198Z"
+}
