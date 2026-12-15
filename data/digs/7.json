@@ -1,0 +1,143 @@
+{
+  "n": 7,
+  "date": "2026-12-15",
+  "dataDate": "2026-12-14",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “2026 is the new 2016” take off?",
+        "opts": [
+          {
+            "t": "X (Twitter)"
+          },
+          {
+            "t": "Twitch"
+          },
+          {
+            "t": "Roblox"
+          },
+          {
+            "t": "TikTok"
+          }
+        ],
+        "answer": 3,
+        "why": "\"2026 is the new 2016\" is a phrase connected to a social media trend that started in late 2025 and became widely noticed in early 2026, where Internet users share posts showing the fashion, music, and online trends of 2016. It has appeared mainly on TikTok, Facebook, YouTube and Instagram and has been followed by online users, including celebrities and influencers.",
+        "link": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/JU_Mannequin_challenge_01.jpg/500px-JU_Mannequin_challenge_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Steal a Brainrot"
+          },
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "Mogging"
+          },
+          {
+            "t": "Becoming Chinese"
+          }
+        ],
+        "answer": 1,
+        "why": "Jimothy (born est. 2026) is a wild raccoon living in Seattle, Washington, United States.",
+        "link": "https://en.wikipedia.org/wiki/Jimothy",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "Sid Meier’s Civilization VI"
+          },
+          {
+            "t": "Drunken Goddess Reflux"
+          },
+          {
+            "t": "Zenless Zone Zero"
+          },
+          {
+            "t": "Grand Theft Auto VI"
+          }
+        ],
+        "answer": 1,
+        "why": "Drunken Goddess Reflux is already being cloned on Roblox after devs’ copying fears",
+        "link": "https://www.dexerto.com/gaming/drunken-goddess-reflux-is-already-being-cloned-on-roblox-after-devs-copying-fears-3436451/",
+        "clue": "_____ is already being cloned on Roblox after devs’ copying fears"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Avengers Doomsday” trending?",
+        "opts": [
+          {
+            "t": "Two American University students moved into a Frequency housing room smeared with ___."
+          },
+          {
+            "t": "‘___: ___’: First Reactions From the Premiere"
+          },
+          {
+            "t": "In an OpenAI commercial, a mom asks the chatbot whether pretzels caused her daughter's rash."
+          },
+          {
+            "t": "The young Lion turning heads at ___"
+          }
+        ],
+        "answer": 1,
+        "why": "‘Avengers: Doomsday’: First Reactions From the Premiere",
+        "link": "https://www.hollywoodreporter.com/movies/movie-news/avengers-doomsday-first-reactions-1236776874/"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “The Odyssey”?",
+        "opts": [
+          {
+            "t": "Film by Christopher Nolan"
+          },
+          {
+            "t": "American historical drama television series"
+          },
+          {
+            "t": "American multinational technology company"
+          },
+          {
+            "t": "British television series"
+          }
+        ],
+        "answer": 0,
+        "why": "The Odyssey is a 2026 epic action fantasy film written and directed by Christopher Nolan, who produced it with his wife Emma Thomas. An adaptation of Homer's ancient Greek epic poem the Odyssey, it stars an ensemble cast including Matt Damon, Tom Holland, Anne Hathaway, Robert Pattinson, Lupita Nyong'o, Samantha Morton,  Zendaya, and Charlize Theron.",
+        "link": "https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Thomas Storer",
+    "extract": "Navajo American mathematician Thomas Storer invented one of the standard notations for compactly and precisely describing string figures. Thomas Frederick Storer (1938 – November 9, 2006) was a Navajo American mathematician who studied combinatorics and cyclotomy. He was a professor at the University of Michigan, and was one of the first Native Americans to become a PhD mathematician.",
+    "link": "https://en.wikipedia.org/wiki/Thomas_Storer_(American_mathematician)",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Thomas_Storer_with_a_student.jpg/500px-Thomas_Storer_with_a_student.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-15T11:09:40.110Z"
+}
