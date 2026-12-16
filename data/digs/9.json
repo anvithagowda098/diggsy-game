@@ -1,0 +1,144 @@
+{
+  "n": 9,
+  "date": "2026-12-17",
+  "dataDate": "2026-12-15",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "prompt": "What is “Becoming Chinese”?",
+        "opts": [
+          {
+            "t": "A wild raccoon living in Seattle, Washington, United States"
+          },
+          {
+            "t": "A neologism and slang term denoting superiority over others"
+          },
+          {
+            "t": "A meme and social media trend associated with a growing affection for ___ culture"
+          },
+          {
+            "t": "A series of internet memes characterized by AI-generated absurd and surrealist images of creatures who are mostly given ___-inspired names"
+          }
+        ],
+        "answer": 2,
+        "why": "Becoming Chinese, also known as Chinamaxxing, is an internet meme and social media trend popularized by Generation Z during the mid-2020s associated with a growing affection for Chinese culture, society and philosophy among non-Chinese people, as well as an open appreciation of the rise of China as a successful great power. It is particularly prevalent among those living in the Western world who choose to adopt Chinese lifestyles, technologies and other \"Made in China\" consumer products, or publicly express admiration for the transport, energy and public service infrastructures in the People's Republic of China.",
+        "link": "https://en.wikipedia.org/wiki/Becoming_Chinese",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Tsingtao_Beer%2C_Changzhou.jpg/500px-Tsingtao_Beer%2C_Changzhou.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “OpenAI's GPT-6.3 Astra capabilities” trending?",
+        "opts": [
+          {
+            "t": "Manchester City 5-0 Bradford City: ___ Cherki stars as holders reach Carabao Cup semi-finals"
+          },
+          {
+            "t": "___ new model reportedly rebuilds shredded documents, reads lips, and guesses phone passwords from video."
+          },
+          {
+            "t": "We chat with the winner of ___ 1 of ___: World Champions"
+          },
+          {
+            "t": "‘Postcards From Italy’: First Look At ___ In Prime Video Series"
+          }
+        ],
+        "answer": 1,
+        "why": "OpenAI's new model reportedly rebuilds shredded documents, reads lips, and guesses phone passwords from video.",
+        "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1129ae6cd388"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "Dylan Rourke"
+          },
+          {
+            "t": "Robert Downey Jr."
+          },
+          {
+            "t": "Tom Holland"
+          },
+          {
+            "t": "Timothée Chalamet"
+          }
+        ],
+        "answer": 1,
+        "why": "Kai Cenat says Robert Downey Jr. made him think he was being recruited to play Miles Morales in MCU",
+        "link": "https://www.dexerto.com/twitch/kai-cenat-says-robert-downey-jr-made-him-think-he-was-being-recruited-to-play-miles-morales-in-mcu-3437235/",
+        "clue": "Kai Cenat says _____ made him think he was being recruited to play Miles Morales in MCU"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Italian brainrot"
+          },
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "6-7"
+          },
+          {
+            "t": "Clanker"
+          }
+        ],
+        "answer": 0,
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “2026 is the new 2016” take off?",
+        "opts": [
+          {
+            "t": "Roblox"
+          },
+          {
+            "t": "TikTok"
+          },
+          {
+            "t": "Reddit"
+          },
+          {
+            "t": "Tumblr"
+          }
+        ],
+        "answer": 1,
+        "why": "\"2026 is the new 2016\" is a phrase connected to a social media trend that started in late 2025 and became widely noticed in early 2026, where Internet users share posts showing the fashion, music, and online trends of 2016. It has appeared mainly on TikTok, Facebook, YouTube and Instagram and has been followed by online users, including celebrities and influencers.",
+        "link": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/JU_Mannequin_challenge_01.jpg/500px-JU_Mannequin_challenge_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Yellow River Delta National Nature Reserve",
+    "extract": "The borders of the Yellow River Delta National Nature Reserve were drawn to minimize impact on the Shengli Oil Field. The Yellow River Delta National Nature Reserve (YRDNNR) is a protected area in the city of Dongying, China, which covers wetland habitats on the shore of the Bohai Sea.",
+    "link": "https://en.wikipedia.org/wiki/Yellow_River_Delta_National_Nature_Reserve",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/%E6%B5%A9%E7%80%9A%E6%BB%A9%E6%B6%82_-_Vast_Mud_Flat_-_2012.09_-_panoramio.jpg/500px-%E6%B5%A9%E7%80%9A%E6%BB%A9%E6%B6%82_-_Vast_Mud_Flat_-_2012.09_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-16T22:04:43.965Z"
+}
