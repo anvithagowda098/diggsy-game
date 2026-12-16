@@ -1,0 +1,145 @@
+{
+  "n": 8,
+  "date": "2026-12-16",
+  "dataDate": "2026-12-15",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "prompt": "What is “Jimothy”?",
+        "opts": [
+          {
+            "t": "A series of internet memes characterized by AI-generated absurd and surrealist images of creatures who are mostly given ___-inspired names"
+          },
+          {
+            "t": "A wild raccoon living in Seattle, Washington, United States"
+          },
+          {
+            "t": "A fan-made trend of depicting a gender-bend (or \"Rule 63\") version of the Harry Potter franchise character Draco Malfoy"
+          },
+          {
+            "t": "A 2025 multiplayer video game developed by SpyderSammy"
+          }
+        ],
+        "answer": 1,
+        "why": "Jimothy (born est. 2026) is a wild raccoon living in Seattle, Washington, United States. His unusual short, rounded shape, likely the result of a spinal deformity, led to him becoming a viral internet sensation in July 2026.",
+        "link": "https://en.wikipedia.org/wiki/Jimothy",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Fruit Love Island” take off?",
+        "opts": [
+          {
+            "t": "TikTok"
+          },
+          {
+            "t": "Twitch"
+          },
+          {
+            "t": "Reddit"
+          },
+          {
+            "t": "Tumblr"
+          }
+        ],
+        "answer": 0,
+        "why": "Fruit Love Island is an AI-generated microdrama web series published on TikTok and YouTube. It uses a mobile-first, vertical video format.",
+        "link": "https://en.wikipedia.org/wiki/Fruit_Love_Island",
+        "img": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Fruit_Love_Island.png/500px-Fruit_Love_Island.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “Pride and Prejudice”?",
+        "opts": [
+          {
+            "t": "American rock band"
+          },
+          {
+            "t": "Upcoming HBO fantasy television series"
+          },
+          {
+            "t": "2022 American horror television series"
+          },
+          {
+            "t": "British television series"
+          }
+        ],
+        "answer": 3,
+        "why": "Pride and Prejudice is a British television miniseries based on the 1813 novel of the same name by Jane Austen. Written by Dolly Alderton and directed by Euros Lyn for Netflix, it stars Emma Corrin as Elizabeth Bennet and Jack Lowden as Mr Darcy.",
+        "link": "https://en.wikipedia.org/wiki/Pride_and_Prejudice_(2026_TV_series)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "Jack Lowden"
+          },
+          {
+            "t": "Rufus Sewell"
+          },
+          {
+            "t": "Robert Downey Jr."
+          },
+          {
+            "t": "Mel Brooks"
+          }
+        ],
+        "answer": 0,
+        "why": "Jack Lowden: British actor (born 1990). One of the most looked-up people on Wikipedia this week.",
+        "link": "https://en.wikipedia.org/wiki/Jack_Lowden",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Jack_Lowden_at_the_England_Is_Mine_Q%26A%28Genesis_Cinema%29.jpg/500px-Jack_Lowden_at_the_England_Is_Mine_Q%26A%28Genesis_Cinema%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Jack_Lowden_at_the_England_Is_Mine_Q%26A%28Genesis_Cinema%29.jpg/500px-Jack_Lowden_at_the_England_Is_Mine_Q%26A%28Genesis_Cinema%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Italian brainrot"
+          },
+          {
+            "t": "Clanker"
+          },
+          {
+            "t": "Mogging"
+          },
+          {
+            "t": "Malfoid"
+          }
+        ],
+        "answer": 0,
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Shinichi Ishizuka",
+    "extract": "Manga artist Shinichi Ishizuka was told that becoming a manga artist would be \"absolutely impossible\". Shinichi Ishizuka (Japanese: 石塚真一, Hepburn: Ishizuka Shin'ichi; born 1971) is a Japanese manga artist. He made his debut in 2001 and began his first series, Gaku: Minna no Yama, a manga about mountain climbing, in Big Comic Original in 2003, where it was serialized until 2012.",
+    "link": "https://en.wikipedia.org/wiki/Shinichi_Ishizuka",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Shinichi_Ishizuka_Funweek.it_2023.jpg/500px-Shinichi_Ishizuka_Funweek.it_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-16T06:56:55.055Z"
+}
