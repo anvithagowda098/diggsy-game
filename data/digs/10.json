@@ -1,0 +1,144 @@
+{
+  "n": 10,
+  "date": "2026-12-18",
+  "dataDate": "2026-12-16",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "Sara Boustany"
+          },
+          {
+            "t": "Hailee Steinfeld"
+          },
+          {
+            "t": "Anya Taylor-Joy"
+          },
+          {
+            "t": "Amanda Seyfried"
+          }
+        ],
+        "answer": 2,
+        "why": "Anya Taylor-Joy: Actress (born 1996). One of the most looked-up people on Wikipedia this week.",
+        "link": "https://en.wikipedia.org/wiki/Anya_Taylor-Joy",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Anya_Taylor-Joy_at_the_2025_Toronto_International_Film_Festival._07_%28cropped%29.jpg/500px-Anya_Taylor-Joy_at_the_2025_Toronto_International_Film_Festival._07_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Anya_Taylor-Joy_at_the_2025_Toronto_International_Film_Festival._07_%28cropped%29.jpg/500px-Anya_Taylor-Joy_at_the_2025_Toronto_International_Film_Festival._07_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Bazooka” take off?",
+        "opts": [
+          {
+            "t": "Twitch"
+          },
+          {
+            "t": "Tumblr"
+          },
+          {
+            "t": "Discord"
+          },
+          {
+            "t": "TikTok"
+          }
+        ],
+        "answer": 3,
+        "why": "\"Bazooka\" is a single by American rapper Miami XO, released independently on December 29, 2025. It quickly went viral, initially gaining traction on SoundCloud before spreading to platforms YouTube, TikTok and Twitter.",
+        "link": "https://en.wikipedia.org/wiki/Bazooka_(song)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "prompt": "What is “Becoming Chinese”?",
+        "opts": [
+          {
+            "t": "A meme and social media trend associated with a growing affection for ___ culture"
+          },
+          {
+            "t": "A slang term for robots and artificial intelligence"
+          },
+          {
+            "t": "A wild raccoon living in Seattle, Washington, United States"
+          },
+          {
+            "t": "A 2025 multiplayer video game developed by SpyderSammy"
+          }
+        ],
+        "answer": 0,
+        "why": "Becoming Chinese, also known as Chinamaxxing, is an internet meme and social media trend popularized by Generation Z during the mid-2020s associated with a growing affection for Chinese culture, society and philosophy among non-Chinese people, as well as an open appreciation of the rise of China as a successful great power. It is particularly prevalent among those living in the Western world who choose to adopt Chinese lifestyles, technologies and other \"Made in China\" consumer products, or publicly express admiration for the transport, energy and public service infrastructures in the People's Republic of China.",
+        "link": "https://en.wikipedia.org/wiki/Becoming_Chinese",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Tsingtao_Beer%2C_Changzhou.jpg/500px-Tsingtao_Beer%2C_Changzhou.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Florence Pugh” trending?",
+        "opts": [
+          {
+            "t": "___ style: Her best fashion from the Dune: Part Three, Avengers: Doomsday and East of Eden red carpets"
+          },
+          {
+            "t": "___ prevents AI agents from accessing customer accounts"
+          },
+          {
+            "t": "John Wick Meets Taken in HBO Max's Forgotten Masterpiece ___"
+          },
+          {
+            "t": "ABC apologises over its ___ of stoush involving its star"
+          }
+        ],
+        "answer": 0,
+        "why": "Florence Pugh style: Her best fashion from the Dune: Part Three, Avengers: Doomsday and East of Eden red carpets",
+        "link": "https://www.nine.com.au/lifestyle/fashion-beauty/florence-pugh-style-red-carpet-fashion-dune-part-three-avengers-doomsday-east-of-eden-20261215-p61mon.html"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "Malfoid"
+          },
+          {
+            "t": "Mogging"
+          },
+          {
+            "t": "Aura farming"
+          }
+        ],
+        "answer": 1,
+        "why": "Malfoid is a fan-made trend of depicting a gender-bend (or \"Rule 63\") version of the Harry Potter franchise character Draco Malfoy.",
+        "link": "https://en.wikipedia.org/wiki/Malfoid",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Malfoid_by_Precipitation24.png/500px-Malfoid_by_Precipitation24.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Malfoid_by_Precipitation24.png/500px-Malfoid_by_Precipitation24.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Seated Rāgarāja",
+    "extract": "A 13th-century wooden sculpture of Rāgarāja was carved from the debris of the Great Buddha Hall at Tōdai-ji in Nara, Japan. Seated Rāgarāja or Seated Aizen Myō-ō (Japanese: 木造愛染明王坐像) is a Buddhist sculpture from the Kamakura period depicting the Wisdom King Rāgarāja (Aizen Myō-ō), carved in 1256 in the city of Nara, Japan.",
+    "link": "https://en.wikipedia.org/wiki/Seated_R%C4%81gar%C4%81ja_(Nara_National_Museum)",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Aizen_Myo-o_Ragaraja.jpg/500px-Aizen_Myo-o_Ragaraja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-17T18:49:51.080Z"
+}
