@@ -1,0 +1,143 @@
+{
+  "n": 11,
+  "date": "2026-12-19",
+  "dataDate": "2026-12-18",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "Steal a Brainrot"
+          },
+          {
+            "t": "Malfoid"
+          },
+          {
+            "t": "2026 is the new 2016"
+          }
+        ],
+        "answer": 2,
+        "why": "Malfoid is a fan-made trend of depicting a gender-bend (or \"Rule 63\") version of the Harry Potter franchise character Draco Malfoy.",
+        "link": "https://en.wikipedia.org/wiki/Malfoid",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Malfoid_by_Precipitation24.png/500px-Malfoid_by_Precipitation24.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Malfoid_by_Precipitation24.png/500px-Malfoid_by_Precipitation24.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Grouse Mountain” trending?",
+        "opts": [
+          {
+            "t": "I’m resigning from ___. We must slow AI development – now | Neel Nanda"
+          },
+          {
+            "t": "Denis Villeneuve's final chapter of the trilogy, adapting ___ Messiah, is now playing."
+          },
+          {
+            "t": "What's next for Vols QB ___ after season-ending knee injury"
+          },
+          {
+            "t": "2 North Shore mountains open for the season with limited operations for now"
+          }
+        ],
+        "answer": 3,
+        "why": "2 North Shore mountains open for the season with limited operations for now",
+        "link": "https://globalnews.ca/news/12197020/grouse-mountain-cypress-mountain-2026-season-open/"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Ironmouse” take off?",
+        "opts": [
+          {
+            "t": "Twitch"
+          },
+          {
+            "t": "YouTube"
+          },
+          {
+            "t": "Instagram"
+          },
+          {
+            "t": "Discord"
+          }
+        ],
+        "answer": 0,
+        "why": "Ironmouse (born January 11) is a Puerto Rican VTuber, singer, and Twitch streamer. Active since 2017, she was a founding member of the U.S.-based VTuber agency VShojo and was part of the organization from November 2020 until her departure in July 2025.",
+        "link": "https://en.wikipedia.org/wiki/Ironmouse"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "Chris Evans"
+          },
+          {
+            "t": "Robert Downey Jr."
+          },
+          {
+            "t": "Ian McKellen"
+          },
+          {
+            "t": "Tom Holland"
+          }
+        ],
+        "answer": 3,
+        "why": "Tom Holland: British actor (born 1996). One of the most looked-up people on Wikipedia this week.",
+        "link": "https://en.wikipedia.org/wiki/Tom_Holland",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/500px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/500px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “Percy Jackson and the Olympians”?",
+        "opts": [
+          {
+            "t": "File-sharing website"
+          },
+          {
+            "t": "2023 American fantasy television series"
+          },
+          {
+            "t": "American action comedy film"
+          },
+          {
+            "t": "Film by Denis Villeneuve"
+          }
+        ],
+        "answer": 1,
+        "why": "Percy Jackson and the Olympians is an American fantasy adventure television series created by Rick Riordan and Jonathan E. Steinberg for streaming service Disney+, based on the book series of the same name by Riordan.",
+        "link": "https://en.wikipedia.org/wiki/Percy_Jackson_and_the_Olympians_(TV_series)"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Sławomir",
+    "extract": "Sławomir impersonated Freddie Mercury in the finals of the Polish version of Dancing with the Stars. Sławomir Paweł Zapała (born 19 March 1983) is a Polish singer-songwriter, showman, actor, and television presenter.",
+    "link": "https://en.wikipedia.org/wiki/S%C5%82awomir_(musician)",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/c/c0/S%C5%82awomir_Zapa%C5%82a_2016.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  "builtAt": "2026-12-19T18:03:25.558Z"
+}
