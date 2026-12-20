@@ -1,0 +1,144 @@
+{
+  "n": 12,
+  "date": "2026-12-20",
+  "dataDate": "2026-12-19",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “Dune”?",
+        "opts": [
+          {
+            "t": "American multinational technology company"
+          },
+          {
+            "t": "2026 film by Robert Eggers"
+          },
+          {
+            "t": "Film by Denis Villeneuve"
+          },
+          {
+            "t": "Upcoming HBO fantasy television series"
+          }
+        ],
+        "answer": 2,
+        "why": "Dune (titled onscreen as Dune: Part One) is a 2021 American epic space opera film co-produced and directed by Denis Villeneuve, who co-wrote the screenplay with Jon Spaihts and Eric Roth. It is the first of a two-part adaptation of the 1965 novel by Frank Herbert and the first installment in Villeneuve's Dune film trilogy.",
+        "link": "https://en.wikipedia.org/wiki/Dune_(2021_film)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "prompt": "What is “Becoming Chinese”?",
+        "opts": [
+          {
+            "t": "A phrase connected to a social media trend that started in late 2025 and became widely noticed in early ___"
+          },
+          {
+            "t": "A wild raccoon living in Seattle, Washington, United States"
+          },
+          {
+            "t": "A meme and social media trend associated with a growing affection for ___ culture"
+          },
+          {
+            "t": "A series of internet memes characterized by AI-generated absurd and surrealist images of creatures who are mostly given ___-inspired names"
+          }
+        ],
+        "answer": 2,
+        "why": "Becoming Chinese, also known as Chinamaxxing, is an internet meme and social media trend popularized by Generation Z during the mid-2020s associated with a growing affection for Chinese culture, society and philosophy among non-Chinese people, as well as an open appreciation of the rise of China as a successful great power. It is particularly prevalent among those living in the Western world who choose to adopt Chinese lifestyles, technologies and other \"Made in China\" consumer products, or publicly express admiration for the transport, energy and public service infrastructures in the People's Republic of China.",
+        "link": "https://en.wikipedia.org/wiki/Becoming_Chinese",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Tsingtao_Beer%2C_Changzhou.jpg/500px-Tsingtao_Beer%2C_Changzhou.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "Chris Evans"
+          },
+          {
+            "t": "Tom Holland"
+          },
+          {
+            "t": "Lewis Pullman"
+          },
+          {
+            "t": "Justin Timberlake"
+          }
+        ],
+        "answer": 2,
+        "why": "Lewis Pullman: American actor (born 1993). One of the most looked-up people on Wikipedia this week.",
+        "link": "https://en.wikipedia.org/wiki/Lewis_Pullman",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Lewis_Pullman_at_San_Diego_Comic_Con_2026-2.jpg/500px-Lewis_Pullman_at_San_Diego_Comic_Con_2026-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Lewis_Pullman_at_San_Diego_Comic_Con_2026-2.jpg/500px-Lewis_Pullman_at_San_Diego_Comic_Con_2026-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Hbomberguy releases \"Adobe Must Die\"” trending?",
+        "opts": [
+          {
+            "t": "The YouTube creator's long-awaited new video essay runs about four and a half hours."
+          },
+          {
+            "t": "Users share a Marvel fan's posts flipping from defending the film to calling it bad after viewing."
+          },
+          {
+            "t": "Denis Villeneuve's final chapter of the trilogy, adapting ___ Messiah, is now playing."
+          },
+          {
+            "t": "‘We have very high demands for him’ – Cardiff boss relaxed ahead of possible bids for Ireland star ___"
+          }
+        ],
+        "answer": 0,
+        "why": "The YouTube creator's long-awaited new video essay runs about four and a half hours.",
+        "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/dfcf3616aff3"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Aura farming"
+          },
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "Clanker"
+          },
+          {
+            "t": "2026 is the new 2016"
+          }
+        ],
+        "answer": 1,
+        "why": "Jimothy (born est. 2026) is a wild raccoon living in Seattle, Washington, United States.",
+        "link": "https://en.wikipedia.org/wiki/Jimothy",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    }
+  ],
+  "hole": {
+    "title": "WGBX-TV",
+    "extract": "From 1986 to 1988, a Boston TV station was the only one in the U.S. to broadcast digital audio in its video signal. WGBX-TV (channel 44), branded as GBH 44, is the secondary PBS member television station in Boston, Massachusetts, United States.",
+    "link": "https://en.wikipedia.org/wiki/WGBX-TV",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/WGBX-TV_GBH_44_%282020%29.svg/500px-WGBX-TV_GBH_44_%282020%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-20T18:06:33.989Z"
+}
