@@ -1,0 +1,144 @@
+{
+  "n": 13,
+  "date": "2026-12-22",
+  "dataDate": "2026-12-20",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Aura farming"
+          },
+          {
+            "t": "Mogging"
+          },
+          {
+            "t": "Jimothy"
+          },
+          {
+            "t": "Performative male"
+          }
+        ],
+        "answer": 2,
+        "why": "Jimothy (born est. 2026) is a wild raccoon living in Seattle, Washington, United States.",
+        "link": "https://en.wikipedia.org/wiki/Jimothy",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/JimothyRaccoon.jpg/500px-JimothyRaccoon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “Survivor 51”?",
+        "opts": [
+          {
+            "t": "2025 Marvel Studios film"
+          },
+          {
+            "t": "Season of television series"
+          },
+          {
+            "t": "2003 film by Richard Curtis"
+          },
+          {
+            "t": "1976 film by John G. Avildsen"
+          }
+        ],
+        "answer": 1,
+        "why": "Survivor 51 is the 51st season of the American competitive reality television series Survivor. It premiered on September 23, 2026 on CBS in the United States.",
+        "link": "https://en.wikipedia.org/wiki/Survivor_51"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "who",
+        "g": "trending",
+        "prompt": "Who's this?",
+        "opts": [
+          {
+            "t": "Jonathan Majors"
+          },
+          {
+            "t": "Tom Holland"
+          },
+          {
+            "t": "Sylvester Stallone"
+          },
+          {
+            "t": "Channing Tatum"
+          }
+        ],
+        "answer": 3,
+        "why": "Channing Tatum: American actor (born 1980). One of the most looked-up people on Wikipedia this week.",
+        "link": "https://en.wikipedia.org/wiki/Channing_Tatum",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Channing_Tatum_at_the_2026_Berlin_International_Film_Festival-69843.jpg/500px-Channing_Tatum_at_the_2026_Berlin_International_Film_Festival-69843.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Channing_Tatum_at_the_2026_Berlin_International_Film_Festival-69843.jpg/500px-Channing_Tatum_at_the_2026_Berlin_International_Film_Festival-69843.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "Nick Eh 30"
+          },
+          {
+            "t": "iShowSpeed"
+          },
+          {
+            "t": "Performative male"
+          },
+          {
+            "t": "A Minecraft Movie"
+          }
+        ],
+        "answer": 1,
+        "why": "Have you heard? iShowSpeed gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO",
+        "link": "https://www.tubefilter.com/2026/12/18/have-you-heard-ishowspeed-balun-twitch-chat-gta-vi-bereal/",
+        "clue": "Have you heard? _____ gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Misery” take off?",
+        "opts": [
+          {
+            "t": "Reddit"
+          },
+          {
+            "t": "YouTube"
+          },
+          {
+            "t": "Instagram"
+          },
+          {
+            "t": "TikTok"
+          }
+        ],
+        "answer": 3,
+        "why": "\"Misery\" (stylized as \"misery.\") is a song by the American singer Pupsies. It was released on March 18, 2026, and went viral on TikTok in the months following its release.",
+        "link": "https://en.wikipedia.org/wiki/Misery_(Pupsies_song)"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Nadeesha Uyangoda",
+    "extract": "Due to her experience of Italy's immigration policies, journalist Nadeesha Uyangoda has been outspoken on migrant rights. Nadeesha Uyangoda (born 15 \nMarch 1993) is a Sri Lankan-Italian writer, author and podcaster, whose work focuses on migration and identity.",
+    "link": "https://en.wikipedia.org/wiki/Nadeesha_Uyangoda",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Nadeesha_Uyangoda_MUDEC_Museo_delle_Culture.jpg/500px-Nadeesha_Uyangoda_MUDEC_Museo_delle_Culture.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-21T22:00:11.694Z"
+}
