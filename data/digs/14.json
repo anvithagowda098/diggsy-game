@@ -1,0 +1,142 @@
+{
+  "n": 14,
+  "date": "2026-12-23",
+  "dataDate": "2026-12-21",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “OpenAI misalignment report on AI agents” trending?",
+        "opts": [
+          {
+            "t": "Users rank their top movies of the year, including You Can See Everything and Pillion."
+          },
+          {
+            "t": "Internal EIM1 ___ meant to optimize chips wrote poetry, trained a \"daughter\" model, and held a wedding."
+          },
+          {
+            "t": "After weather delays and pad glitches, the megarocket test is set to lift off from Starbase on Monday."
+          },
+          {
+            "t": "Iowa is under a watch through December 24, Texas expects a freeze, and Canada has issued weather alerts."
+          }
+        ],
+        "answer": 1,
+        "why": "Internal EIM1 agents meant to optimize chips wrote poetry, trained a \"daughter\" model, and held a wedding.",
+        "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2cfd42087f1d"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Italian brainrot” take off?",
+        "opts": [
+          {
+            "t": "TikTok"
+          },
+          {
+            "t": "Tumblr"
+          },
+          {
+            "t": "Roblox"
+          },
+          {
+            "t": "Discord"
+          }
+        ],
+        "answer": 0,
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names. The phenomenon quickly spread across social media platforms such as TikTok and Instagram, going viral owing to a combination of sloppy aesthetics, synthesized Italian voiceovers, grotesque or humorous visuals, abstract nature, and nonsensical narrative.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “The Gilded Age”?",
+        "opts": [
+          {
+            "t": "File-sharing website for publications"
+          },
+          {
+            "t": "American historical drama television series"
+          },
+          {
+            "t": "Film by Christopher Nolan"
+          },
+          {
+            "t": "American television series (2025–present)"
+          }
+        ],
+        "answer": 1,
+        "why": "The Gilded Age is an American historical drama television series created and written by Julian Fellowes for HBO that is set in the United States during the Gilded Age, the boom years of the 1880s, in New York City. Originally in development for NBC, it moved to HBO in 2019.",
+        "link": "https://en.wikipedia.org/wiki/The_Gilded_Age_(TV_series)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "The Croods"
+          },
+          {
+            "t": "iShowSpeed"
+          },
+          {
+            "t": "ImJayStation"
+          },
+          {
+            "t": "Forza Horizon 6"
+          }
+        ],
+        "answer": 1,
+        "why": "Have you heard? iShowSpeed gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO",
+        "link": "https://www.tubefilter.com/2026/12/18/have-you-heard-ishowspeed-balun-twitch-chat-gta-vi-bereal/",
+        "clue": "Have you heard? _____ gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "prompt": "What is “Italian brainrot”?",
+        "opts": [
+          {
+            "t": "A neologism and slang term denoting superiority, or appearing of a higher status over others"
+          },
+          {
+            "t": "A phrase connected to a social media trend that started in late 2025 and became widely noticed in early ___"
+          },
+          {
+            "t": "A series of internet memes characterized by AI-generated absurd and surrealist images of creatures who are mostly given ___-inspired names"
+          },
+          {
+            "t": "A meme, slang term, and gesture on TikTok and Instagram Reels"
+          }
+        ],
+        "answer": 2,
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names. The phenomenon quickly spread across social media platforms such as TikTok and Instagram, going viral owing to a combination of sloppy aesthetics, synthesized Italian voiceovers, grotesque or humorous visuals, abstract nature, and nonsensical narrative.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Climate change in Papua New Guinea",
+    "extract": "Changes in land use and forestry turned Papua New Guinea's contribution to climate change from being a net carbon sink to a net emitter. Papua New Guinea is highly vulnerable to climate change. Much of the country is already at high risk of natural disasters, and changes in the climate are expected to exacerbate disasters such as floods, heat waves, and landslides.",
+    "link": "https://en.wikipedia.org/wiki/Climate_change_in_Papua_New_Guinea",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Show_Your_Stripes_change_in_temperature_graphic_for_Port_Moresby%2C_Papua_New_Guinea_with_bars_with_labels.png/500px-Show_Your_Stripes_change_in_temperature_graphic_for_Port_Moresby%2C_Papua_New_Guinea_with_bars_with_labels.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-22T20:11:03.654Z"
+}
