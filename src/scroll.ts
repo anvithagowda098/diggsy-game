@@ -1,13 +1,14 @@
-// Scroll, the home page: an endless, WikiTok-random feed of the whole internet.
-// Each card picks one of ~30 sources at random (no weighting, no ranking): what's
-// trending, newsletters and deep reads, explainer videos, Did-you-know facts,
-// myths, On this day, word origins, museum finds, rabbit holes from twelve
-// genres, culture charts, and random Wikipedia articles fetched live. Every card
-// explains itself in a few lines and links out. A pop quiz drops in every few
-// swipes. Double-tap or the heart keeps a card in your Burrow.
+// Scroll, the home page: an endless feed, half internet culture and half random.
+// Of every two cards, one is what the internet is into now (Gen Z trends, TikTok,
+// new memes, BookTok, YouTube, aesthetics, slang, rituals, lore, niche art, web
+// finds) and one is a random find (deep reads, facts, myths, On this day, word
+// origins, museum pieces, rabbit holes from twelve genres, live Wikipedia), in
+// either order. Within its half, each card picks a source at random: no ranking.
+// Every card explains itself in a few lines and links out. A pop quiz drops in
+// every few swipes. Double-tap or the heart keeps a card in your Burrow.
 
 import type { FeedId, Genre, Item, Link, PoolId, Post, Quiz } from "./types.ts";
-import { FEED_IDS, GENRES } from "./types.ts";
+import { CULTURE_IDS, FEED_IDS, GENRES } from "./types.ts";
 import { loadFeed, loadPool, loadQs, logo, mount, nav, onLeave, setFocusMode, state } from "./app.ts";
 import { BASE, COLORS, boom, buzz, fmt, h, pic, rand, shareOut, shuffle, toast } from "./ui.ts";
 import { save, toggleFind, isSaved } from "./store.ts";
@@ -20,10 +21,11 @@ import { track } from "./track.ts";
 
 type Card = Post & { from: string };
 type Slide = { kind: "card"; card: Card } | { kind: "quiz"; q: Quiz };
-type Bucket = FeedId | "steam" | "anime" | "charts" | "repos" | "memes" | "mostread" | "odd" | "random";
+type Bucket = FeedId | "steam" | "anime" | "charts" | "repos" | "mostread" | "odd" | "random";
 
 const FEED_ICON: Partial<Record<FeedId, IconName>> = {
-  trends: "bolt", pulse: "shades", hn: "branch", reads: "book", watch: "play", facts: "sparkle", myths: "cap", today: "clock", words: "book", art: "eye",
+  trends: "bolt", pulse: "shades", tiktok: "bolt", newmemes: "shades", booktok: "book", youtube: "play", aesthetics: "shades", slang: "chat", rituals: "sparkle", lore: "eye", nicheart: "eye", webfinds: "compass",
+  hn: "branch", reads: "book", watch: "play", facts: "sparkle", myths: "cap", today: "clock", words: "book", art: "eye",
   space: "planet", physics: "atom", life: "leaf", brain: "brain", maths: "sigma", tech: "chip", games: "gamepad", music: "vinyl", stories: "star", history: "hourglass", maps: "map", weird: "compass",
 };
 
@@ -67,8 +69,6 @@ function fromPool(pool: PoolId, i: Item): Card | null {
       return { k: `#${i.value} in ${i.group || "the charts"}`, from: pool, title: i.title, sub: i.sub, text: `Number ${i.value} on Apple Music's ${i.group ? `${i.group} ` : ""}chart today. Diggsy reads a different country's chart every day.`, img: i.img, icon: "vinyl", links: [{ t: "Apple Music", u: i.link }] };
     case "repos":
       return i.sub ? { k: "On GitHub", from: pool, title: i.title, sub: `${fmt(i.value)} stars`, text: i.sub, img: i.img, icon: "branch", links: [{ t: "GitHub", u: i.link }] } : null;
-    case "memes":
-      return i.text ? { k: "Meme lore", from: pool, title: i.title, sub: i.sub, text: i.text, img: i.img, icon: "shades", links: wiki(i.link) } : null;
     case "wiki":
       return i.text ? { k: "Most read this week", from: pool, title: i.title, sub: `${fmt(i.value)} reads`, text: i.text, img: i.img, icon: "crown", links: wiki(i.link) } : null;
     case "oddities":
@@ -83,10 +83,12 @@ const POOLS_OF: [Bucket, PoolId[]][] = [
   ["anime", ["anime", "characters"]],
   ["charts", ["music"]],
   ["repos", ["repos"]],
-  ["memes", ["memes"]],
   ["mostread", ["wiki"]],
   ["odd", ["oddities"]],
 ];
+
+/** The culture half of the feed: what's going on online, and who everyone is looking up. */
+const CULTURE = new Set<Bucket>([...CULTURE_IDS, "mostread"]);
 
 const firstVisit = () => !state.intro && !Object.keys(state.plays).length && !state.runs && !state.burrow.length;
 
@@ -145,12 +147,23 @@ export function scrollView() {
     if (alive) buckets.set("random", [...(buckets.get("random") || []), ...got]);
   }
 
+  // Half culture, half random: every two cards hold one of each, in either order.
+  let halves: boolean[] = [];
+  function cardFrom(): Bucket | undefined {
+    const live = [...buckets.keys()].filter((k) => buckets.get(k)!.length);
+    if (!halves.length) halves = shuffle([true, false]);
+    const culture = halves.pop()!;
+    const side = live.filter((k) => CULTURE.has(k) === culture);
+    return side.length ? rand(side) : live.length ? rand(live) : undefined;
+  }
+
   // A genre at random, then a format at random (not the last one), then a question in it.
   let lastF = "";
   function quizSlide(): Slide | null {
     const have = [...quizzes.keys()].filter((g) => quizzes.get(g)!.length);
     if (!have.length) return null;
-    const list = quizzes.get(rand(have))!;
+    // Half the pop quizzes are about this week online too.
+    const list = quizzes.get(have.includes("trending") && Math.random() < 0.5 ? "trending" : rand(have))!;
     const formats = [...new Set(list.map((q) => q.f))];
     const f = rand(formats.length > 1 ? formats.filter((x) => x !== lastF) : formats);
     const [q] = list.splice(list.findIndex((x) => x.f === f), 1);
@@ -169,10 +182,9 @@ export function scrollView() {
         return q;
       }
     }
-    const live = [...buckets.keys()].filter((k) => buckets.get(k)!.length);
     if ((buckets.get("random")?.length || 0) < 4) void topUp();
-    if (!live.length) return null;
-    const card = buckets.get(rand(live))!.pop();
+    const from = cardFrom();
+    const card = from && buckets.get(from)!.pop();
     return card ? { kind: "card", card } : null;
   }
 
@@ -403,7 +415,12 @@ export function scrollView() {
   };
   [...feeds, ...pools].forEach((p) =>
     p.then(
-      () => [...buckets.values()].filter((b) => b.length).length >= 6 && begin(),
+      () => {
+        // Enough of both halves for a varied first screenful.
+        const live = [...buckets.keys()].filter((k) => buckets.get(k)!.length);
+        const culture = live.filter((k) => CULTURE.has(k)).length;
+        if (culture >= 5 && live.length - culture >= 4) begin();
+      },
       () => {},
     ),
   );

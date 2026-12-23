@@ -6,7 +6,7 @@ An endless, WikiTok-random feed of the whole internet: space, physics, weird lif
 
 Four tabs:
 
-- **Scroll** (home, `/`): full-screen cards, each drawn from one of about 30 sources at random, with no weighting or ranking. Each card has a kicker (where it's from), a title, a short explanation and link chips (Wikipedia, the newsletter, the video, the museum page). A pop quiz drops in every 3 to 7 cards. Double-tap or the heart saves a card to the Burrow. When the day's cards run out, it loads random Wikipedia articles live.
+- **Scroll** (home, `/`): full-screen cards, half internet culture and half random: of every two cards, one is what the internet is into now and one is a random find, in either order. Within its half, each card picks a source at random, with no ranking. Each card has a kicker (what it is), a title, a short explanation and link chips. A pop quiz drops in every 3 to 7 cards, half of them about this week online. Double-tap or the heart saves a card to the Burrow. When the day's cards run out, it loads random Wikipedia articles live.
 - **Daily** (`/daily/`): the Daily Dig. Five questions about what the internet did this week (memes, slang, who everyone looked up, why things trended), each in a different format, the same for everyone. Then a share card that gives nothing away and one rabbit hole.
 - **Endless** (`/clock/`): lanes with three lives and a personal best each: This week online, Weird life, Brain bugs, Online lore, Word nerd, History's weird corners, Map brain and Chaos mode (every genre). Each question picks a format at random first (never the same one twice running), so no lane is all one kind of question. A score link (`/clock/<lane>/?s=12&n=Sam`) dares a friend to beat it.
 - **Burrow:** streak, shields, personal bests and saved finds. All of it stays on the device.
@@ -30,8 +30,15 @@ All sources are official, free and keyless. Each day draws from them at random, 
 
 | Feed | Source |
 |---|---|
-| `trends` | Google Trends daily searches (5 random countries), Bluesky trending topics (politics left out), Mastodon trending links |
-| `pulse` | Internet-culture newsletters and sites: Garbage Day, Embedded, Today in Tabs, Know Your Meme, 404 Media, Platformer, Rest of World, The Verge, Polygon, Kotaku, Pitchfork and more |
+| `trends` | After School's Gen Z briefing (each blurb links the original story), Bluesky's entertainment trends, and Google searches about films, music, games and creators (sports, weather and local news left out) |
+| `pulse` | Where trends get written up: Garbage Day, Embedded, Links I Would Gchat You, User Mag, Etymology Nerd, Dazed, Nylon, Mashable, Tubefilter, Kotaku, Polygon, Pitchfork and more |
+| `tiktok` | Dexerto and Mashable's TikTok stories, Wikipedia's lists of TikTok trends and viral videos |
+| `newmemes` | Know Your Meme's feeds, Wikipedia's memes of this year and last |
+| `booktok` | Novels trending on Open Library this week, Book Riot, Reactor, Electric Literature |
+| `youtube` | Channels about the internet, fandom and pop culture (Know Your Meme, Defunctland, Mina Le, Drew Gooden...) |
+| `aesthetics`, `slang`, `lore` | Wikipedia's internet aesthetics and microgenres, Gen Z and internet slang, internet mysteries and fads |
+| `rituals` | What people do at this time of year (twelve grapes, lemon pigs, first-footing), luck, superstitions, food trends |
+| `nicheart`, `webfinds` | Colossal, It's Nice That, Creative Boom, designboom and outsider art; Laughing Squid, Neatorama, Waxy, Messy Nessy, Kottke |
 | `reads` | ~40 science, ideas and history feeds: Quanta, Nautilus, Atlas Obscura, Public Domain Review, Aeon, Psyche, The Pudding, Our World in Data, Construction Physics, Works in Progress, xkcd... (26 a day) |
 | `hn` | Hacker News front page, with each link's own description |
 | `watch` | YouTube channel feeds of ~35 explainers: Veritasium, Kurzgesagt, 3Blue1Brown, Tom Scott, Technology Connections, Adam Neely, NativLang... (22 a day) |
@@ -42,7 +49,7 @@ All sources are official, free and keyless. Each day draws from them at random, 
 | `art` | Cleveland Museum of Art open access (CC0): random works with their "did you know" notes |
 | `space` ... `weird` | 12 genres of Wikipedia categories (black holes, extremophiles, cognitive biases, esoteric programming languages, phantom islands, cryptids...), 3 to 5 random categories each a day |
 
-Reddit, X and Instagram have no free open feed, so their trends arrive through the newsletters that cover them. The culture pools in `public/pools/` (Steam, AniList, Apple Music charts from 3 random countries, GitHub, memes, Wikipedia's most read and Unusual articles) are mixed into the feed too.
+The rows from `trends` to `webfinds` are the culture half (`scripts/culture.mts`); `node scripts/try-culture.mts` builds just those and prints some cards. Wikipedia's lists are ranked by how much people read each page this month. TikTok, Reddit, X and Instagram have no free open feed, so their trends arrive through the sites and newsletters that cover them. The culture pools in `public/pools/` (Steam, AniList, Apple Music charts from 3 random countries, GitHub, memes, Wikipedia's most read and Unusual articles) are mixed into the feed too.
 
 ### The questions (`scripts/quiz.mts`)
 

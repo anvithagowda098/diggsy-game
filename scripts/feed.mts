@@ -87,7 +87,7 @@ const READS: [string, string][] = [
   ["Quanta", "https://api.quantamagazine.org/feed/"], ["Nautilus", "https://nautil.us/feed/"], ["Atlas Obscura", "https://www.atlasobscura.com/feeds/latest"],
   ["Public Domain Review", "https://publicdomainreview.org/rss.xml"], ["Damn Interesting", "https://www.damninteresting.com/feed/"], ["Open Culture", "https://www.openculture.com/feed"],
   ["Hackaday", "https://hackaday.com/blog/feed/"], ["The Pudding", "https://pudding.cool/rss.xml"], ["Big Think", "https://bigthink.com/feed/"],
-  ["Messy Nessy", "https://www.messynessychic.com/feed/"], ["Colossal", "https://www.thisiscolossal.com/feed/"], ["Aeon", "https://aeon.co/feed.rss"], ["Psyche", "https://psyche.co/feed"],
+  ["Aeon", "https://aeon.co/feed.rss"], ["Psyche", "https://psyche.co/feed"],
   ["Futility Closet", "https://futilitycloset.com/feed/"], ["ScienceAlert", "https://www.sciencealert.com/feed"], ["Live Science", "https://www.livescience.com/feeds/all"],
   ["New Scientist", "https://www.newscientist.com/feed/home/"], ["Science News", "https://www.sciencenews.org/feed"], ["Phys.org", "https://phys.org/rss-feed/breaking/"],
   ["Ars Technica", "https://arstechnica.com/science/feed/"], ["Smithsonian", "https://www.smithsonianmag.com/rss/latest_articles/"], ["Mental Floss", "https://www.mentalfloss.com/rss.xml"],
@@ -97,16 +97,8 @@ const READS: [string, string][] = [
   ["Language Log", "https://languagelog.ldc.upenn.edu/nll/?feed=rss2"], ["Low-tech Magazine", "https://www.lowtechmagazine.com/feeds/all.atom.xml"],
   ["Marginal Revolution", "https://marginalrevolution.com/feed"], ["Simon Willison", "https://simonwillison.net/atom/everything/"], ["xkcd", "https://xkcd.com/atom.xml"],
   ["NASA", "https://www.nasa.gov/feeds/iotd-feed/"], ["Dezeen", "https://www.dezeen.com/feed/"], ["The Conversation", "https://theconversation.com/global/articles.atom"],
-  ["MIT Technology Review", "https://www.technologyreview.com/feed/"], ["Kottke", "https://feeds.kottke.org/main"],
-];
-
-/** The pulse: internet culture, games, music, tech. Where the Reddit, TikTok, Instagram and X trends get written up. */
-const PULSE: [string, string][] = [
-  ["Garbage Day", "https://www.garbageday.email/feed"], ["Embedded", "https://embedded.substack.com/feed"], ["Today in Tabs", "https://todayintabs.com/feed"],
-  ["Know Your Meme", "https://knowyourmeme.com/news.rss"], ["404 Media", "https://www.404media.co/rss/"], ["Platformer", "https://www.platformer.news/rss/"],
-  ["Rest of World", "https://restofworld.org/feed/latest"], ["Not Boring", "https://www.notboring.co/feed"], ["The Verge", "https://www.theverge.com/rss/index.xml"],
-  ["Polygon", "https://www.polygon.com/rss/index.xml"], ["Kotaku", "https://kotaku.com/rss"], ["Dexerto", "https://www.dexerto.com/feed/"], ["TheGamer", "https://www.thegamer.com/feed/"],
-  ["Pitchfork", "https://pitchfork.com/rss/news/"], ["Inverse", "https://www.inverse.com/rss"], ["Wired", "https://www.wired.com/feed/category/science/latest/rss"],
+  ["MIT Technology Review", "https://www.technologyreview.com/feed/"], ["404 Media", "https://www.404media.co/rss/"], ["Rest of World", "https://restofworld.org/feed/latest"], ["Not Boring", "https://www.notboring.co/feed"], ["The Verge", "https://www.theverge.com/rss/index.xml"],
+  ["Wired Science", "https://www.wired.com/feed/category/science/latest/rss"],
 ];
 
 /** YouTube channels that explain things well. Their public RSS feeds need no key. */
@@ -151,10 +143,10 @@ export const tag = (xml: string, name: string) => {
 const attr = (xml: string, name: string, a: string) => xml.match(new RegExp(`<${name}\\s[^>]*${a}="([^"]+)"`, "i"))?.[1] || "";
 export const httpsOnly = (u?: string) => (u && /^https:\/\//.test(u) ? u : undefined);
 
-type Entry = { title: string; link: string; summary: string; img?: string };
+export type Entry = { title: string; link: string; summary: string; img?: string; date?: string };
 
 /** RSS 2.0 or Atom, without a parser: titles, links, summaries and a picture if there is one. */
-function parseFeed(xml: string): Entry[] {
+export function parseFeed(xml: string): Entry[] {
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>|<entry[\s>][\s\S]*?<\/entry>/gi) || [];
   return blocks.map((b) => {
     const link = tag(b, "link") || attr(b, "link", "href") || "";
@@ -168,15 +160,18 @@ function parseFeed(xml: string): Entry[] {
       "";
     // xkcd and friends put the explanation in the image's title text.
     const alt = html.match(/<img[^>]+title="([^"]+)"/i)?.[1] || "";
-    return { title: clean(tag(b, "title")), link: decode(link), summary: clean(html) || clean(alt), img: httpsOnly(decode(img)) };
+    const when = Date.parse(tag(b, "pubDate") || tag(b, "published") || tag(b, "updated") || tag(b, "dc:date"));
+    return { title: clean(tag(b, "title")), link: decode(link), summary: clean(html) || clean(alt), img: httpsOnly(decode(img)), date: when ? new Date(when).toISOString() : undefined };
   });
 }
 
 /** The first two or three sentences, cut at a sentence end, without "The post X appeared first on Y". */
-const explain = (s: string, max = 300) =>
+export const explain = (s: string, max = 300) =>
   firstSentences(
     s
-      .replace(/The post .* appeared first on .*$/i, "")
+      .replace(/\s*(subscribe to the .{3,40} newsletter)?\s*The post .*(appeared first|was originally published) on.*$/i, "")
+      .replace(/\s*Do stories and artists like this matter to you\?.*$/i, "")
+      .replace(/\s+#$/, "")
       .replace(/\b(Continue reading|Read more|Read the full story)\b.*$/i, "")
       .replace(/\s*\[(…|\.\.\.)\]\s*$/, "…")
       .trim(),
@@ -203,37 +198,53 @@ async function rss(r: Rand, list: [string, string][], howMany: number, perFeed: 
   return out;
 }
 
-async function youtube(r: Rand): Promise<Post[]> {
+/** Recent videos from some of a list of channels, each with the hook from its own description. */
+/** Terms and conditions, book lists, credits and plugs: lines that say nothing about the video. */
+const NOT_A_HOOK = /\$\d+ off|first purchase|using (this|my) link|(educational|entertainment) purposes|cash ?back|terms (and|&|apply)|how to enter|\bpress,? \d{4}|\broutledge\b|www\.|\b(19|20)\d\d\.$|description credit|thumbnail by|producers?:|workshops and talks|^excerpt from|includes a |^[^.!?]{0,40}, [A-Z][\w.]+( [A-Z]\.)?\. [A-Z]/i;
+
+export async function youtube(r: Rand, channels = CHANNELS, howMany = 22, per = 4, maxAge = Infinity, openingOnly = false): Promise<Post[]> {
   const out: Post[] = [];
-  for (const [name, id] of shuffle(r, CHANNELS).slice(0, 22)) {
+  for (const [name, id] of shuffle(r, channels).slice(0, howMany)) {
     const xml = await text(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`);
     if (!xml) continue;
-    const entries = (xml.match(/<entry>[\s\S]*?<\/entry>/g) || []).slice(0, 4);
+    const entries = (xml.match(/<entry>[\s\S]*?<\/entry>/g) || []).filter((b) => (Date.now() - Date.parse(tag(b, "published"))) / 86400e3 <= maxAge).slice(0, openingOnly ? 15 : per);
+    let kept = 0;
     for (const b of entries) {
-      const title = clean(tag(b, "title"));
+      if (kept >= per) break;
+      const title = clean(tag(b, "title")).replace(new RegExp(`\\s*[|–-]\\s*${name.replace(/[^\w ]/g, "")}\\s*$`, "i"), "");
       const vid = tag(b, "yt:videoId");
       // Descriptions open with the hook and end in links, chapters and credits: keep the hook,
       // and stop at the first list ("Timestamps:", "0:00 - Intro", "On arithmetic codes:", "Music by").
+      // Video essays bury credits and book lists below the hook, so only their opening two lines count.
       const lines: string[] = [];
-      for (const raw of tag(b, "media:description").split(/\n+/)) {
-        const l = decode(raw).trim();
+      const written = tag(b, "media:description").split(/\n+/).map((x) => decode(x).trim()).filter(Boolean);
+      for (const l of openingOnly ? written.slice(0, 2) : written) {
+        if (openingOnly && NOT_A_HOOK.test(l)) continue;
         if (/^(timestamps|chapters|links|sources|references|resources|credits|further reading|related|music|thanks|special thanks|other connections|support|written by|animation|edited by)\b|^\d{1,2}:\d{2}|^[-–•*]\s|:$/i.test(l)) {
           if (lines.length) break;
           continue;
         }
-        if (/https?:\/\/|sponsor|patreon|merch|use code|discount|subscribe|follow us|#\w|^\W*$|ad-free|nebula|brilliant|squarespace|curiositystream/i.test(l)) continue;
+        if (/➤|co-writer|\b(fintech|banking services|not a bank|member fdic|university press|bibliography|works cited|additional (research|writing|editing)|scriptwriting|promo code|% off)\b|\b(editor|producer|writer|music|edited|filmed)\s*(:|by\b)|giveaway|cancel anytime|free trial|renews?\b|clickbait title|bonus video|business (email|inquir\w*)|contact:|\w@[\w-]+\.\w|no purchase necessary|18\+|directed, written|https?:\/\/|sponsor|patreon|merch|use code|discount|subscribe|follow us|#\w|^\W*$|ad-free|nebula|brilliant|squarespace|curiositystream/i.test(l)) continue;
         lines.push(l);
       }
-      const desc = lines.join(" ");
+      const desc = lines.join(" ").replace(/\s*\bwant more [\w ]{2,30}\?.*$/i, "");
       const why = explain(noEmoji(desc), 260);
-      if (!vid || !title || why.length < 50 || !calm(`${title} ${why}`) || /#shorts/i.test(b)) continue;
+      if (!vid || !title || why.length < 50 || (why.match(/ - /g) || []).length >= 3 || !calm(`${title} ${why}`) || /#shorts/i.test(b)) continue;
+      kept++;
       out.push({ k: name, title, text: why, img: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, icon: "play", links: [{ t: "YouTube", u: `https://www.youtube.com/watch?v=${vid}` }] });
     }
   }
   return out;
 }
 
-async function googleTrends(r: Rand): Promise<Post[]> {
+// A day's searches are mostly fixtures, weather and local news: only stories about films, music,
+// games, creators and the internet, told in English, belong in the feed.
+const CULTURAL =
+  /\b(films?|movies?|show|sitcom|albums?|songs?|singer|rapper|actors?|actress|cast|games?|gaming|trailer|teaser|episode|memes?|viral|tiktok\w*|youtube\w*|instagram|twitch|streamer|netflix|hbo|disney|marvel|avengers|pixar|spotify|oscars?|grammys?|emmys?|premiere|tour|concert|celebrit\w*|fans|box office|anime|manga|k-pop|band|nintendo|playstation|xbox|fortnite|minecraft|roblox|chatgpt|zelda|gta)\b/i;
+const IN_ENGLISH = /\b(the|of|to|and|is|for|with|after|from|his|her|their|says|new|how|why|what|who|will|has|have|was|are)\b/i;
+const NOT_CULTURE = /\b(weather|forecast|lott[eo]\w*|euromillions|powerball|tax|fixtures?|live score|live updates|obituary|traffic|storm|heatwave|earthquake|kick-?off|darts?|f1|formula)\b/i;
+
+export async function googleTrends(r: Rand): Promise<Post[]> {
   const out: Post[] = [];
   for (const geo of shuffle(r, Object.keys(TREND_GEOS)).slice(0, 5)) {
     const xml = await text(`https://trends.google.com/trending/rss?geo=${geo}`);
@@ -248,7 +259,9 @@ async function googleTrends(r: Rand): Promise<Post[]> {
       }));
       const good = news.filter((n) => n.t && /^https:\/\//.test(n.u) && !NOT_LATIN.test(n.t));
       // Match fixtures ("x vs y") are most of every day's list; they say little.
-      if (!title || !good.length || /\bvs?\.?\b|\bv\b/i.test(title) || !calm(`${title} ${good.map((n) => n.t).join(" ")}`)) continue;
+      const story = good.map((n) => n.t).join(" ");
+      if (!title || !good.length || /\bvs?\.?\b|\bv\b| [–-] /i.test(title) || !calm(`${title} ${story}`)) continue;
+      if (!CULTURAL.test(story) || !IN_ENGLISH.test(good[0].t) || NOT_CULTURE.test(`${title} ${story}`) || SPORTY.test(`${title} ${story}`) || LOCAL.test(`${title} ${story}`)) continue;
       out.push({
         k: `Searched in ${TREND_GEOS[geo]}`,
         title: cap(title),
@@ -266,22 +279,15 @@ async function googleTrends(r: Rand): Promise<Post[]> {
   return out;
 }
 
-async function bluesky(): Promise<Post[]> {
+export async function bluesky(): Promise<Post[]> {
   const j = await get("https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends?limit=25").catch(() => null);
   return ((j?.trends || []) as any[])
-    .filter((t) => t.category !== "politics" && t.description && calm(`${t.displayName} ${t.description}`))
+    .filter((t) => ["entertainment", "other"].includes(t.category) && t.description && calm(`${t.displayName} ${t.description}`) && !NOT_CULTURE.test(`${t.displayName} ${t.description}`))
     .map((t) => ({ k: "Trending on Bluesky", title: clean(t.displayName), text: clean(t.description), icon: "chat", links: [{ t: "Bluesky", u: `https://bsky.app${t.link}` }] }));
 }
 
-async function mastodon(): Promise<Post[]> {
-  const j = await get("https://mastodon.social/api/v1/trends/links?limit=20").catch(() => null);
-  return ((j || []) as any[])
-    .filter((l) => l.title && l.description && l.description.length > 60 && calm(`${l.title} ${l.description}`) && !NOT_LATIN.test(l.title))
-    .map((l) => ({ k: "Trending on Mastodon", title: clean(l.title), text: explain(clean(l.description)), img: httpsOnly(l.image), icon: "chat", links: [{ t: l.provider_name || domain(l.url), u: l.url }] }));
-}
-
 /** A link preview: the page's own description and picture, read once. */
-async function preview(url: string): Promise<{ desc: string; img?: string } | null> {
+export async function preview(url: string): Promise<{ desc: string; img?: string } | null> {
   const html = await text(url, { headers: { Accept: "text/html" } });
   if (!html) return null;
   const head = html.slice(0, 300_000);
@@ -489,7 +495,7 @@ async function categoryPosts(r: Rand, perGenre: number): Promise<{ posts: Map<st
 
 // ---------- writing ----------
 
-async function writeFeed(id: FeedId, posts: Post[], min = 6) {
+export async function writeFeed(id: FeedId, posts: Post[], min = 6) {
   const seen = new Set<string>();
   const clean = posts
     .map((p) => ({ ...p, title: noEmoji(p.title), text: noEmoji(p.text), sub: p.sub ? noEmoji(p.sub) : undefined, links: p.links.filter((l: Link) => /^https?:\/\//.test(l.u)) }))
@@ -536,10 +542,6 @@ export async function buildFeed(date: string, r: Rand, write = true): Promise<Fe
   const t0 = Date.now();
   const log = console.info;
   console.info = (...a: unknown[]) => (typeof a[0] === "string" && a[0].startsWith("  feed: ") ? log(`${a[0]} (+${Math.round((Date.now() - t0) / 1000)}s)`) : log(...a));
-  console.info("  feed: trends");
-  const trends = [...(await attemptList("Google Trends", () => googleTrends(r))), ...(await attemptList("Bluesky", bluesky)), ...(await attemptList("Mastodon", mastodon))];
-  console.info("  feed: pulse");
-  const pulse = await attemptList("Pulse", () => rss(r, PULSE, 12, 4, "shades"));
   console.info("  feed: reads");
   const reads = await attemptList("Reads", () => rss(r, READS, 26, 3, "book"));
   console.info("  feed: Hacker News");
@@ -562,8 +564,6 @@ export async function buildFeed(date: string, r: Rand, write = true): Promise<Fe
   const { members, genreOf } = await allMembers();
 
   if (write) {
-    await writeFeed("trends", trends);
-    await writeFeed("pulse", pulse);
     await writeFeed("reads", reads);
     await writeFeed("hn", hn, 4);
     await writeFeed("watch", watch);

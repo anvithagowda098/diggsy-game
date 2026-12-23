@@ -22,6 +22,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import type { Dig, Item, Pool, PoolId } from "../src/types.ts";
 import { buildFeed, type FeedData } from "./feed.mts";
+import { buildCulture } from "./culture.mts";
 import { buildQuestions } from "./quiz.mts";
 import { buildDig } from "./dig.mts";
 import { LOCAL, POP, SKIP, okay } from "../src/filters.ts";
@@ -453,6 +454,8 @@ async function main() {
   if (!flag("dry")) await writePools(src, date);
   console.info("Building the Scroll feed");
   const data = await buildFeed(date, rng(`diggsy:feed:${date}`), !flag("dry"));
+  console.info("Building the culture half");
+  await buildCulture(date, rng(`diggsy:culture:${date}`), !flag("dry"));
   console.info("Building questions");
   const qs = await buildQuestions(date, rng(`diggsy:qs:${date}`), data, !flag("dry"));
 

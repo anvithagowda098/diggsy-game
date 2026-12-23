@@ -75,9 +75,14 @@ export type Link = { t: string; u: string };
 /** One card: a kicker (where it's from), a title, an explanation and where to read more. */
 export type Post = { k: string; title: string; text: string; links: Link[]; img?: string; sub?: string; icon?: string };
 export type FeedId =
-  | "trends" | "pulse" | "hn" | "reads" | "watch" | "facts" | "myths" | "today" | "words" | "art"
+  // the culture half (scripts/culture.mts)
+  | "trends" | "pulse" | "tiktok" | "newmemes" | "booktok" | "youtube" | "aesthetics" | "slang" | "rituals" | "lore" | "nicheart" | "webfinds"
+  // the random half (scripts/feed.mts)
+  | "hn" | "reads" | "watch" | "facts" | "myths" | "today" | "words" | "art"
   | "space" | "physics" | "life" | "brain" | "maths" | "tech" | "games" | "music" | "stories" | "history" | "maps" | "weird";
-export const FEED_IDS: FeedId[] = ["trends", "pulse", "hn", "reads", "watch", "facts", "myths", "today", "words", "art", "space", "physics", "life", "brain", "maths", "tech", "games", "music", "stories", "history", "maps", "weird"];
+/** What the internet is into now: half of Scroll. The rest is the random half. */
+export const CULTURE_IDS: FeedId[] = ["trends", "pulse", "tiktok", "newmemes", "booktok", "youtube", "aesthetics", "slang", "rituals", "lore", "nicheart", "webfinds"];
+export const FEED_IDS: FeedId[] = [...CULTURE_IDS, "hn", "reads", "watch", "facts", "myths", "today", "words", "art", "space", "physics", "life", "brain", "maths", "tech", "games", "music", "stories", "history", "maps", "weird"];
 export type Feed = { id: FeedId; builtAt: string; posts: Post[] };
 
 // ---------- pools (endless lanes and the Scroll feed) ----------

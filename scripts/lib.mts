@@ -14,15 +14,25 @@ export const UA = `DiggsyGame/0.5 (daily curiosity game; ${CONTACT})`;
 
 export const istToday = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
 export const addDays = (date: string, k: number) => new Date(Date.parse(`${date}T00:00:00Z`) + k * 86400e3).toISOString().slice(0, 10);
+// "Dr.", "c. 1900", "i.e.", "J. K.": a full stop that doesn't end a sentence.
+const NOT_AN_END = /(?:^|[\s(“"])(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|Prof|Gen|Sgt|Mt|vs|etc|approx|No|Vol|Inc|Ltd|Co|ca|c|i\.e|e\.g|a\.k\.a|U\.S|U\.K|[A-Z])\.$/;
 export const firstSentences = (s: string, max = 220) => {
   // Split after . ! ? only when a new sentence starts, so "K3.1" and "3.5 billion" stay whole.
-  const parts = s.trim().split(/(?<=[.!?…]["”’)]?)\s+(?=["“‘(]?[A-Z0-9])/);
+  const parts: string[] = [];
+  for (const p of s.trim().split(/(?<=[.!?…]["”’)]?)\s+(?=["“‘(]?[A-Z0-9])/)) {
+    if (parts.length && NOT_AN_END.test(parts[parts.length - 1])) parts[parts.length - 1] += ` ${p}`;
+    else parts.push(p);
+  }
   let out = "";
   for (const p of parts) {
     if ((out + " " + p).length > max && out) break;
     out = out ? `${out} ${p}` : p;
   }
-  return out.length > max + 60 ? out.slice(0, max).replace(/\s+\S*$/, "") + "…" : out;
+  if (out.length <= max + 60) return out;
+  // One very long sentence: stop where a clause ends, not mid-thought.
+  const head = out.slice(0, max);
+  const at = Math.max(...[", ", "; ", " — ", " – ", " ("].map((x) => head.lastIndexOf(x)));
+  return at > max * 0.45 ? `${head.slice(0, at)}.` : `${head.replace(/\s+\S*$/, "")}…`;
 };
 export const shortTitle = (t: string) => t.replace(/\s*\([^)]*\)\s*$/, "");
 // Leaves eBay and iPhone alone.
