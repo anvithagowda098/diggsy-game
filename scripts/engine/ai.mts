@@ -44,28 +44,32 @@ export function used(l: Ledger, model: string, now = Date.now()): { requests: nu
 
 export const fits = (u: { requests: number; tokens: number }, tokens: number) => u.requests + 1 <= LIMIT.requests && u.tokens + tokens <= LIMIT.tokens;
 
+let saving: Promise<void> = Promise.resolve();
 async function note(model: string, tokens: number) {
   const l = await open();
   (l[model] ??= []).push([Date.now(), Math.round(tokens)]);
   // Saved every time, so a build that stops halfway still counts what it used.
-  await mkdir(new URL("./", LEDGER), { recursive: true });
-  await writeFile(LEDGER, JSON.stringify(l));
+  // One at a time: two models may finish at the same moment.
+  saving = saving.then(async () => {
+    await mkdir(new URL("./", LEDGER), { recursive: true });
+    await writeFile(LEDGER, JSON.stringify(l));
+  });
+  await saving;
 }
 
 export const aiReady = () => Boolean(process.env.GROQ_API_KEY);
 
 /** How many more requests a role may make today. */
-export async function left(role: Role): Promise<number> {
-  if (!aiReady() || shut.has(MODELS[role])) return 0;
-  return Math.max(0, LIMIT.requests - used(await open(), MODELS[role]).requests);
+export async function left(role: Role, model = MODELS[role]): Promise<number> {
+  if (!aiReady() || shut.has(model)) return 0;
+  return Math.max(0, LIMIT.requests - used(await open(), model).requests);
 }
 
 const guess = (s: string) => Math.ceil(s.length / 3.6);
 
 /** One question to one model, answered as JSON in the given shape; null if it can't or mustn't ask. */
-export async function ask<T>(role: Role, system: string, user: string, schema: object, maxOut = 1400): Promise<T | null> {
+export async function ask<T>(role: Role, system: string, user: string, schema: object, maxOut = 1400, model = MODELS[role]): Promise<T | null> {
   const key = process.env.GROQ_API_KEY;
-  const model = MODELS[role];
   if (!key) return null;
   const cost = guess(system) + guess(user) + maxOut;
   for (let i = 1; i <= 2; i++) {
@@ -89,7 +93,9 @@ export async function ask<T>(role: Role, system: string, user: string, schema: o
       messages: [{ role: "system", content: system }, { role: "user", content: user }],
       response_format: { type: "json_schema", json_schema: { name: "out", strict: true, schema } },
     };
-    if (model.startsWith("openai/")) body.reasoning_effort = "low";
+    // Thinking counts towards max_completion_tokens: too little room and the reply is cut off mid-answer.
+    if (role === "writer") body.reasoning_effort = "medium";
+    else if (model.startsWith("openai/")) body.reasoning_effort = "low";
     let status = 0;
     try {
       const got = await within(60_000, async (signal) => {

@@ -13,11 +13,11 @@ import { learnDigs, loadMemory, sameAsAny, saveMemory, type Memory } from "./mem
 import { check, draft, type Banked } from "./write.mts";
 
 /** At most this many drafts a run, however much of the day's allowance is left. */
-const DRAFTS = 44;
+const DRAFTS = 26;
 const PER_HALF = 36; // subjects per half that go to the judge each round
 const ROUNDS = 5;
 /** A Dig needs five a day; this fills it and builds the reserve without spending the whole allowance. */
-const WANT = 16;
+const WANT = 12;
 const MINUTES = 40;
 
 export type Engine = { bank: Banked[]; memory: Memory; today: string };
@@ -86,14 +86,17 @@ export async function restock(e: Engine): Promise<void> {
         say(j, d);
         continue;
       }
-      const q = await check(j, d, ev, r, e.today);
-      if (typeof q === "string") {
-        say(j, `${q} | ${d.prompt} [${d.answer}]`);
-        continue;
+      // Both goes are checked; the one the checker would rather retell is the one that's kept.
+      let q: Banked | null = null;
+      for (const { d: take, bad } of d.takes) {
+        const got = bad || (await check(j, take, ev, r, e.today));
+        if (typeof got === "string") say(j, `${got} | ${take.prompt} [${take.answer}]`);
+        else if (!q || got.score > q.score) q = got;
       }
+      if (!q) continue;
       e.bank.push(q);
       made += 1;
-      console.info(`  + ${j.subject}: ${d.prompt} [${d.answer}]`);
+      console.info(`  + ${j.subject}: ${q.q.clue || q.q.prompt} [${q.q.opts[q.q.answer].t}]`);
       await saveBank(e.bank, e.today); // a run that stops halfway keeps what it made
     }
   }

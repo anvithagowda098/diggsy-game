@@ -13,6 +13,7 @@ import { choose, onlineShare, published, release, spend, stock } from "./bank.mt
 import { group, type Find } from "./find.mts";
 import { learnDigs, mayAsk, notice, recall, sameSubject, type Memory } from "./memory.mts";
 import { parseRobots, permits, outbound } from "./net.mts";
+import { examples, GOOD } from "./voice.mts";
 import { doubt, flaw, quoted, type Banked, type Check, type Draft } from "./write.mts";
 import { likeliest, near, ownerOf, passage, plainName, sameStory, sells, type Evidence } from "./evidence.mts";
 
@@ -81,7 +82,7 @@ const ev: Evidence = {
   a: { text: "On New Year's Eve in Spain, people eat twelve grapes, one with each chime of the clock, for a year of luck.", url: "https://a.com/1", host: "a.com", name: "A" },
   b: { text: "The custom of eating a grape at each stroke of midnight is said to bring good luck for each month ahead.", url: "https://b.org/1", host: "b.org", name: "B" },
 };
-const good: Draft = { skip: false, format: "scene", prompt: "It's midnight in Madrid and everyone is stuffing their face in time with a bell. What are they after?", answer: "Good luck for each month ahead", wrong1: "A cure for the hangover to come", wrong2: "First pick of the cake", wrong3: "A record for the fastest snack", reveal: "One grape goes down with each chime, twelve in all, and choking with laughter is part of the fun.", quote: "eat twelve grapes, one with each chime of the clock" };
+const good: Draft = { format: "scene", prompt: "It's midnight in Madrid and everyone is stuffing their face in time with a bell. What are they after?", answer: "Good luck for each month ahead", wrong1: "A cure for the hangover to come", wrong2: "First pick of the cake", wrong3: "A record for the fastest snack", reveal: "One grape goes down with each chime, twelve in all, and choking with laughter is part of the fun.", quote: "eat twelve grapes, one with each chime of the clock" };
 
 test("quotes have to be in the source, word for word", () => {
   assert.ok(quoted("“eat twelve grapes, one with each chime”", ev.a.text));
@@ -116,14 +117,21 @@ test("exam questions and giveaways are turned down", () => {
   assert.equal(flaw({ ...good, prompt: "Why do people swallow grapes with every chime of the clock at midnight?", answer: "Swallowing grapes on each chime brings luck" }, ev), "answer in the question");
 });
 
+test("the writer sees a different handful of examples each time, and can't hand one back", () => {
+  assert.notEqual(examples(1), examples(2));
+  assert.equal(examples(3).split("Right:").length - 1, 5);
+  assert.equal(flaw({ ...good, answer: GOOD[0].right }, ev), "copied an example");
+});
+
 test("the second reader has to agree on everything", () => {
-  const ok: Check = { pick: "B", also: "", quote: "said to bring good luck for each month ahead", reveal_true: true, obvious: false, needs_post: false, exam: false, fun: 4 };
+  const ok: Check = { pick: "B", also: "", quote: "said to bring good luck for each month ahead", reveal_true: true, fits: true, obvious: false, needs_post: false, exam: false, retell: "They choke on grapes for luck.", fun: 4 };
   assert.equal(doubt(ok, "B", ev), null);
   assert.ok(doubt({ ...ok, pick: "A" }, "B", ev));
   assert.ok(doubt({ ...ok, also: "C" }, "B", ev));
   assert.ok(doubt({ ...ok, quote: "" }, "B", ev));
   assert.ok(doubt({ ...ok, reveal_true: false }, "B", ev));
-  assert.ok(doubt({ ...ok, fun: 2 }, "B", ev));
+  assert.ok(doubt({ ...ok, fits: false }, "B", ev));
+  assert.ok(doubt({ ...ok, fun: 3 }, "B", ev));
 });
 
 test("rewording isn't a new subject", () => {

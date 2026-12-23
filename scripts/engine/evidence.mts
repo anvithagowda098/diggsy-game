@@ -71,7 +71,7 @@ export function sameStory(first: string, second: string, subject: string, url = 
 }
 
 /** The part of a long article that's about the subject: its opening plus the paragraphs that name it. */
-export function passage(text: string, subject: string, max = 1700): string {
+export function passage(text: string, subject: string, max = 2300): string {
   const want = new Set(wordsOf(subject));
   const parts = text.split(/\n+/).filter(Boolean);
   if (!parts.length) return "";
