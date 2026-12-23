@@ -1204,5 +1204,169 @@
   ],
   "made": "2026-12-23",
   "score": 18
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "17 camels puzzle",
+   "prompt": "Why do the brothers call a stranger to solve the 17‑camel inheritance puzzle?",
+   "opts": [
+    {
+     "t": "He draws a new map"
+    },
+    {
+     "t": "He adds his own camel"
+    },
+    {
+     "t": "He splits the camels in half"
+    },
+    {
+     "t": "He trades for extra goats"
+    }
+   ],
+   "answer": 1,
+   "why": "A wise friend lends his camel, making 18, which divides cleanly, leaving his camel to take back.",
+   "link": "https://www.futilitycloset.com/2026/12/21/17-camels/",
+   "img": "https://www.futilitycloset.com/wp-content/uploads/2026/12/2026-12-21-17-camels-1.jpg"
+  },
+  "subject": "17 camels puzzle",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "science",
+  "hosts": [
+   "futilitycloset.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.futilitycloset.com/2026/12/21/17-camels/"
+  ],
+  "made": "2026-12-23",
+  "score": 26
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "Smartest Country",
+   "prompt": "Why are strangers teaming up online to answer five questions and then brag about their country's score?",
+   "opts": [
+    {
+     "t": "They vote for favorite travel spots"
+    },
+    {
+     "t": "They rank countries by quiz accuracy"
+    },
+    {
+     "t": "They trade secret recipes worldwide"
+    },
+    {
+     "t": "They stream live music battles"
+    }
+   ],
+   "answer": 1,
+   "why": "The game matches random players for a five‑question quiz and tallies each country's share of correct answers on a global leaderboard.",
+   "link": "https://www.dexerto.com/entertainment/viral-trivia-game-pits-strangers-against-each-other-to-crown-the-worlds-smartest-country-3438226/",
+   "img": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/12/19/Flag-collage.jpg?width=1080&quality=75&format=auto"
+  },
+  "subject": "Smartest Country",
+  "half": "online",
+  "stage": "niche",
+  "area": "games",
+  "hosts": [
+   "dexerto.com",
+   "smartestcountry.org"
+  ],
+  "urls": [
+   "https://www.dexerto.com/entertainment/viral-trivia-game-pits-strangers-against-each-other-to-crown-the-worlds-smartest-country-3438226/"
+  ],
+  "made": "2026-12-23",
+  "score": 22,
+  "for": "scroll"
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Rabbit hole",
+   "about": "Google AI Search in Schools",
+   "prompt": "How did schools get the power to disable AI features in Google Search?",
+   "opts": [
+    {
+     "t": "Google voluntarily removed AI for all users"
+    },
+    {
+     "t": "Teachers voted to ban AI in classrooms"
+    },
+    {
+     "t": "FTC settlement forced Google to offer AI‑free search"
+    },
+    {
+     "t": "Students hacked the search engine themselves"
+    }
+   ],
+   "answer": 2,
+   "why": "After an FTC settlement, Google must let schools choose a search version without AI features.",
+   "link": "https://feed.tedium.co/link/15204/17574624/google-search-ftc-public-reaction",
+   "img": "https://proxy.tedium.co/nmmv_3fnZVwW05OIfh0jV9FciTI=/uploads/cbe77399ad3d3925-438ae980-mitchell-luo-uzqq8oi7pxk-unsplash-header.gif"
+  },
+  "subject": "Google AI Search in Schools",
+  "half": "online",
+  "stage": "evergreen",
+  "area": "science",
+  "hosts": [
+   "tedium.co",
+   "eff.org"
+  ],
+  "urls": [
+   "https://feed.tedium.co/link/15204/17574624/google-search-ftc-public-reaction"
+  ],
+  "made": "2026-12-23",
+  "score": 21,
+  "for": "scroll"
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Charli XCX",
+   "prompt": "Your friend is picking a stage name and says, \"I’m just using my old chat handle, why not?\" What weird habit are they copying?",
+   "opts": [
+    {
+     "t": "Her MSN Messenger screen name"
+    },
+    {
+     "t": "A random dictionary word"
+    },
+    {
+     "t": "A childhood nickname"
+    },
+    {
+     "t": "A favorite comic character"
+    }
+   ],
+   "answer": 0,
+   "why": "Charli XCX literally lifted her stage name from the MSN Messenger display name she used as a teen.",
+   "link": "https://en.wikipedia.org/wiki/Charli_XCX",
+   "img": "https://imgix.bustle.com/uploads/getty/2026/12/17/6f8a2d30/new-york-ny-december.jpg?w=1200&fit=max"
+  },
+  "subject": "Charli XCX",
+  "half": "online",
+  "stage": "established",
+  "area": "fashion",
+  "hosts": [
+   "wikipedia.org",
+   "knowyourmeme.com"
+  ],
+  "urls": [
+   "https://www.nylon.com/fashion/fashion-news-dec-17-2026",
+   "https://www.nylon.com/entertainment/charli-xcx-apple-music-hall-spotify-wrapped"
+  ],
+  "made": "2026-12-23",
+  "score": 21,
+  "for": "scroll"
  }
 ]
