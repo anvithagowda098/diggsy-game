@@ -14,7 +14,11 @@ import { check, draft, type Banked } from "./write.mts";
 
 /** At most this many drafts a run, however much of the day's allowance is left. */
 const DRAFTS = 44;
-const PER_HALF = 48; // subjects per half that go to the judge
+const PER_HALF = 36; // subjects per half that go to the judge each round
+const ROUNDS = 5;
+/** A Dig needs five a day; this fills it and builds the reserve without spending the whole allowance. */
+const WANT = 16;
+const MINUTES = 40;
 
 export type Engine = { bank: Banked[]; memory: Memory; today: string };
 
@@ -49,39 +53,53 @@ export async function restock(e: Engine): Promise<void> {
     console.info("  no GROQ_API_KEY: nothing new gets written, the reserve carries on");
     return;
   }
-  const judged = await judge(shortlist(topics, r, PER_HALF), e.memory, e.today);
   const why: Record<string, number> = {};
-  const say = (s: string) => void (why[s] = (why[s] || 0) + 1);
+  const say = (j: Judged, s: string) => {
+    why[s] = (why[s] || 0) + 1;
+    console.info(`    ${j.subject} (${j.finds[0].host}): ${s}`);
+  };
+  const stop = Date.now() + MINUTES * 60_000;
+  let rest = topics;
   let tried = 0;
   let made = 0;
-  for (const j of lineUp(judged, stock(e.bank, e.today))) {
-    if (tried >= DRAFTS || !(await left("writer")) || !(await left("checker"))) break;
-    if (e.bank.some((b) => sameAsAny(b, j))) {
-      say("already in the bank");
-      continue;
-    }
+  const go = async () => made < WANT && tried < DRAFTS && Date.now() < stop && (await left("writer")) > 0 && (await left("checker")) > 0;
+  // Round by round: judge some, write what's good, and look at more only if that wasn't enough.
+  for (let round = 1; round <= ROUNDS && rest.length && (await go()) && (await left("judge")); round++) {
+    const some = shortlist(rest, r, PER_HALF);
+    rest = rest.filter((t) => !some.includes(t));
+    const line = lineUp(await judge(some, e.memory, e.today), stock(e.bank, e.today)).filter((j) => !e.bank.some((b) => sameAsAny(b, j)) || say(j, "already in the bank"));
+    // The sources for the next subject are looked up while the AI works on this one.
     // One slow site mustn't hold up the rest.
-    const ev = await Promise.race([evidence(j, finds).catch(() => null), new Promise<null>((ok) => setTimeout(() => ok(null), 75_000).unref())]);
-    if (!ev) {
-      say("no second source");
-      continue;
+    const look = (j?: Judged) => (j ? Promise.race([evidence(j, finds).catch(() => null), new Promise<null>((ok) => setTimeout(() => ok(null), 75_000).unref())]) : Promise.resolve(null));
+    let next = look(line[0]);
+    for (const [i, j] of line.entries()) {
+      if (!(await go())) break;
+      const ev = await next;
+      next = look(line[i + 1]);
+      if (!ev) {
+        say(j, "no second source");
+        continue;
+      }
+      tried += 1;
+      const d = await draft(j, ev, tried);
+      if (typeof d === "string") {
+        say(j, d);
+        continue;
+      }
+      const q = await check(j, d, ev, r, e.today);
+      if (typeof q === "string") {
+        say(j, `${q} | ${d.prompt} [${d.answer}]`);
+        continue;
+      }
+      e.bank.push(q);
+      made += 1;
+      console.info(`  + ${j.subject}: ${d.prompt} [${d.answer}]`);
+      await saveBank(e.bank, e.today); // a run that stops halfway keeps what it made
     }
-    tried += 1;
-    const d = await draft(j, ev, tried);
-    if (typeof d === "string") {
-      say(d);
-      continue;
-    }
-    const q = await check(j, d, ev, r, e.today);
-    if (typeof q === "string") {
-      say(q);
-      continue;
-    }
-    e.bank.push(q);
-    made += 1;
-    await saveBank(e.bank, e.today); // a run that stops halfway keeps what it made
   }
-  console.info(`  wrote ${tried}, kept ${made}; not used: ${Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k}`).join(", ") || "none"}`);
+  const tally: Record<string, number> = {};
+  for (const [k, n] of Object.entries(why)) tally[k.split(" | ")[0]] = (tally[k.split(" | ")[0]] || 0) + n;
+  console.info(`  wrote ${tried}, kept ${made}; not used: ${Object.entries(tally).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k}`).join(", ") || "none"}`);
   console.info(`  AI in the last 24 hours: ${await usageLine()}`);
 }
 

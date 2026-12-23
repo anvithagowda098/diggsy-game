@@ -84,11 +84,12 @@ const CHECK_SCHEMA = {
 };
 export type Check = { pick: string; also: string; quote: string; reveal_true: boolean; obvious: boolean; needs_post: boolean; exam: boolean; fun: number };
 
-const plain = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\s+/g, " ").trim();
+// The words in order; commas, dashes, brackets and quote marks may differ.
+const plain = (s: string) => ` ${s.toLowerCase().replace(/[‘’']/g, "").replace(/\[\d+\]/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
 /** Is this quote really in the text, word for word? */
 export const quoted = (quote: string, text: string, min = 5) => {
-  const q = plain(quote).replace(/^["'.…\s]+|["'.…\s]+$/g, "");
-  return q.split(" ").length >= min && plain(text).includes(q);
+  const q = plain(quote);
+  return q.trim().split(" ").length >= min && plain(text).includes(q);
 };
 
 const tidy = (s: string) => noEmoji(s).replace(/\s*[—–]\s*/g, ", ").replace(/!+/g, ".").replace(/\s+/g, " ").trim();

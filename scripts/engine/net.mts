@@ -110,11 +110,30 @@ export function paragraphs(html: string): string[] {
     .filter((p) => p.length >= 60 && !(p.length < 220 && JUNK.test(p)) && !seen.has(p) && seen.add(p));
 }
 
+/** The other sites an article links to in its text: where it got the story. */
+export function outbound(html: string, from: string): string[] {
+  const body = html.replace(/<(script|style|noscript|svg|form|nav|footer|aside|header)\b[\s\S]*?<\/\1>/gi, " ");
+  const main = body.match(/<article\b[\s\S]*<\/article>/i)?.[0] || body.match(/<main\b[\s\S]*<\/main>/i)?.[0] || body;
+  const seen = new Set<string>();
+  return [...main.matchAll(/<a\b[^>]*\bhref=["'](https?:\/\/[^"'#]+)/gi)]
+    .map((m) => decode(m[1]))
+    .filter((u) => {
+      const host = hostOf(u);
+      const page = u.replace(/^https?:\/\/[^/]+\/?/, "");
+      return host && host !== hostOf(from) && page.length > 3 && !/\.(jpe?g|png|gif|webp|pdf|mp[34])($|\?)/i.test(u) && !/(^|\.)(amazon|amzn|ebay|etsy|apple|spotify|patreon|google|bit|geni|archive|substack|mailchimp|shopify)\.|share|intent\/|affiliate/i.test(`${host}/${page.slice(0, 40)}`) && !seen.has(u) && seen.add(u);
+    })
+    .slice(0, 40);
+}
+const cited = new Map<string, string[]>();
+/** What a page that was read earlier links to. */
+export const citedBy = (url: string) => cited.get(url) || [];
+
 /** An article's text, if the site lets robots read that page. */
 export async function article(url: string): Promise<string | null> {
   if (!(await allowed(url))) return null;
   const html = await grab(url, 1, 20_000);
   if (!html) return null;
+  cited.set(url, outbound(html, url));
   const text = paragraphs(html).join("\n");
   return text.length >= 200 ? text.slice(0, 20_000) : null;
 }

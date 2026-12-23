@@ -10,6 +10,7 @@
 //   npm run dig -- --force             rebuild a Dig that already exists
 //   npm run dig -- --dry               print the Dig, write nothing
 //   npm run dig -- --pools-only        refresh the feed, questions and pools; leave the Dig alone
+//   npm run dig -- --engine-only       find, write and check questions for the reserve, nothing else
 //   npm run dig -- --fresh-memes       refetch the meme pool even if it is under a week old
 //
 //   public/feed/<id>.json    the Scroll feed (scripts/feed.mts)
@@ -459,6 +460,12 @@ async function main() {
   // already done today's work, there's nothing to do.
   if (flag("if-needed") && !days.length && !lowOn(engine)) {
     console.info("The next Digs are ready and the reserve is full. Nothing to do.");
+    return;
+  }
+
+  if (flag("engine-only")) {
+    await restock(engine);
+    await closeEngine(engine);
     return;
   }
 

@@ -3,7 +3,7 @@
 
 import { preview } from "../feed.mts";
 import { UA, get, query, wikiLink } from "../lib.mts";
-import { article, grab, hostOf } from "./net.mts";
+import { article, citedBy, grab, hostOf } from "./net.mts";
 import { wordsOf, type Find } from "./find.mts";
 import type { Judged } from "./judge.mts";
 
@@ -12,6 +12,11 @@ export type Evidence = { a: Proof; b: Proof; img?: string };
 
 const TALK = /(^|\.)(lemmy\.\w+|reddit\.com|redd\.it|x\.com|twitter\.com|tiktok\.com|instagram\.com|facebook\.com|threads\.net|pinterest\.\w+|tumblr\.com|quora\.com|medium\.com|youtube\.com|youtu\.be|bsky\.app|discord\.\w+|4chan\.org|fandom\.com)$/;
 export const isTalk = (host: string) => TALK.test(host);
+
+/** Who runs it: "trending.knowyourmeme.com" and "knowyourmeme.com" are one voice, not two. */
+export const ownerOf = (host: string) => host.split(".").slice(/\.(co|com|org|net|ac|gov|edu)\.\w\w$/.test(host) ? -3 : -2).join(".");
+/** A page that's there to sell something doesn't settle anything. */
+export const sells = (url: string) => /\/(products?|shop|store|cart|price|prices|pricing|buy|collections|dp)(\/|$|\?)|^https?:\/\/(shop|store)\./i.test(url);
 
 /** Does this text really talk about the subject, not just share a word with it? */
 export function speaksOf(text: string, subject: string): boolean {
@@ -153,6 +158,19 @@ export async function shows(img?: string): Promise<string | undefined> {
   return r?.ok && /^image\//.test(r.headers.get("content-type") || "") ? img : undefined;
 }
 
+/** Links whose address names the subject first, one per site. */
+export function likeliest(urls: string[], subject: string, max: number): string[] {
+  const want = [...new Set(wordsOf(plainName(subject)))];
+  const seen = new Set<string>();
+  const hits = (u: string) => want.filter((w) => u.toLowerCase().includes(w)).length;
+  return urls
+    .map((u, i) => ({ u, i, n: hits(u) }))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .map((x) => x.u)
+    .filter((u) => !seen.has(hostOf(u)) && seen.add(hostOf(u)))
+    .slice(0, max);
+}
+
 /** `all` is everything found today: a passing mention elsewhere is often the best second source. */
 export async function evidence(j: Judged, all: Find[] = []): Promise<Evidence | null> {
   let a: Proof | null = null;
@@ -163,17 +181,19 @@ export async function evidence(j: Judged, all: Find[] = []): Promise<Evidence | 
       break;
     }
   }
-  if (!a) return null;
-  // A post of a sentence or two can't carry a question. If the subject has its own encyclopedia
-  // page, start from that and check it against the pages it cites.
-  if (a.text.length < 500 && a.host !== "wikipedia.org") {
-    const words = new Set(wordsOf(a.text));
-    const page = (await wikipedia(j.subject)).find((p) => namedAfter(p.url, j.subject) && wordsOf(passage(p.text, j.subject)).some((w) => w.length >= 5 && words.has(w)));
-    if (page) a = page;
+  // A post, a video or a blurb of a sentence or two can't carry a question. If the subject has a
+  // page of its own, start from that and check it against the pages it cites.
+  if (!a || a.text.length < 500 || isTalk(a.host)) {
+    const own = new Set(wordsOf(j.subject));
+    const words = new Set(wordsOf(j.finds.map((f) => `${f.title} ${f.text}`).join(" ")).filter((w) => w.length >= 5 && !own.has(w) && !COMMON.has(w)));
+    const about = (p: Proof) => wordsOf(p.text).some((w) => words.has(w));
+    const page = (await wikipedia(j.subject)).find((p) => namedAfter(p.url, j.subject) && about(p)) || (j.half === "online" ? await knowYourMeme(j.subject) : null);
+    if (page && about(page)) a = page;
   }
+  if (!a) return null;
   const first = a;
   const second = async (): Promise<Proof | null> => {
-    const ok = (host: string) => host && host !== first.host && !isTalk(host);
+    const ok = (host: string) => host && ownerOf(host) !== ownerOf(first.host) && !isTalk(host);
     const same = (p: Proof | null | undefined): p is Proof => Boolean(p && sameStory(first.text, p.text, j.subject, p.url));
     // Another site that brought it up this week.
     const also = all.filter((f) => !j.finds.includes(f) && ok(f.host) && near(`${f.title}. ${f.text}`, j.subject)).slice(0, 3);
@@ -191,12 +211,13 @@ export async function evidence(j: Judged, all: Find[] = []): Promise<Evidence | 
       const d = await wiktionary(j.subject);
       if (d && near(first.text, j.subject) && wordsOf(d.text).filter((x) => x.length >= 5 && new Set(wordsOf(first.text)).has(x)).length >= 3) return d;
     }
-    const urls = [...(first.host === "wikipedia.org" ? await references(first.url) : []), ...(await elsewhere(j.subject))];
-    // Six different sites at once; the first in the list that tells the same story wins.
-    const seen = new Set<string>();
-    const tries = urls.filter((u) => ok(hostOf(u)) && !seen.has(hostOf(u)) && seen.add(hostOf(u))).slice(0, 6);
-    const got = await Promise.all(tries.map((u) => read(u, hostOf(u), j.subject).catch(() => null)));
-    return got.find(same) || null;
+    // Eight different sites at once; the first in the list that tells the same story wins. First
+    // the pages this one links to, then whatever two small search engines know.
+    const tryAll = async (urls: string[]) => {
+      const got = await Promise.all(likeliest(urls.filter((u) => ok(hostOf(u)) && !sells(u)), j.subject, 8).map((u) => read(u, hostOf(u), j.subject).catch(() => null)));
+      return got.find(same) || null;
+    };
+    return (await tryAll([...(first.host === "wikipedia.org" ? await references(first.url) : citedBy(first.url)), ...j.finds.flatMap((f) => citedBy(f.url))])) || (await tryAll(await elsewhere(j.subject)));
   };
   const b = await second();
   if (!b) return null;

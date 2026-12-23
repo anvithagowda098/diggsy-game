@@ -10,6 +10,11 @@ on:
     - cron: "23 1 * * *"
     - cron: "23 13 * * *"
   workflow_dispatch:
+    inputs:
+      questions_only:
+        description: Only find and write new questions for the reserve
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -40,7 +45,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # free tier: writes and checks the questions, never past 80 of its 100 requests a day per model
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }} # optional, free: public data only
         timeout-minutes: 90
-        run: npm run dig -- ${{ github.event_name == 'schedule' && '--if-needed' || '' }}
+        run: npm run dig -- ${{ github.event_name == 'schedule' && '--if-needed' || inputs.questions_only && '--engine-only' || '' }}
 
       - name: Save it to the repo
         if: github.event_name != 'push'

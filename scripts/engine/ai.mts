@@ -97,7 +97,8 @@ export async function ask<T>(role: Role, system: string, user: string, schema: o
         status = res.status;
         const spare = Number(res.headers.get("x-ratelimit-remaining-requests") ?? NaN);
         if (Number.isFinite(spare) && spare <= LIMIT.keepSpare) shut.add(model);
-        return { retry: Number(res.headers.get("retry-after")) || 0, json: res.ok ? await res.json() : null };
+        const said = res.ok ? null : ((await res.json().catch(() => null)) as any)?.error;
+        return { retry: Number(res.headers.get("retry-after")) || 0, json: res.ok ? await res.json() : null, said: said ? `${said.code || said.type || ""} ${String(said.message || "").slice(0, 140)}` : "" };
       });
       await note(model, got.json?.usage?.total_tokens ?? (status === 429 ? 0 : cost));
       if (got.json) {
@@ -116,7 +117,7 @@ export async function ask<T>(role: Role, system: string, user: string, schema: o
         await sleep((got.retry || 10) * 1000 + 500);
         continue;
       }
-      console.warn(`    ${model}: ${status}`);
+      console.warn(`    ${model}: ${status} ${got.said}`);
       if (status < 500) return null;
     } catch (e) {
       await note(model, cost);

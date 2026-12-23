@@ -12,9 +12,9 @@ import { LIMIT, ask, fits, left } from "./ai.mts";
 import { choose, onlineShare, published, release, spend, stock } from "./bank.mts";
 import { group, type Find } from "./find.mts";
 import { learnDigs, mayAsk, notice, recall, sameSubject, type Memory } from "./memory.mts";
-import { parseRobots, permits } from "./net.mts";
+import { parseRobots, permits, outbound } from "./net.mts";
 import { doubt, flaw, quoted, type Banked, type Check, type Draft } from "./write.mts";
-import { near, passage, plainName, sameStory, type Evidence } from "./evidence.mts";
+import { likeliest, near, ownerOf, passage, plainName, sameStory, sells, type Evidence } from "./evidence.mts";
 
 // The real allowance file is put back afterwards.
 const LEDGER = new URL("../../data/engine/ai-usage.json", import.meta.url);
@@ -88,6 +88,25 @@ test("quotes have to be in the source, word for word", () => {
   assert.ok(!quoted("eat thirteen grapes, one with each chime", ev.a.text));
   assert.equal(flaw(good, ev), null);
   assert.equal(flaw({ ...good, quote: "they eat a dozen grapes for luck every year" }, ev), "quote not in source");
+});
+
+test("a quote may differ in commas and quote marks, never in words", () => {
+  assert.ok(quoted("the game — first made for a projector — was free", "People forget that the game, first made for a projector, was free for years."));
+  assert.ok(!quoted("the game first made for a phone was free", "People forget that the game, first made for a projector, was free for years."));
+  assert.ok(!quoted("one word", "one word is not enough"));
+});
+
+test("an article's own links lead to the second source", () => {
+  const html = `<header><a href="https://ads.example.com/buy-now">x</a></header><article><p>As <a href="https://www.atlasobscura.com/places/lemon-pig-farm">Atlas Obscura</a> reported, see <a href="/about">us</a>, <a href="https://www.instagram.com/p/abc">a post</a>, <a href="https://amzn.to/3xyz">buy</a> or <a href="https://other.org/">home</a>. <a href="https://news.example.org/story/123">More</a>.</p></article>`;
+  assert.deepEqual(outbound(html, "https://blog.example.net/pigs"), ["https://www.atlasobscura.com/places/lemon-pig-farm", "https://www.instagram.com/p/abc", "https://news.example.org/story/123"]);
+  assert.deepEqual(likeliest(["https://a.com/x", "https://a.com/lemon-pig", "https://b.org/2024/why-lemon-pigs"], "lemon pig", 5), ["https://a.com/lemon-pig", "https://b.org/2024/why-lemon-pigs"]);
+});
+
+test("two addresses of one site are one voice, and shops don't count", () => {
+  assert.equal(ownerOf("trending.knowyourmeme.com"), ownerOf("knowyourmeme.com"));
+  assert.notEqual(ownerOf("bbc.co.uk"), ownerOf("guardian.co.uk"));
+  assert.ok(sells("https://example.com/products/rolex-1601") && sells("https://shop.example.com/x"));
+  assert.ok(!sells("https://example.com/2024/why-people-buy-lemon-pigs"));
 });
 
 test("exam questions and giveaways are turned down", () => {

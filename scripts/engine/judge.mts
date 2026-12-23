@@ -44,8 +44,11 @@ export function shortlist(topics: Topic[], r: Rand, each: number): Topic[] {
     let n = 0;
     for (const { t, s } of mine.sort((a, b) => b.s - a.s)) {
       if (n >= each) break;
-      const from = t.finds[0].source;
-      if ((per.get(from) || 0) >= 4 || out.includes(t)) continue;
+      // Every video channel is a source of its own, so YouTube is capped as one place. A video
+      // has no text to check facts against: it says what's going round, others say what it is.
+      const video = t.finds.every((f) => f.host === "youtube.com");
+      const from = video ? "YouTube" : t.finds[0].source;
+      if ((per.get(from) || 0) >= (video ? 6 : 4) || out.includes(t)) continue;
       per.set(from, (per.get(from) || 0) + 1);
       t.score = s;
       out.push(t);
@@ -58,12 +61,12 @@ export function shortlist(topics: Topic[], r: Rand, each: number): Topic[] {
 const SYSTEM = `You are the culture editor of Diggsy, a daily curiosity game for people aged 18 to 25 all over the world, half internet culture and half the wider, stranger world. You read short notes about things people are writing about and judge each one as a possible quiz subject.
 
 For each note give:
-- subject: the thing itself in 1 to 6 words (the practice, joke, place, object, community), never the headline. "cottagecore", "competitive tickling", "villages of life-size dolls".
+- subject: the name of the thing itself, exactly as the title of an encyclopedia or meme-wiki page about it would give it, 1 to 5 words. Nothing added to explain it: "Cicada 3301", not "Cicada 3301 internet mystery"; "Wollemi pine", not "Wollemi pine living fossil"; "pinball", not "pinball game allure". If a story is about a person, place or object with a name, use that name. If it has no name of its own, use the plainest words people would search for: "scarecrow village", "extreme ironing".
 - half: "online" if it began on, spread through or lives on the internet; "world" if not.
 - kind: "established" (most people online would recognise it), "niche" (a small devoted group's thing) or "evergreen" (interesting whenever you hear it).
 - area: the closest one.
 - wow, play, share: 1 to 5. wow: would a bored friend say "wait, what?" play: could someone who never saw the post still guess at it, and is there a surprising why or how? share: would they send it to a group chat? Be harsh: 3 is average, 5 is rare. School facts, product news and celebrity updates score 1 or 2.
-- problem: "none", or the worst that applies: "ad" (a brand or campaign), "bait" (made to farm outrage or clicks), "one_off" (a single post, person or event, nothing wider), "sad", "politics", "too_local" (only makes sense in one country), "dull" (a generic fact any list of trivia has), "fake" (likely made up).`;
+- problem: "none", or the worst that applies: "ad" (a brand or campaign), "bait" (made to farm outrage or clicks), "one_off" (a single post, person or event, nothing wider), "sad", "politics", "too_local" (only makes sense in one country), "dull" (a generic fact any list of trivia has), "fake" (likely made up), "no_thing" (an opinion, essay, list, guide, advice or bit of news with no single thing in it that could be looked up).`;
 
 const SCHEMA = {
   type: "object",
@@ -85,7 +88,7 @@ const SCHEMA = {
           wow: { type: "integer" },
           play: { type: "integer" },
           share: { type: "integer" },
-          problem: { type: "string", enum: ["none", "ad", "bait", "one_off", "sad", "politics", "too_local", "dull", "fake"] },
+          problem: { type: "string", enum: ["none", "ad", "bait", "one_off", "sad", "politics", "too_local", "dull", "fake", "no_thing"] },
         },
       },
     },
@@ -106,17 +109,22 @@ export function stageOf(kind: Note["kind"], t: Topic, going: ReturnType<typeof d
   return kind;
 }
 
+/** The AI's notes on a few subjects. When a reply comes back broken, each half gets one more go. */
+async function read(batch: Topic[]): Promise<[Topic, Note][]> {
+  const notes = batch.map((t, k) => `[${k}] ${t.finds[0].title}\n${t.finds[0].text.slice(0, 260)}${t.finds[1] ? `\nAlso: ${t.finds[1].title.slice(0, 90)}` : ""}\n(${t.hosts.length} place${t.hosts.length > 1 ? "s" : ""}: ${t.hosts.slice(0, 3).join(", ")})`).join("\n\n");
+  const got = await ask<{ notes: Note[] }>("judge", SYSTEM, notes, SCHEMA, 1900);
+  if (got) return (got.notes || []).filter((n) => batch[n.id] && n.subject && n.subject.length <= 70).map((n) => [batch[n.id], n]);
+  if (batch.length <= BATCH / 2 || !(await left("judge"))) return [];
+  const half = Math.ceil(batch.length / 2);
+  return [...(await read(batch.slice(0, half))), ...(await read(batch.slice(half)))];
+}
+
 export async function judge(list: Topic[], memory: Memory, today: string): Promise<Judged[]> {
   const out: Judged[] = [];
   const dropped: Record<string, number> = {};
   for (let i = 0; i < list.length; i += BATCH) {
     if (!(await left("judge"))) break;
-    const batch = list.slice(i, i + BATCH);
-    const notes = batch.map((t, k) => `[${k}] ${t.finds[0].title}\n${t.finds[0].text.slice(0, 260)}${t.finds[1] ? `\nAlso: ${t.finds[1].title.slice(0, 90)}` : ""}\n(${t.hosts.length} place${t.hosts.length > 1 ? "s" : ""}: ${t.hosts.slice(0, 3).join(", ")})`).join("\n\n");
-    const got = await ask<{ notes: Note[] }>("judge", SYSTEM, notes, SCHEMA, 1900);
-    for (const n of got?.notes || []) {
-      const t = batch[n.id];
-      if (!t || !n.subject || n.subject.length > 70) continue;
+    for (const [t, n] of await read(list.slice(i, i + BATCH))) {
       if (n.problem !== "none") {
         dropped[n.problem] = (dropped[n.problem] || 0) + 1;
         continue;
