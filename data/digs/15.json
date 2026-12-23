@@ -1,0 +1,142 @@
+{
+  "n": 15,
+  "date": "2026-12-24",
+  "dataDate": "2026-12-22",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "blank",
+        "g": "trending",
+        "prompt": "Fill in the headline",
+        "opts": [
+          {
+            "t": "Minecraft Live"
+          },
+          {
+            "t": "iShowSpeed"
+          },
+          {
+            "t": "Arknights: Endfield"
+          },
+          {
+            "t": "Big Guy"
+          }
+        ],
+        "answer": 1,
+        "why": "Have you heard? iShowSpeed gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO",
+        "link": "https://www.tubefilter.com/2026/12/18/have-you-heard-ishowspeed-balun-twitch-chat-gta-vi-bereal/",
+        "clue": "Have you heard? _____ gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "where",
+        "g": "trending",
+        "prompt": "Where did “Bazooka” take off?",
+        "opts": [
+          {
+            "t": "Instagram"
+          },
+          {
+            "t": "TikTok"
+          },
+          {
+            "t": "Discord"
+          },
+          {
+            "t": "Reddit"
+          }
+        ],
+        "answer": 1,
+        "why": "\"Bazooka\" is a single by American rapper Miami XO, released independently on December 29, 2025. It quickly went viral, initially gaining traction on SoundCloud before spreading to platforms YouTube, TikTok and Twitter.",
+        "link": "https://en.wikipedia.org/wiki/Bazooka_(song)"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "why",
+        "g": "trending",
+        "prompt": "Why is “Cliff Booth” trending?",
+        "opts": [
+          {
+            "t": "___ is still the coolest guy in Hollywood movie review: ___ is still the coolest guy in Hollywood"
+          },
+          {
+            "t": "Aaron Parnas warns that fake AI-generated clips are now hard to tell apart from real footage."
+          },
+          {
+            "t": "‘___’ bosses promise ‘the same smutty show’ in ___ 2 as Shane and Ilya ‘grow up a bit’ (exclusive)"
+          },
+          {
+            "t": "‘___ but ___: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie"
+          }
+        ],
+        "answer": 0,
+        "why": "Cliff Booth is still the coolest guy in Hollywood movie review: Cliff Booth is still the coolest guy in Hollywood",
+        "link": "https://www.rte.ie/entertainment/movie-reviews/2026/1223/1600296-cliff-booth-is-still-the-coolest-guy-in-hollywood/"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
+        "opts": [
+          {
+            "t": "Malfoid"
+          },
+          {
+            "t": "6-7"
+          },
+          {
+            "t": "Italian brainrot"
+          },
+          {
+            "t": "Aura farming"
+          }
+        ],
+        "answer": 2,
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “Give Me Some Sugah”?",
+        "opts": [
+          {
+            "t": "2025 Marvel Studios film"
+          },
+          {
+            "t": "2026 Spanish film"
+          },
+          {
+            "t": "2026 film by Brad Bird"
+          },
+          {
+            "t": "2026 American film"
+          }
+        ],
+        "answer": 3,
+        "why": "Give Me Some Sugah is a 2026 American drama film directed by Tasha Smith and written by Randy Brown. It is based on the true story of Chicago bakery owner Lenore Lindsey and produced by DeVon Franklin and Tyler Perry.",
+        "link": "https://en.wikipedia.org/wiki/Give_Me_Some_Sugah"
+      }
+    }
+  ],
+  "hole": {
+    "title": "McKenzie & Willis Store",
+    "extract": "The McKenzie & Willis Store was demolished after the 2011 Christchurch earthquake, but its facade was kept and restored. McKenzie & Willis facade is a building facade in Christchurch, New Zealand. The building was constructed in 1910 for a furniture retailer and continued to be used for furniture retail until the 2010 and 2011 Christchurch earthquakes occurred, which caused damage to the building.",
+    "link": "https://en.wikipedia.org/wiki/McKenzie_%26_Willis_Store",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/McKenzie_%26_Willis_Store%2C_Christchurch%2C_New_Zealand.jpg/500px-McKenzie_%26_Willis_Store%2C_Christchurch%2C_New_Zealand.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-23T19:53:42.977Z"
+}
