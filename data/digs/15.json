@@ -1,0 +1,155 @@
+{
+  "n": 15,
+  "date": "2026-12-24",
+  "drop": "2026-12-24T14:30:00Z",
+  "dataDate": "2026-12-22",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "scene",
+        "g": "trending",
+        "tag": "Blowing up",
+        "about": "microdrama",
+        "prompt": "Your friend says they watched 60 episodes of a drama on one bus ride, and they're not lying. How?",
+        "opts": [
+          {
+            "t": "It plays at ten times the speed"
+          },
+          {
+            "t": "Every episode lasts about a minute"
+          },
+          {
+            "t": "Each episode is just one photo"
+          },
+          {
+            "t": "They only read the subtitles"
+          }
+        ],
+        "answer": 1,
+        "why": "They're called microdramas: shot upright for phones, full of cliffhangers, and famous for billionaire romances and werewolf love triangles.",
+        "link": "https://mashable.com/life/tiktok-to-die-for-love-musical-barlow-bear",
+        "img": "https://helios-i.mashable.com/imagery/articles/01mxWIIZN4uXtkJRdlDY07X/hero-image.fill.size_1200x675.v1797886561.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "reason",
+        "g": "trending",
+        "tag": "Niche corner",
+        "about": "reality shifting",
+        "prompt": "In lockdown, some Harry Potter fans tried to get to Hogwarts without leaving their beds. How?",
+        "opts": [
+          {
+            "t": "By posting letters to owl sanctuaries"
+          },
+          {
+            "t": "By sleeping to train sounds on a loop"
+          },
+          {
+            "t": "By painting their ceilings like the hall"
+          },
+          {
+            "t": "By hypnotising themselves before sleep"
+          }
+        ],
+        "answer": 3,
+        "why": "They call it reality shifting, and fans of other stories soon picked it up too. Scientists say nobody actually goes anywhere.",
+        "link": "https://www.vulture.com/article/harry-potter-fans-are-using-ai-to-make-their-own-hogwarts.html",
+        "img": "https://pyxis.nymag.com/v1/imgs/78a/78d/a20fa3efeed8f342b0fcbd775a88e5daa9-harry-potter-fans-ai.1x.rsocial.w1200.gif"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "tag": "Blowing up",
+        "about": "pleccative numbers",
+        "prompt": "In November 2026 someone online announced they'd invented the 'pleccative', and people lost it. What is one?",
+        "opts": [
+          {
+            "t": "A number that's neither plus nor minus"
+          },
+          {
+            "t": "A pasta shape with no edges"
+          },
+          {
+            "t": "A pet that's half cat, half app"
+          },
+          {
+            "t": "A chord nobody can play twice"
+          }
+        ],
+        "answer": 0,
+        "why": "You write it with a little vertical line in front. Within days people were building real equations and arguing about whether the maths could work.",
+        "link": "https://knowyourmeme.com/memes/pleccative-numbers",
+        "img": "https://i.kym-cdn.com/entries/icons/mobile/000/057/901/pleccativenumberscover.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "backstory",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "the sting pain index",
+        "prompt": "There's a proper scientific scale for the pain of insect stings. How did the man behind it work it out?",
+        "opts": [
+          {
+            "t": "He filmed a thousand nervous hikers"
+          },
+          {
+            "t": "He measured how loudly people yelled"
+          },
+          {
+            "t": "He asked beekeepers to keep diaries"
+          },
+          {
+            "t": "He got stung, about a thousand times"
+          }
+        ],
+        "answer": 3,
+        "why": "Justin Schmidt used a honey bee as the middle of the scale. Near the top is the bullet ant, and the advice is simple: never get stung by one.",
+        "link": "https://en.wikipedia.org/wiki/Schmidt_sting_pain_index",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Schmidt_-_Filippo_Turetta.jpg/500px-Schmidt_-_Filippo_Turetta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "reason",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "spite houses",
+        "prompt": "In the 1880s a rich New Yorker built a house five feet wide, then lived in it for years. Why bother?",
+        "opts": [
+          {
+            "t": "To win a bet with his brother"
+          },
+          {
+            "t": "To fit a very long painting"
+          },
+          {
+            "t": "To ruin his neighbour's view"
+          },
+          {
+            "t": "To dodge a tax on windows"
+          }
+        ],
+        "answer": 2,
+        "why": "Joseph Richardson hated attention, and the house made him famous. There's a whole family of these, and they're called spite houses.",
+        "link": "https://blog.newspapers.com/the-bizarre-manhattan-home-built-out-of-spite/",
+        "img": "https://blog.newspapers.com/wp-content/uploads/2026/11/SpiteHouse_FtImage.jpg"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Webdriver Torso",
+    "extract": "Webdriver Torso is a YouTube automated performance testing account that became famous in 2014 for speculations about its (then unexplained) nature and jokes featured in some of its videos. The channel began uploading videos in September 2013, consisting of simple slides accompanied by beeps.",
+    "link": "https://en.wikipedia.org/wiki/Webdriver_Torso",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Webdriver_Torso_Slide.tiff/lossless-page1-500px-Webdriver_Torso_Slide.tiff.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-23T13:21:57.754Z"
+}
