@@ -7,7 +7,7 @@ An endless, WikiTok-random feed of the whole internet: space, physics, weird lif
 Four tabs:
 
 - **Scroll** (home, `/`): full-screen cards, half internet culture and half random: of every two cards, one is what the internet is into now and one is a random find, in either order. Within its half, each card picks a source at random, with no ranking. Each card has a kicker (what it is), a title, a short explanation and link chips. A pop quiz drops in every 3 to 7 cards, half of them about this week online. Double-tap or the heart saves a card to the Burrow. When the day's cards run out, it loads random Wikipedia articles live.
-- **Daily** (`/daily/`): the Daily Dig. Five questions about what the internet did this week (memes, slang, who everyone looked up, why things trended), each in a different format, the same for everyone. Then a share card that gives nothing away and one rabbit hole.
+- **Daily** (`/daily/`): the Daily Dig. Five questions, the same for everyone: three about internet culture and two about the stranger parts of the wider world one day, two and three the next. They come from the content engine below. Then a share card that gives nothing away and one rabbit hole.
 - **Endless** (`/clock/`): lanes with three lives and a personal best each: This week online, Weird life, Brain bugs, Online lore, Word nerd, History's weird corners, Map brain and Chaos mode (every genre). Each question picks a format at random first (never the same one twice running), so no lane is all one kind of question. A score link (`/clock/<lane>/?s=12&n=Sam`) dares a friend to beat it.
 - **Burrow:** streak, shields, personal bests and saved finds. All of it stays on the device.
 
@@ -16,7 +16,7 @@ The look is "sticker-brutal": cream paper with a dot grid, thick ink outlines, h
 ## How it works
 
 ```
-GitHub Actions, daily ~8 pm IST             Cloudflare Pages (diggsy.pages.dev)
+GitHub Actions, twice a day                 Cloudflare Pages (diggsy.pages.dev)
   npm run dig    → public/feed/*.json   →     /                 Scroll
                  → public/qs/*.json           /daily/           the Daily Dig (inline in the HTML)
                  → public/pools/*.json        /clock/, /clock/<lane>/
@@ -72,9 +72,23 @@ Every answer key is computed from data, never written by AI:
 
 Wikidata answers are cached in `data/wikidata.json` for a week; a query that times out keeps last week's rows. Disputed dates (when an element was "discovered", when the bicycle was "invented") are left out on purpose.
 
+### The content engine (`scripts/engine/`)
+
+Writes the Daily Dig by itself, and nobody has to review it. Anything doubtful is dropped.
+
+1. **Discovery** (`find.mts`, `sources.mts`): 77 open feeds, Lemmy, Google Trends, Bluesky and, with a key, YouTube searches for kinds of video in 8 countries. There is no list of topics. The same story in several places counts as one subject.
+2. **Cultural intelligence** (`judge.mts`, `memory.mts`): an AI names each subject and scores how surprising it is. Code decides whether it is new, rising, established or timeless, from dates and from how many places mention it. `data/engine/memory.json` remembers what was asked; a used subject stays away for 180 days.
+3. **Proof** (`evidence.mts`): every question needs two separate sites telling the same story. Social posts can start a question but never settle one. Pages are only read where `robots.txt` allows it.
+4. **Writing** (`write.mts`): one AI writes from the two sources, another answers it blind. Both have to quote the sources word for word, and code checks the quotes.
+5. **Choosing** (`bank.mts`): checked questions wait in `data/engine/bank.json`. Each day takes five, keeping the balance over the last seven Digs and mixing areas, shapes and sources. What the reserve doesn't need goes to Scroll and Endless.
+
+Digs are built a day or two early and appear at 8 pm IST by the visitor's clock, so a late or failed run doesn't matter. With no AI at all, Digs come from the reserve, then from the week's trends.
+
+`ai.mts` keeps a ledger of every AI request and stops at 80 requests and 150,000 tokens per model in any 24 hours, below Groq's free limits of 100 and 200,000. `npm test` checks this and the other promises above.
+
 ### This week online (`scripts/trends.mts`)
 
-The Daily Dig and the "This week online" lane. All sources are free and keyless:
+The "This week online" lane, and what the Daily falls back on. All sources are free and keyless:
 
 - Wikipedia's "Internet memes introduced in" this year and last (6-7, aura farming, Italian brainrot, Clanker...), ranked by how much they were read in the last 30 days
 - Wikipedia's most read articles of the last 7 days: who and what everyone looked up
@@ -91,7 +105,7 @@ The Daily Dig and the "This week online" lane. All sources are free and keyless:
 | Why it's trending | the news story Google or Bluesky attached to the trend; wrong answers are other trends' stories with their names hidden |
 | Fill the headline | a Know Your Meme, Dexerto or Tubefilter headline with a trending name blanked out |
 
-The Daily takes five of these, each a different format and about a different thing. If a week is thin, the rest come from the other genres. TikTok, Instagram and X have no open feed; their trends arrive through these outlets.
+TikTok, Instagram and X have no open feed; their trends arrive through these outlets.
 
 The builder leaves out adult content, tragedies, crime, politics, religion, current wars, sports results, country-specific celebrity news, emoji, and text in scripts most players can't read.
 
@@ -149,7 +163,8 @@ Optional settings, under **Settings → Secrets and variables → Actions**:
 | Name | Kind | What it does |
 |---|---|---|
 | `DIGGSY_CONTACT` | variable | The site URL or an email for the User-Agent. Wikimedia asks every client for a contact. |
-| `GROQ_API_KEY` | secret | Free tier. Writes better fakes for Real or cap. |
+| `GROQ_API_KEY` | secret | Free tier. Judges, writes and checks the Daily's questions. Without it no new ones are written. |
+| `YOUTUBE_API_KEY` | secret | Optional and free. Lets the engine search public YouTube videos. It isn't tied to anyone's account or history. |
 | `GOATCOUNTER_URL` | variable | Where visits are counted. Defaults to `https://diggsy.goatcounter.com/count`. |
 | `SITE_URL`, `BASE_PATH` | variables | The home address. Defaults to `https://diggsy.pages.dev`; change both for a custom domain, for example `https://diggsy.app` and `/`. |
 

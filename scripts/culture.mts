@@ -92,21 +92,21 @@ const SEASONS: { months: number[]; from: List[]; pages: string[]; k: string }[] 
   { months: [10, 11], from: [{ cat: "Halloween", k: "Halloween", need: CUSTOM, skip: NOT_A_CUSTOM }, { cat: "Halloween food", k: "Halloween food" }], pages: ["Jack-o'-lantern", "Apple bobbing", "Soul cake"], k: "Halloween" },
 ];
 // The article about the idea itself, not one of its examples.
-const GENERIC = /^(Internet (meme|aesthetic|slang|art|challenge|culture|subculture)|Slang|Fashion|Chic|Luck|Curse|Omen|Wish|Jinx|Superstition|Microgenre|Viral (video|phenomenon|marketing)|Meme|Emoji|Emoticon|Outsider art|Aesthetics|Fad|New Year('s (Day|Eve))?|Horoscope|Urban Dictionary|LOL|Tweet|Tate|Roman Urdu|Rhizome|Webcomic|Fan art|Web3|Generative AI|Artificial intelligence|Non-fungible token|Battle royale game|VTuber|Fortnite|Wicked|Snow globe|Alt TikTok|Hipster|Casual|-core)$/i;
+export const GENERIC = /^(Internet (meme|aesthetic|slang|art|challenge|culture|subculture)|Slang|Fashion|Chic|Luck|Curse|Omen|Wish|Jinx|Superstition|Microgenre|Viral (video|phenomenon|marketing)|Meme|Emoji|Emoticon|Outsider art|Aesthetics|Fad|New Year('s (Day|Eve))?|Horoscope|Urban Dictionary|LOL|Tweet|Tate|Roman Urdu|Rhizome|Webcomic|Fan art|Web3|Generative AI|Artificial intelligence|Non-fungible token|Battle royale game|VTuber|Fortnite|Wicked|Snow globe|Alt TikTok|Hipster|Casual|-core)$/i;
 
 const ONLINE = /\b(tiktok\w*|viral\w*|memes?|internet|social media|instagram|youtube\w*|twitter|reddit\w*|tumblr|twitch|trend\w*|slang|catchphrase|gen(eration)? (z|alpha)|influencer\w*|hashtag)\b/i;
 
 // Not for a light feed: hate, harm, adult jokes, people's private tragedies.
-const BAD =
+export const BAD =
   /\b(retard\w*|goy\w*|incel\w*|epstein|pro-ana|anorex\w*|bulimi\w*|eating disorder|self-harm|blackout challenge|asphyx\w*|chok(e|ing)|dicks?|penis\w*|boob\w*|breasts?|genital\w*|vagina\w*|perineum|fetish\w*|kinks?|bimbo\w*|goon(er|ing)\w*|gore|deepfake\w*|racis\w*|racial\w*|antisemit\w*|supremac\w*|misogyn\w*|far-right|alt-right|alt-tech|slurs?|pa?edo\w*|groom(er|ing)|jailed|sentenced|dies|hospital\w*|injur\w*|stalk\w*|assault\w*|harass\w*|vaccin\w*|measles|cdc|bully\w*|bullied|overdose\w*|drugs?|cocaine|vap(e|ing)|spiritually israeli|body count|only ?fans|sugar baby|lawsuit|loli|nitrous|inhal\w*|grave robbing|sad satan|one chip challenge|kia challenge|derogatory|pejorative|(\d|1[0-7])-year-old|controversy|drama surrounding)\b/i;
 // Shopping, horoscopes, puzzle answers and show-times: filler, not culture.
-const FILLER =
+export const FILLER =
   /\b(deals?|\d+% off|under \$\d+|on amazon|gifts?|gift guide|shop(ping)?|on sale|coupons?|promo code|horoscopes?|zodiac|tarot|astrolog\w*|signs?\b.*\bmoon|full .*moon|moon phase|crossword|hints?|wordle|connections|strands|hurdle|quordle|how to (watch|stream|buy)|where to (watch|stream|buy)|release date|applications? (are|is) open|giveaway|deals of the day|perfumes?|colognes?|fragrance\w*|mattress|vpn|laptop deal|podcast episode|weekly dose|open thread|sponsored|best live shows|grants?|amazon literary|most popular (posts|stories|essays|articles)|(nail|outfit|hair|makeup) ideas|branding|rebrands?|freelance\w*|adobe|openai|anthropic|nvidia|gpt-[\d.]+|data cent(er|re)s?|earnings|ipo|ftc|settlement|empowering writers|broke up|break ?up|breakup|divorc\w*|dating|most subscribed|branded videos|new owner|game pass)\b|^(where to find|how to (get|unlock|beat|find|make))\b|(\.\.\.|…)$/i;
 // Local news about a private person who had a bad day.
-const SOMEONE = /^(?:(?:a|an|this|the)\s+)?(?:\d+-year-old\s+)?(?:wom[ae]n|m[ae]n|girl|boy|mom|mum|dad|mother|father|teen(?:ager)?|couple|bride|groom|passenger|driver|customer|student|teacher|employee|worker|school|police|tiktoker|influencer|redditor)\b/i;
+export const SOMEONE = /^(?:(?:a|an|this|the)\s+)?(?:\d+-year-old\s+)?(?:wom[ae]n|m[ae]n|girl|boy|mom|mum|dad|mother|father|teen(?:ager)?|couple|bride|groom|passenger|driver|customer|student|teacher|employee|worker|school|police|tiktoker|influencer|redditor)\b/i;
 
 const IN_ENGLISH = /\b(the|and|her|his|she|he|is|a|of|to|with|for)\b/i;
-const good = (s: string) => calm(s) && !BAD.test(s) && !NOT_LATIN.test(s);
+export const good = (s: string) => calm(s) && !BAD.test(s) && !NOT_LATIN.test(s);
 const days = (iso?: string) => (iso ? (Date.now() - Date.parse(iso)) / 86400e3 : 0);
 
 /** Every source at once (each is a different site), newest first, only recent posts with something to say. */

@@ -1,0 +1,1201 @@
+[
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Wplace",
+   "prompt": "Fans said goodbye to a racehorse with a giant mural across part of the Philippines, without using any paint. Where was it?",
+   "opts": [
+    {
+     "t": "On the roofs of a whole city block"
+    },
+    {
+     "t": "On the back of a new banknote"
+    },
+    {
+     "t": "On a world map strangers draw on together"
+    },
+    {
+     "t": "On the sails of a hundred boats"
+    }
+   ],
+   "answer": 2,
+   "why": "Wplace lets anyone colour the world one pixel at a time. You start with 30, and each one takes 30 seconds to come back, so big pieces need a crowd.",
+   "link": "https://en.wikipedia.org/wiki/Wplace",
+   "img": "https://upload.wikimedia.org/wikipedia/en/a/af/Wplace_Tokyo.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+  },
+  "subject": "Wplace",
+  "half": "online",
+  "stage": "established",
+  "area": "web",
+  "hosts": [
+   "wikipedia.org",
+   "theverge.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Wplace"
+  ],
+  "made": "2026-12-23",
+  "score": 25
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Celebrity Number Six",
+   "prompt": "Thousands of people on Reddit spent years trying to name one woman's face. Where had they seen it?",
+   "opts": [
+    {
+     "t": "In the back of a wedding video"
+    },
+    {
+     "t": "Printed on somebody's curtains"
+    },
+    {
+     "t": "On a missing cat poster"
+    },
+    {
+     "t": "Carved into a school desk"
+    }
+   ],
+   "answer": 1,
+   "why": "The fabric showed eight faces. Seven were quickly named as actors and models of the 2000s. The sixth was only solved in 2024.",
+   "link": "https://en.wikipedia.org/wiki/Celebrity_Number_Six",
+   "img": "https://upload.wikimedia.org/wikipedia/en/0/08/Celebrity_No._6.jpeg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+  },
+  "subject": "Celebrity Number Six",
+  "half": "online",
+  "stage": "established",
+  "area": "web",
+  "hosts": [
+   "wikipedia.org",
+   "thebrag.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Celebrity_Number_Six"
+  ],
+  "made": "2026-12-23",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Subways of Your Mind",
+   "prompt": "Someone taped a song off German radio in the 80s. Decades later, strangers online spent 17 years on it. Doing what?",
+   "opts": [
+    {
+     "t": "Decoding a spy message in the lyrics"
+    },
+    {
+     "t": "Rebuilding a missing second verse"
+    },
+    {
+     "t": "Proving it was sung by a machine"
+    },
+    {
+     "t": "Trying to find out who made it"
+    }
+   ],
+   "answer": 3,
+   "why": "It was called the most mysterious song on the internet until 2024, when a Redditor traced it to a small German band called Fex.",
+   "link": "https://en.wikipedia.org/wiki/Subways_of_Your_Mind",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Cover_of_FEX_-_Subways_of_Your_Mind.jpg/500px-Cover_of_FEX_-_Subways_of_Your_Mind.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "subject": "Subways of Your Mind",
+  "half": "online",
+  "stage": "established",
+  "area": "music",
+  "hosts": [
+   "wikipedia.org",
+   "knowyourmeme.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Subways_of_Your_Mind"
+  ],
+  "made": "2026-12-23",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Corporate Memphis",
+   "prompt": "Cheerful flat cartoon people with blue skin and huge bendy arms. Who made them impossible to escape?",
+   "opts": [
+    {
+     "t": "Airlines, all over their safety cards"
+    },
+    {
+     "t": "Tech companies, all over their apps"
+    },
+    {
+     "t": "Dentists, all over their waiting rooms"
+    },
+    {
+     "t": "Banks, all over their first credit cards"
+    }
+   ],
+   "answer": 1,
+   "why": "The style is nicknamed Corporate Memphis. It took off after Facebook brought it in around 2017, and got so common that people now draw it as a joke.",
+   "link": "https://en.wikipedia.org/wiki/Corporate_Memphis",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Humaaans-sitting-1.svg/500px-Humaaans-sitting-1.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "subject": "Corporate Memphis",
+  "half": "online",
+  "stage": "established",
+  "area": "art",
+  "hosts": [
+   "wikipedia.org",
+   "eyeondesign.aiga.org"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Corporate_Memphis"
+  ],
+  "made": "2026-12-23",
+  "score": 22
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "delulu",
+   "prompt": "Long before TikTok got hold of it, 'delulu' was a tease inside one group of people. Which?",
+   "opts": [
+    {
+     "t": "Gamers sure they'd go pro by summer"
+    },
+    {
+     "t": "Hikers sure they knew the way"
+    },
+    {
+     "t": "K-pop fans sure they'd date an idol"
+    },
+    {
+     "t": "Bakers sure the cake would rise"
+    }
+   ],
+   "answer": 2,
+   "why": "It's short for delusional. 'Delulu is the solulu' came later, and by 2025 the word had made it into the online Cambridge dictionary.",
+   "link": "https://en.wikipedia.org/wiki/Delulu",
+   "img": "https://img.huffingtonpost.com/asset/6581f2a42200005600ad3bde.jpg?ops=1200_630"
+  },
+  "subject": "delulu",
+  "half": "online",
+  "stage": "established",
+  "area": "language",
+  "hosts": [
+   "wikipedia.org",
+   "huffingtonpost.co.uk"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Delulu"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "the ick",
+   "prompt": "Catching 'the ick' swept TikTok in 2020. Who had already been catching it for years?",
+   "opts": [
+    {
+     "t": "Nurses on the night shift"
+    },
+    {
+     "t": "Singles on a TV dating show"
+    },
+    {
+     "t": "Sailors on long cruises"
+    },
+    {
+     "t": "Food critics on tasting menus"
+    }
+   ],
+   "answer": 1,
+   "why": "Love Island made the phrase famous. Reported triggers include walking angrily in flip flops and dangling your legs from a bar stool.",
+   "link": "https://en.wikipedia.org/wiki/The_ick",
+   "img": "https://pyxis.nymag.com/v1/imgs/cb3/c0a/5ef963b618965c4cc1a485f38a89bf7ce0-ick-2.1x.rsocial.w1200.jpg"
+  },
+  "subject": "the ick",
+  "half": "online",
+  "stage": "established",
+  "area": "language",
+  "hosts": [
+   "wikipedia.org",
+   "thecut.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/The_ick"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "algospeak",
+   "prompt": "People online swap normal words for strange made-up ones, and some even say them out loud. Who are they hiding from?",
+   "opts": [
+    {
+     "t": "Software that could bury their post"
+    },
+    {
+     "t": "Parents reading over their shoulder"
+    },
+    {
+     "t": "Rivals who might steal the joke"
+    },
+    {
+     "t": "Exes who still have notifications on"
+    }
+   ],
+   "answer": 0,
+   "why": "It's called algospeak, and it covers gestures too. Linguists say some of the made-up words have already moved into everyday speech.",
+   "link": "https://en.wikipedia.org/wiki/Algospeak"
+  },
+  "subject": "algospeak",
+  "half": "online",
+  "stage": "established",
+  "area": "language",
+  "hosts": [
+   "wikipedia.org",
+   "rifl.unical.it"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Algospeak"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Suika Game",
+   "prompt": "Millions got hooked on dropping cute fruit into a box until it made a watermelon. What was the game first made for?",
+   "opts": [
+    {
+     "t": "A home projector, as a free extra"
+    },
+    {
+     "t": "A smart fridge, as a kitchen timer"
+    },
+    {
+     "t": "A dentist, as a waiting room screen"
+    },
+    {
+     "t": "A supermarket, as a till for kids"
+    }
+   ],
+   "answer": 0,
+   "why": "It sat quietly on Japan's Switch store from 2021. Then streamers found it in 2023 and it passed four million downloads within months.",
+   "link": "https://en.wikipedia.org/wiki/Suika_Game",
+   "img": "https://upload.wikimedia.org/wikipedia/en/9/98/Sukia_Game_main_artwork.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+  },
+  "subject": "Suika Game",
+  "half": "online",
+  "stage": "established",
+  "area": "games",
+  "hosts": [
+   "wikipedia.org",
+   "automaton-media.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Suika_Game"
+  ],
+  "made": "2026-12-23",
+  "score": 23
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Blowing up",
+   "about": "microdrama",
+   "prompt": "Your friend says they watched 60 episodes of a drama on one bus ride, and they're not lying. How?",
+   "opts": [
+    {
+     "t": "It plays at ten times the speed"
+    },
+    {
+     "t": "Every episode lasts about a minute"
+    },
+    {
+     "t": "Each episode is just one photo"
+    },
+    {
+     "t": "They only read the subtitles"
+    }
+   ],
+   "answer": 1,
+   "why": "They're called microdramas: shot upright for phones, full of cliffhangers, and famous for billionaire romances and werewolf love triangles.",
+   "link": "https://mashable.com/life/tiktok-to-die-for-love-musical-barlow-bear",
+   "img": "https://helios-i.mashable.com/imagery/articles/01mxWIIZN4uXtkJRdlDY07X/hero-image.fill.size_1200x675.v1797886561.jpg"
+  },
+  "subject": "microdrama",
+  "half": "online",
+  "stage": "rising",
+  "area": "screen",
+  "hosts": [
+   "mashable.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://mashable.com/life/tiktok-to-die-for-love-musical-barlow-bear"
+  ],
+  "made": "2026-12-23",
+  "score": 22
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Viking row",
+   "prompt": "A horn blows at the football, a whole stand sits down in lines, and everybody pulls at thin air to a drumbeat. What are they doing?",
+   "opts": [
+    {
+     "t": "Rowing an invisible Viking ship"
+    },
+    {
+     "t": "Reeling in one enormous fish"
+    },
+    {
+     "t": "Milking cows for good luck"
+    },
+    {
+     "t": "Dragging the goalposts closer"
+    }
+   ],
+   "answer": 0,
+   "why": "It's the Viking Row, from Norway's fans. In the summer of 2026 they did it in the stands of a New York baseball game, helmets and all.",
+   "link": "https://en.wikipedia.org/wiki/Viking_Row",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/France_v_Norway_26_June_26-100.jpg/500px-France_v_Norway_26_June_26-100.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "subject": "Viking row",
+  "half": "online",
+  "stage": "established",
+  "area": "habits",
+  "hosts": [
+   "wikipedia.org",
+   "nysportsday.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Viking_Row"
+  ],
+  "made": "2026-12-23",
+  "score": 26
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "reality shifting",
+   "prompt": "In lockdown, some Harry Potter fans tried to get to Hogwarts without leaving their beds. How?",
+   "opts": [
+    {
+     "t": "By posting letters to owl sanctuaries"
+    },
+    {
+     "t": "By sleeping to train sounds on a loop"
+    },
+    {
+     "t": "By painting their ceilings like the hall"
+    },
+    {
+     "t": "By hypnotising themselves before sleep"
+    }
+   ],
+   "answer": 3,
+   "why": "They call it reality shifting, and fans of other stories soon picked it up too. Scientists say nobody actually goes anywhere.",
+   "link": "https://www.vulture.com/article/harry-potter-fans-are-using-ai-to-make-their-own-hogwarts.html",
+   "img": "https://pyxis.nymag.com/v1/imgs/78a/78d/a20fa3efeed8f342b0fcbd775a88e5daa9-harry-potter-fans-ai.1x.rsocial.w1200.gif"
+  },
+  "subject": "reality shifting",
+  "half": "online",
+  "stage": "niche",
+  "area": "books",
+  "hosts": [
+   "vulture.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.vulture.com/article/harry-potter-fans-are-using-ai-to-make-their-own-hogwarts.html"
+  ],
+  "made": "2026-12-23",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Blowing up",
+   "about": "laptop twee",
+   "prompt": "Your friend won't stop talking about laptop twee. What are they into?",
+   "opts": [
+    {
+     "t": "Old laptops covered in lace stickers"
+    },
+    {
+     "t": "Working from a bed full of plushies"
+    },
+    {
+     "t": "Typing everything in tiny lowercase"
+    },
+    {
+     "t": "Shy guitar pop, glitched on a computer"
+    }
+   ],
+   "answer": 3,
+   "why": "A blogger from Toronto came up with the name while making a playlist for a friend. Phone recordings and slightly off singing are part of the charm.",
+   "link": "https://www.dazeddigital.com/music/article/71556/1/what-is-laptop-twee-music-new-genre-ear-bassvictim-worldpeace-dmt-gen-z-optimism",
+   "img": "https://images-prod.dazeddigital.com/1080/0-0-1080-720/azure/dazed-prod/1460/1/1461815.jpg"
+  },
+  "subject": "laptop twee",
+  "half": "online",
+  "stage": "rising",
+  "area": "music",
+  "hosts": [
+   "dazeddigital.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.dazeddigital.com/music/article/71556/1/what-is-laptop-twee-music-new-genre-ear-bassvictim-worldpeace-dmt-gen-z-optimism"
+  ],
+  "made": "2026-12-23",
+  "score": 21
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "snark subreddits",
+   "prompt": "The welcome message says: 'If you're here to defend Mother, you've come to the wrong place.' Where have you ended up?",
+   "opts": [
+    {
+     "t": "A group for people whose mums can't cook"
+    },
+    {
+     "t": "A chess club that hates the queen"
+    },
+    {
+     "t": "A forum for picking apart one star"
+    },
+    {
+     "t": "A class on arguing with your family"
+    }
+   ],
+   "answer": 2,
+   "why": "They're called snark subreddits. One count listed 186 of them, some about a single person, some about every influencer in a whole city.",
+   "link": "https://mashable.com/life/taylor-swift-reddit-snark-commmunity-ban",
+   "img": "https://helios-i.mashable.com/imagery/articles/06tqIrpXybRg9DEVFhbyRGr/hero-image.fill.size_1200x675.v1796924832.jpg"
+  },
+  "subject": "snark subreddits",
+  "half": "online",
+  "stage": "niche",
+  "area": "web",
+  "hosts": [
+   "mashable.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://mashable.com/life/taylor-swift-reddit-snark-commmunity-ban"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Blowing up",
+   "about": "slopaganda",
+   "prompt": "Oxford's word of the year for 2026 is 'slopaganda'. What is it?",
+   "opts": [
+    {
+     "t": "Free food handed out at rallies"
+    },
+    {
+     "t": "Fan art of world leaders in love"
+    },
+    {
+     "t": "Adverts written by bored interns"
+    },
+    {
+     "t": "AI-made junk that pushes an agenda"
+    }
+   ],
+   "answer": 3,
+   "why": "It beat doomerism, microdrama and postliterate. Oddly, a magazine had already used the word in 1925, for lazy Hollywood gossip.",
+   "link": "https://www.aljazeera.com/news/2026/12/1/slopaganda-wins-oxford-word-of-the-year-amid-rising-fears-of-ai-influence",
+   "img": "https://www.aljazeera.com/wp-content/uploads/2026/11/GettyImages-2158370531-1793597602.jpg?resize=1920%2C1440"
+  },
+  "subject": "slopaganda",
+  "half": "online",
+  "stage": "rising",
+  "area": "language",
+  "hosts": [
+   "aljazeera.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.aljazeera.com/news/2026/12/1/slopaganda-wins-oxford-word-of-the-year-amid-rising-fears-of-ai-influence"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "dreamcore",
+   "prompt": "Endless corridors, soft clouds, places you could swear you've been before. People collect pictures like this. What's the appeal?",
+   "opts": [
+    {
+     "t": "They hide a puzzle to solve"
+    },
+    {
+     "t": "They're photos of haunted places"
+    },
+    {
+     "t": "They help you fall asleep faster"
+    },
+    {
+     "t": "They're cosy and creepy at once"
+    }
+   ],
+   "answer": 3,
+   "why": "It's called dreamcore. In China it's huge with Gen Z, who use it to picture a perfect version of the early 2000s.",
+   "link": "https://en.wikipedia.org/wiki/Dreamcore_(aesthetic)",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Dreamcore1.jpg/500px-Dreamcore1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "subject": "dreamcore",
+  "half": "online",
+  "stage": "niche",
+  "area": "art",
+  "hosts": [
+   "wikipedia.org",
+   "nylon.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Dreamcore_(aesthetic)"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "Jerma985 Dollhouse",
+   "prompt": "In 2021 a streamer moved into a fake house and let viewers vote on everything he did all day. What was he playing at?",
+   "opts": [
+    {
+     "t": "Testing a house for astronauts"
+    },
+    {
+     "t": "Training to be a hotel butler"
+    },
+    {
+     "t": "Being a living Sims character"
+    },
+    {
+     "t": "Hiding from a very long lawsuit"
+    }
+   ],
+   "answer": 2,
+   "why": "Around 35 people built and ran the set. Viewers could see bars for his energy and hygiene, and got to pick where the furniture went.",
+   "link": "https://en.wikipedia.org/wiki/The_Jerma985_Dollhouse",
+   "img": "https://upload.wikimedia.org/wikipedia/en/f/f0/Jerma985_Dollhouse_logo.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+  },
+  "subject": "Jerma985 Dollhouse",
+  "half": "online",
+  "stage": "niche",
+  "area": "games",
+  "hosts": [
+   "wikipedia.org",
+   "polygon.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/The_Jerma985_Dollhouse"
+  ],
+  "made": "2026-12-23",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Blowing up",
+   "about": "pleccative numbers",
+   "prompt": "In November 2026 someone online announced they'd invented the 'pleccative', and people lost it. What is one?",
+   "opts": [
+    {
+     "t": "A number that's neither plus nor minus"
+    },
+    {
+     "t": "A pasta shape with no edges"
+    },
+    {
+     "t": "A pet that's half cat, half app"
+    },
+    {
+     "t": "A chord nobody can play twice"
+    }
+   ],
+   "answer": 0,
+   "why": "You write it with a little vertical line in front. Within days people were building real equations and arguing about whether the maths could work.",
+   "link": "https://knowyourmeme.com/memes/pleccative-numbers",
+   "img": "https://i.kym-cdn.com/entries/icons/mobile/000/057/901/pleccativenumberscover.jpg"
+  },
+  "subject": "pleccative numbers",
+  "half": "online",
+  "stage": "rising",
+  "area": "web",
+  "hosts": [
+   "knowyourmeme.com",
+   "wiktionary.org"
+  ],
+  "urls": [
+   "https://knowyourmeme.com/memes/pleccative-numbers"
+  ],
+  "made": "2026-12-23",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Vegetable Lamb of Tartary",
+   "prompt": "In the Middle Ages, word spread of a plant in Central Asia with a very odd fruit. What grew on the stalk?",
+   "opts": [
+    {
+     "t": "A real, living lamb"
+    },
+    {
+     "t": "A small sleeping bird"
+    },
+    {
+     "t": "A face that whispered"
+    },
+    {
+     "t": "A ball of cold fire"
+    }
+   ],
+   "answer": 0,
+   "why": "It was said to be tied to the stem by a cord, eating all the grass it could reach until it starved. One theory is that people were trying to explain cotton.",
+   "link": "https://publicdomainreview.org/essay/animal-vegetable-lamb",
+   "img": "https://pdr-assets.b-cdn.net/essays/animal-vegetable-lamb/vegetable-lamb-thumb.jpg"
+  },
+  "subject": "Vegetable Lamb of Tartary",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "publicdomainreview.org",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://publicdomainreview.org/essay/animal-vegetable-lamb"
+  ],
+  "made": "2026-12-23",
+  "score": 30
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Niche corner",
+   "about": "the hodag",
+   "prompt": "A town in Wisconsin has a horned, spiky beast as its symbol, its school mascot and its festival star. Where did it come from?",
+   "opts": [
+    {
+     "t": "A circus train lost one nearby"
+    },
+    {
+     "t": "A local prankster made it up"
+    },
+    {
+     "t": "A child found its bones in 1893"
+    },
+    {
+     "t": "A brewery drew it for a label"
+    }
+   ],
+   "answer": 1,
+   "why": "Eugene Shepard said it took fire and dynamite to beat the first one. Then he 'caught' another, and crowds paid a dime to see it at the fair.",
+   "link": "https://www.neatorama.com/2026/12/22/How-the-Hodag-Went-From-Hoax-to-Heritage/",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/4/4a/A_hodag_surrounded_by_a_group_of_armed_men.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+  },
+  "subject": "the hodag",
+  "half": "world",
+  "stage": "niche",
+  "area": "places",
+  "hosts": [
+   "neatorama.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.neatorama.com/2026/12/22/How-the-Hodag-Went-From-Hoax-to-Heritage/"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the Whisky War",
+   "prompt": "Canada and Denmark spent decades fighting over a tiny Arctic island. What did each side leave there when it visited?",
+   "opts": [
+    {
+     "t": "A snowman in the other's uniform"
+    },
+    {
+     "t": "A chessboard with one move made"
+    },
+    {
+     "t": "A flag and a bottle of the good stuff"
+    },
+    {
+     "t": "A rude postcard and a stamp"
+    }
+   ],
+   "answer": 2,
+   "why": "It's known as the Whisky War. In 2022 they split the island down the middle, so Canada and Denmark now share a land border.",
+   "link": "https://laughingsquid.com/whisky-war-hans-island-canada-denmark/",
+   "img": "https://laughingsquid.com/wp-content/uploads/2026/12/Whisky-War.jpeg"
+  },
+  "subject": "the Whisky War",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "history",
+  "hosts": [
+   "laughingsquid.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://laughingsquid.com/whisky-war-hans-island-canada-denmark/"
+  ],
+  "made": "2026-12-23",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Pierre Brassau",
+   "prompt": "In 1964 a critic said a new French painter worked with 'the delicacy of a ballet dancer'. Who was holding the brush?",
+   "opts": [
+    {
+     "t": "A robot arm from a car factory"
+    },
+    {
+     "t": "A bored critic from a rival paper"
+    },
+    {
+     "t": "A chimp from a Swedish zoo"
+    },
+    {
+     "t": "A toddler from the flat upstairs"
+    }
+   ],
+   "answer": 2,
+   "why": "A journalist set it up to test the critics. One wrote that only an ape could have done this. The chimp also ate whole tubes of blue paint.",
+   "link": "https://en.wikipedia.org/wiki/Pierre_Brassau",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/0/05/Brassau.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  "subject": "Pierre Brassau",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "art",
+  "hosts": [
+   "wikipedia.org",
+   "content.time.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Pierre_Brassau"
+  ],
+  "made": "2026-12-23",
+  "score": 30
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "spite houses",
+   "prompt": "In the 1880s a rich New Yorker built a house five feet wide, then lived in it for years. Why bother?",
+   "opts": [
+    {
+     "t": "To win a bet with his brother"
+    },
+    {
+     "t": "To fit a very long painting"
+    },
+    {
+     "t": "To ruin his neighbour's view"
+    },
+    {
+     "t": "To dodge a tax on windows"
+    }
+   ],
+   "answer": 2,
+   "why": "Joseph Richardson hated attention, and the house made him famous. There's a whole family of these, and they're called spite houses.",
+   "link": "https://blog.newspapers.com/the-bizarre-manhattan-home-built-out-of-spite/",
+   "img": "https://blog.newspapers.com/wp-content/uploads/2026/11/SpiteHouse_FtImage.jpg"
+  },
+  "subject": "spite houses",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "places",
+  "hosts": [
+   "newspapers.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://blog.newspapers.com/the-bizarre-manhattan-home-built-out-of-spite/"
+  ],
+  "made": "2026-12-23",
+  "score": 30
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "intentionally blank pages",
+   "prompt": "Some books have an empty page in the middle that says 'This page intentionally left blank'. What's it doing there?",
+   "opts": [
+    {
+     "t": "Pushing the next chapter to the right side"
+    },
+    {
+     "t": "Hiding a page that was banned"
+    },
+    {
+     "t": "Giving your eyes a planned break"
+    },
+    {
+     "t": "Stopping pirates from copying it"
+    }
+   ],
+   "answer": 0,
+   "why": "Chapters traditionally open on the right, so an odd one out leaves a gap. The note is there so nobody thinks the printer broke.",
+   "link": "https://en.wikipedia.org/wiki/Intentionally_blank_page",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Blank_page_intentionally_end_of_book.jpg/500px-Blank_page_intentionally_end_of_book.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "subject": "intentionally blank pages",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "books",
+  "hosts": [
+   "wikipedia.org",
+   "xml.apache.org"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Intentionally_blank_page"
+  ],
+  "made": "2026-12-23",
+  "score": 20
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the pitch drop experiment",
+   "prompt": "Hundreds of thousands of people check a livestream from a university in Australia where nothing seems to happen. What are they hoping to see?",
+   "opts": [
+    {
+     "t": "A sleeping volcano wake up"
+    },
+    {
+     "t": "One drop of tar finally fall"
+    },
+    {
+     "t": "A very old tortoise blink"
+    },
+    {
+     "t": "A seed from a tomb sprout"
+    }
+   ],
+   "answer": 1,
+   "why": "It takes years for each drop. In 2000 the camera broke at the wrong moment and everybody missed it.",
+   "link": "https://en.wikipedia.org/wiki/Pitch_drop_experiment",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/University_of_Queensland_Pitch_drop_experiment-white_bg.jpg/960px-University_of_Queensland_Pitch_drop_experiment-white_bg.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+  },
+  "subject": "the pitch drop experiment",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "science",
+  "hosts": [
+   "lemmy.world",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://lemmy.world/pictrs/image/2a7a4aec-087a-4279-8114-403b05ba2d3c.jpeg"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Niche corner",
+   "about": "the Chop-O-Matic",
+   "prompt": "'But wait, there's more.' Which humble thing got people shouting at us from late-night TV?",
+   "opts": [
+    {
+     "t": "A pillow that never went flat"
+    },
+    {
+     "t": "A gadget for chopping vegetables"
+    },
+    {
+     "t": "A ladder that folded into a bed"
+    },
+    {
+     "t": "A comb for cutting your own hair"
+    }
+   ],
+   "answer": 1,
+   "why": "It chopped so fast that salesmen couldn't carry enough vegetables for a day of demos. So they filmed one, and the infomercial was born.",
+   "link": "https://99percentinvisible.org/?p=48742",
+   "img": "https://image.simplecastcdn.com/images/96792a27-13c3-40ce-b933-36bdb43a299e/3fdbd507-bbc4-4da5-9ca1-b58f52183417/029_100objects_chopomatic_1920x1080_r1.png"
+  },
+  "subject": "the Chop-O-Matic",
+  "half": "world",
+  "stage": "niche",
+  "area": "food",
+  "hosts": [
+   "99percentinvisible.org",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://99percentinvisible.org/?p=48742"
+  ],
+  "made": "2026-12-23",
+  "score": 22
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "squirrels and power cuts",
+   "prompt": "A security expert says we worry too much about hackers taking down the power grid. What keeps doing it instead?",
+   "opts": [
+    {
+     "t": "Kites, mostly on Sundays"
+    },
+    {
+     "t": "Pigeons, but only in pairs"
+    },
+    {
+     "t": "Teenagers, usually for a dare"
+    },
+    {
+     "t": "Squirrels, again and again"
+    }
+   ],
+   "answer": 3,
+   "why": "The expert says they've done it in all 50 US states. They also set off thousands of false alarms a year at an air base in Montana.",
+   "link": "https://en.wikipedia.org/wiki/Electrical_disruptions_caused_by_squirrels",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Squirrel_on_utility_line.jpg/1280px-Squirrel_on_utility_line.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+  },
+  "subject": "squirrels and power cuts",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "wikipedia.org",
+   "tomsguide.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Electrical_disruptions_caused_by_squirrels"
+  ],
+  "made": "2026-12-23",
+  "score": 28
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the Yule log",
+   "prompt": "People used to save a burnt piece of the Christmas log and keep it in the house all year. What was it for?",
+   "opts": [
+    {
+     "t": "Curing a broken heart"
+    },
+    {
+     "t": "Feeding the house spirits"
+    },
+    {
+     "t": "Keeping lightning away"
+    },
+    {
+     "t": "Choosing the next baby's name"
+    }
+   ],
+   "answer": 2,
+   "why": "It was also used to light the next year's log. If yours burnt out too early, that was bad luck, so people went for the biggest log they could find.",
+   "link": "https://www.mentalfloss.com/holidays/christmas/why-we-burn-yule-logs-christmas",
+   "img": "https://images2.minutemediacdn.com/image/upload/c_crop,w_4000,h_2250,x_0,y_178/c_fill,w_2880,ar_16:9,f_auto,q_auto,g_auto/images/GettyImages/mmsport/mentalfloss/01m8z28ynjnr1yw0ykcg.jpg"
+  },
+  "subject": "the Yule log",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "rituals",
+  "hosts": [
+   "mentalfloss.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.mentalfloss.com/holidays/christmas/why-we-burn-yule-logs-christmas"
+  ],
+  "made": "2026-12-23",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the sting pain index",
+   "prompt": "There's a proper scientific scale for the pain of insect stings. How did the man behind it work it out?",
+   "opts": [
+    {
+     "t": "He filmed a thousand nervous hikers"
+    },
+    {
+     "t": "He measured how loudly people yelled"
+    },
+    {
+     "t": "He asked beekeepers to keep diaries"
+    },
+    {
+     "t": "He got stung, about a thousand times"
+    }
+   ],
+   "answer": 3,
+   "why": "Justin Schmidt used a honey bee as the middle of the scale. Near the top is the bullet ant, and the advice is simple: never get stung by one.",
+   "link": "https://en.wikipedia.org/wiki/Schmidt_sting_pain_index",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Schmidt_-_Filippo_Turetta.jpg/500px-Schmidt_-_Filippo_Turetta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "subject": "the sting pain index",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "science",
+  "hosts": [
+   "wikipedia.org",
+   "compoundchem.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Schmidt_sting_pain_index"
+  ],
+  "made": "2026-12-23",
+  "score": 30
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Niche corner",
+   "about": "the Brannock Device",
+   "prompt": "A baseball team once renamed itself for a night after a cold metal thing almost everybody has stood on. What is it?",
+   "opts": [
+    {
+     "t": "The scales from the doctor's office"
+    },
+    {
+     "t": "The foot measurer from shoe shops"
+    },
+    {
+     "t": "The grate over a city drain"
+    },
+    {
+     "t": "The first step of an escalator"
+    }
+   ],
+   "answer": 1,
+   "why": "It's called the Brannock Device and it has hardly changed in a hundred years. For one night in 2018, Syracuse's team became the Devices.",
+   "link": "https://99percentinvisible.org/?p=48280",
+   "img": "https://image.simplecastcdn.com/images/96792a27-13c3-40ce-b933-36bdb43a299e/3311a550-74e9-45e3-8d30-3b6fa2084be1/011_100objects_brannock_art_1920x1080.png"
+  },
+  "subject": "the Brannock Device",
+  "half": "world",
+  "stage": "niche",
+  "area": "fashion",
+  "hosts": [
+   "99percentinvisible.org",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://99percentinvisible.org/?p=48280"
+  ],
+  "made": "2026-12-23",
+  "score": 22
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Esperanto",
+   "prompt": "One man built a whole language by himself and signed the first book 'Doktoro Esperanto'. What does that name mean?",
+   "opts": [
+    {
+     "t": "Doctor with no name"
+    },
+    {
+     "t": "Doctor of nonsense"
+    },
+    {
+     "t": "Doctor who hopes"
+    },
+    {
+     "t": "Doctor on a train"
+    }
+   ],
+   "answer": 2,
+   "why": "He hoped one easy second language would let the whole world talk as equals. The nickname stuck, and it became the name of the language.",
+   "link": "https://99percentinvisible.org/?p=49000",
+   "img": "https://image.simplecastcdn.com/images/96792a27-13c3-40ce-b933-36bdb43a299e/82d76f05-5b84-44ec-8c76-9e9cfc0768f7/stitcher-graphics-pack-99percentinvisible-r2021-1920x1080-a.jpg"
+  },
+  "subject": "Esperanto",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "language",
+  "hosts": [
+   "99percentinvisible.org",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://99percentinvisible.org/?p=49000"
+  ],
+  "made": "2026-12-23",
+  "score": 18
+ }
+]

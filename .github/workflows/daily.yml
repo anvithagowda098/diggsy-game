@@ -1,10 +1,14 @@
-# Builds the day's Dig around 8 pm IST, saves it in the repo, and publishes the
-# site: Cloudflare Pages (diggsy.pages.dev) rebuilds on that commit; the GitHub Pages copy forwards there.
+# Finds what people are into, writes and checks new questions, builds the next Digs a day or two
+# before they go live (8 pm IST), saves it all in the repo, and publishes the site. Runs by itself;
+# the second run of the day does nothing if the first one managed.
+# Cloudflare Pages (diggsy.pages.dev) rebuilds on that commit; the GitHub Pages copy forwards there.
 name: Daily Dig
 
 on:
   schedule:
-    - cron: "0 14 * * *" # 14:00 UTC = 7:30 pm IST; GitHub can start it a little late
+    # GitHub starts these hours late, which is why Digs are built ahead and there are two tries.
+    - cron: "23 1 * * *"
+    - cron: "23 13 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -33,8 +37,10 @@ jobs:
         if: github.event_name != 'push'
         env:
           DIGGSY_CONTACT: ${{ vars.DIGGSY_CONTACT }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # optional, free tier: rewords myths for "Myth or fact", checked by a second model
-        run: npm run dig
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # free tier: writes and checks the questions, never past 80 of its 100 requests a day per model
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }} # optional, free: public data only
+        timeout-minutes: 90
+        run: npm run dig -- ${{ github.event_name == 'schedule' && '--if-needed' || '' }}
 
       - name: Save it to the repo
         if: github.event_name != 'push'
@@ -43,9 +49,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data public/pools public/feed public/qs
           git diff --cached --quiet || git commit -m "Dig for $(TZ=Asia/Kolkata date +%F)"
-          git push
+          git push || { git pull --rebase && git push; } # something else was pushed while this ran
 
+      # A run on another branch is a test: it saves to that branch and never touches the live copy.
       - id: pages
+        if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
 
       - name: Build the site
@@ -56,11 +64,13 @@ jobs:
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

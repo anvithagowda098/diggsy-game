@@ -1,9 +1,11 @@
 // Fetches the day's internet from free, keyless sources and writes:
 //   public/pools/<id>.json   pools for the endless lanes and the Scroll feed
-//   data/digs/<n>.json       the Daily Dig (five rounds, same for everyone)
-// Runs once a day in GitHub Actions (about 8 pm IST).
+//   data/digs/<n>.json       the Daily Dig (five rounds, same for everyone), made before it goes live
+//   data/engine/             the content engine's reserve, memory and AI allowance (scripts/engine)
+// Runs by itself twice a day in GitHub Actions.
 //
-//   npm run dig                        today's pools and Dig (IST date)
+//   npm run dig                        fresh pools, new questions, and every Dig due in the next 36 hours
+//   npm run dig -- --if-needed         the same, unless the other run today already did it
 //   npm run dig -- --date 2026-12-09   a given day
 //   npm run dig -- --force             rebuild a Dig that already exists
 //   npm run dig -- --dry               print the Dig, write nothing
@@ -23,8 +25,9 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import type { Dig, Item, Pool, PoolId } from "../src/types.ts";
 import { buildFeed, type FeedData } from "./feed.mts";
 import { buildCulture } from "./culture.mts";
-import { buildQuestions } from "./quiz.mts";
-import { buildDig } from "./dig.mts";
+import { addQuestions, buildQuestions } from "./quiz.mts";
+import { buildDig, daysToBuild } from "./dig.mts";
+import { closeEngine, lowOn, openEngine, questionsFor, restock } from "./engine/index.mts";
 import { LOCAL, POP, SKIP, okay } from "../src/filters.ts";
 import { UA, addDays, attempt, between, cap, chunks, decode, firstSentences, fromPage, get, istToday, noEmoji, NOT_LATIN, pick, query, request, rng, shortTitle, shuffle, sleep, viewsParams, wikiDetails, wikiLink, type Rand, type Wiki } from "./lib.mts";
 
@@ -443,11 +446,21 @@ async function existing(): Promise<Dig[]> {
 }
 
 async function main() {
+  const now = new Date();
   const date = opt("date") || istToday();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Bad --date ${date}`);
-  const digs = await existing();
+  const digs = (await existing()).sort((a, b) => a.n - b.n);
   const same = digs.find((d) => d.date === date);
-  const wantDig = !flag("pools-only") && (!same || flag("force") || flag("dry"));
+  // Which Digs to build: a given day, or every one that should be waiting by now.
+  const days = flag("pools-only") ? [] : opt("date") ? (!same || flag("force") || flag("dry") ? [date] : []) : daysToBuild(now, digs.map((d) => d.date));
+
+  const engine = await openEngine(date, digs.filter((d) => !days.includes(d.date)));
+  // The job runs twice a day so that a late or failed run doesn't matter. If the other one has
+  // already done today's work, there's nothing to do.
+  if (flag("if-needed") && !days.length && !lowOn(engine)) {
+    console.info("The next Digs are ready and the reserve is full. Nothing to do.");
+    return;
+  }
 
   console.info(`Fetching the internet for ${date}`);
   const src = await fetchSources(date);
@@ -455,22 +468,31 @@ async function main() {
   console.info("Building the Scroll feed");
   const data = await buildFeed(date, rng(`diggsy:feed:${date}`), !flag("dry"));
   console.info("Building the culture half");
-  await buildCulture(date, rng(`diggsy:culture:${date}`), !flag("dry"));
+  const culture = await buildCulture(date, rng(`diggsy:culture:${date}`), !flag("dry"));
+  // The engine writes first, so it gets first use of the AI's daily share.
+  await attempt("The content engine", () => restock(engine));
   console.info("Building questions");
   const qs = await buildQuestions(date, rng(`diggsy:qs:${date}`), data, !flag("dry"));
 
-  if (!wantDig) {
-    if (same) console.info(`Dig #${same.n} for ${date} already exists. Use --force to rebuild it.`);
-    return;
+  if (!days.length && opt("date") && same) console.info(`Dig #${same.n} for ${date} already exists. Use --force to rebuild it.`);
+  for (const day of days) {
+    const n = digs.find((d) => d.date === day)?.n ?? Math.max(0, ...digs.map((d) => d.n)) + 1;
+    console.info(`Building Dig #${n} for ${day}`);
+    const before = digs.filter((d) => d.date < day);
+    const dig = buildDig(day, n, data, qs, src.read?.day || addDays(date, -1), questionsFor(engine, before, day), engine.memory, culture);
+    for (const [i, x] of dig.rounds.entries()) if (x.kind === "quiz") console.info(`  ${i + 1}. ${x.q.tag || x.q.g} / ${x.q.f}: ${x.q.prompt} ${x.q.clue || ""} [${x.q.opts[x.q.answer].t}]`);
+    console.info(`  rabbit hole: ${dig.hole.title}`);
+    if (flag("dry")) {
+      console.log(JSON.stringify(dig, null, 2));
+      continue;
+    }
+    await writeFile(new URL(`${n}.json`, DIR), JSON.stringify(dig, null, 2) + "\n");
+    console.info(`Saved data/digs/${n}.json`);
+    const old = digs.findIndex((d) => d.n === n);
+    if (old >= 0) digs[old] = dig;
+    else digs.push(dig);
   }
-  const n = same?.n ?? Math.max(0, ...digs.map((d) => d.n)) + 1;
-  console.info(`Building Dig #${n} for ${date}`);
-  const dig = buildDig(date, n, data, qs, src.read?.day || addDays(date, -1));
-  for (const [i, x] of dig.rounds.entries()) console.info(`  ${i + 1}. ${x.kind === "quiz" ? `${x.q.g} ${x.q.f}: ${x.q.prompt} ${x.q.clue || x.q.clues?.join(", ") || x.q.opts.map((o) => o.t).join(" / ")}` : `${x.label}: ${"title" in x ? x.title : ""} (${x.kind === "guess" ? x.answer : ""})`}`);
-  console.info(`  rabbit hole: ${dig.hole.title}`);
-  if (flag("dry")) return void console.log(JSON.stringify(dig, null, 2));
-  await writeFile(new URL(`${n}.json`, DIR), JSON.stringify(dig, null, 2) + "\n");
-  console.info(`Saved data/digs/${n}.json`);
+  if (!flag("dry")) await addQuestions(await closeEngine(engine));
 }
 
 main().catch((e) => {

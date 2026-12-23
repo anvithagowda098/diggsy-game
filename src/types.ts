@@ -19,6 +19,7 @@ export type Hole = { title: string; extract: string; link: string; img?: string 
 export type Dig = {
   n: number; // Dig #n, counted from the first one ever built
   date: string; // the IST date it drops (YYYY-MM-DD)
+  drop?: string; // when it goes live (ISO). Digs are built a day or two early; older ones without this are already out
   dataDate: string; // the day most numbers are from (UTC)
   rounds: Round[];
   hole: Hole; // the rabbit hole after the last round
@@ -35,8 +36,8 @@ export const ROUND_NAMES: Record<Round["kind"], string> = {
 
 // ---------- questions (the Daily Dig, the endless lanes and pop quizzes in Scroll) ----------
 
-export type Genre = "trending" | "space" | "physics" | "life" | "brain" | "maths" | "tech" | "games" | "words" | "history" | "maps";
-export const GENRES: Genre[] = ["trending", "space", "physics", "life", "brain", "maths", "tech", "games", "words", "history", "maps"];
+export type Genre = "trending" | "world" | "space" | "physics" | "life" | "brain" | "maths" | "tech" | "games" | "words" | "history" | "maps";
+export const GENRES: Genre[] = ["trending", "world", "space", "physics", "life", "brain", "maths", "tech", "games", "words", "history", "maps"];
 
 /**
  * bigger / first: two things, one wins on a number (shown on reveal as `v`).
@@ -48,6 +49,8 @@ export type Format =
   | "bigger" | "first" | "link" | "origin" | "phobia" | "spot" | "myth"
   // this week on the internet
   | "means" | "where" | "memepic" | "who" | "whatis" | "why" | "blank"
+  // written by the content engine (scripts/engine) from two sources each
+  | "scene" | "reason" | "backstory" | "crowd" | "finish"
   // the lanes
   | "flag" | "capital" | "landmark" | "currency" | "maker" | "when";
 export type Opt = { t: string; sub?: string; img?: string; v?: string };
@@ -63,6 +66,8 @@ export type Quiz = {
   link: string; // dig deeper
   img?: string; // shown with the answer
   pic?: string; // shown with the question (a flag, a face, a meme)
+  tag?: string; // the sticker, when it says more than the genre ("Niche corner")
+  about?: string; // the thing itself, so the same subject never comes back reworded
 };
 export type QuizSet = { id: Genre; builtAt: string; qs: Quiz[] };
 

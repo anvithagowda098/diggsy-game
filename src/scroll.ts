@@ -87,6 +87,8 @@ const POOLS_OF: [Bucket, PoolId[]][] = [
   ["odd", ["oddities"]],
 ];
 
+const SCHOOLISH = new Set<Quiz["f"]>(["bigger", "first", "flag", "capital", "landmark", "currency", "when"]);
+
 /** The culture half of the feed: what's going on online, and who everyone is looking up. */
 const CULTURE = new Set<Bucket>([...CULTURE_IDS, "mostread"]);
 
@@ -162,8 +164,10 @@ export function scrollView() {
   function quizSlide(): Slide | null {
     const have = [...quizzes.keys()].filter((g) => quizzes.get(g)!.length);
     if (!have.length) return null;
-    // Half the pop quizzes are about this week online too.
-    const list = quizzes.get(have.includes("trending") && Math.random() < 0.5 ? "trending" : rand(have))!;
+    // Half the pop quizzes are internet culture; most of the rest are the wider world.
+    const others = have.filter((g) => g !== "trending");
+    const g = have.includes("trending") && (!others.length || Math.random() < 0.5) ? "trending" : others.includes("world") && Math.random() < 0.7 ? "world" : rand(others);
+    const list = quizzes.get(g)!;
     const formats = [...new Set(list.map((q) => q.f))];
     const f = rand(formats.length > 1 ? formats.filter((x) => x !== lastF) : formats);
     const [q] = list.splice(list.findIndex((x) => x.f === f), 1);
@@ -402,9 +406,10 @@ export function scrollView() {
       if (alive && cards.length) buckets.set(b, shuffle(cards));
     }),
   );
-  const qs = GENRES.map((g) =>
+  // Pop quizzes are for curiosity: capitals, flags and sums stay in the Endless lanes.
+  const qs = GENRES.filter((g) => g !== "maps" && g !== "maths").map((g) =>
     loadQs(g).then((s) => {
-      if (alive) quizzes.set(g, shuffle(s.qs));
+      if (alive) quizzes.set(g, shuffle(s.qs.filter((q) => !SCHOOLISH.has(q.f))));
     }),
   );
   let started = false;

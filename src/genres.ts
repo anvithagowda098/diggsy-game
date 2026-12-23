@@ -5,6 +5,7 @@ import type { IconName } from "./icons.ts";
 
 export const GENRE: Record<Genre, { name: string; icon: IconName; color: string }> = {
   trending: { name: "This week online", icon: "bolt", color: "pink" },
+  world: { name: "Out there", icon: "compass", color: "lime" },
   space: { name: "Space", icon: "planet", color: "blue" },
   physics: { name: "Physics", icon: "atom", color: "lilac" },
   life: { name: "Weird life", icon: "leaf", color: "lime" },
@@ -32,6 +33,11 @@ export const FORMAT: Record<Format, string> = {
   whatis: "What is it",
   why: "Why it's trending",
   blank: "Fill the headline",
+  scene: "What's going on",
+  reason: "But why",
+  backstory: "How it started",
+  crowd: "Whose thing is it",
+  finish: "Finish it",
   flag: "Whose flag",
   capital: "Capitals",
   landmark: "Where in the world",

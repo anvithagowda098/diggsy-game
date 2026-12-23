@@ -8,10 +8,22 @@ import { icon } from "./icons.ts";
 
 export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow";
 export type Tick = { i: string; t: string };
-export type Boot = { page: Page; latest: number; today: Dig; dig?: Dig; ticker: Tick[]; lane?: string };
+export type Boot = { page: Page; latest: number; today: Dig; next?: Dig[]; dig?: Dig; ticker: Tick[]; lane?: string };
 
 // Each page carries today's Dig inline (written at build time): nothing to fetch for it.
 export const boot: Boot = JSON.parse(document.getElementById("dig-data")?.textContent || "{}");
+/**
+ * Digs are built a day or two early and wait in the page. When the clock passes 8 pm IST the
+ * waiting one becomes today's, whether or not the site has been rebuilt since.
+ */
+export function rollOver(now = Date.now()) {
+  while (boot.next?.length && Date.parse(boot.next[0].drop || "") <= now) {
+    boot.today = boot.next.shift()!;
+    boot.latest = boot.today.n;
+  }
+}
+if (boot.today) rollOver();
+
 export const state: State = load();
 export const app = document.getElementById("app")!;
 

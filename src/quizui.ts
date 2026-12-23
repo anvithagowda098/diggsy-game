@@ -64,6 +64,7 @@ export function quizAnswer(q: Quiz): string {
     case "spot":
       return `True: ${a}`;
     case "blank":
+    case "finish":
       return (q.clue || "").replace(/_{3,}/, a);
     case "who":
     case "memepic":

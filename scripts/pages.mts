@@ -40,6 +40,12 @@ async function feed(id: string): Promise<Feed | null> {
   }
 }
 
+/** Digs that are out, and the ones built early that wait for their 8 pm IST. Older Digs have no drop time: they're out. */
+export function splitDigs(digs: Dig[], now = Date.now()): { out: Dig[]; next: Dig[] } {
+  const waiting = (d: Dig) => Boolean(d.drop && Date.parse(d.drop) > now);
+  return { out: digs.filter((d) => !waiting(d)), next: digs.filter(waiting) };
+}
+
 export type Tick = { i: string; t: string };
 
 /** The strip on the Daily page: a few random things from today's feed. */
@@ -71,7 +77,7 @@ function topics(d: Dig) {
     else if (r.kind === "what" || r.kind === "guess") names.push(r.title.replace(/[“”]/g, ""));
     else if (r.kind === "quiz") {
       // “6-7” from "What does “6-7” mean?", else the clue, else the answer (a face, a flag).
-      const named = r.q.prompt.match(/“([^”]+)”/)?.[1];
+      const named = r.q.about || r.q.prompt.match(/“([^”]+)”/)?.[1];
       names.push((named || (r.q.clue && r.q.clue.length < 40 ? r.q.clue : r.q.clues?.[0] || r.q.opts[r.q.answer].t)).replace(/[.!?]$/, ""));
     }
   }
@@ -98,7 +104,7 @@ function answerLine(r: Round) {
   }
 }
 
-type PageOpts = { page: Page; today: Dig; dig?: Dig; lane?: string; base: string; site?: string; all?: Dig[]; ticker: Tick[] };
+type PageOpts = { page: Page; today: Dig; next?: Dig[]; dig?: Dig; lane?: string; base: string; site?: string; all?: Dig[]; ticker: Tick[] };
 
 /** A path on this copy ("/diggsy-game/daily/") as the same page at the home address. */
 const home = (o: { site?: string; base: string }, path: string) => `${o.site}/${path.startsWith(o.base) ? path.slice(o.base.length) : path.replace(/^\//, "")}`;
@@ -134,7 +140,7 @@ function meta(o: PageOpts): { path: string; title: string; description: string; 
       return {
         path: `${base}daily/`,
         title: `Daily Dig #${today.n} · Diggsy`,
-        description: "Five questions a day on what the internet did this week: memes, slang, who everyone's looking up and why. Same for everyone.",
+        description: "Five questions a day: half internet culture, half the strange world outside it. Same for everyone.",
         og: "Can you beat my Diggsy score?",
       };
     case "burrow":
@@ -169,7 +175,7 @@ export function renderPage(html: string, o: PageOpts): string {
     .filter(Boolean)
     .join("\n    ");
 
-  const boot = { page: o.page, latest: o.today.n, today: o.today, dig: o.page === "archive" ? o.dig : undefined, ticker: o.page === "today" ? o.ticker : [], lane: o.lane };
+  const boot = { page: o.page, latest: o.today.n, today: o.today, next: o.next, dig: o.page === "archive" ? o.dig : undefined, ticker: o.page === "today" ? o.ticker : [], lane: o.lane };
   let body = `<script type="application/json" id="dig-data">${safeJson(boot)}</script>`;
   // What Diggsy is, in plain words, for anything that reads the page without running it: search
   // engines, link previews, research tools. The app hides it (html.js) and draws itself instead.
@@ -180,7 +186,7 @@ export function renderPage(html: string, o: PageOpts): string {
     <p>Games are built in:</p>
     <ul>
       <li><a href="${o.base}">Scroll</a>: the endless feed, with a pop quiz every few cards.</li>
-      <li><a href="${o.base}daily/">Daily Dig</a>: five questions about what the internet did this week (memes, slang, who everyone is looking up and why). The same for everyone, new every evening.</li>
+      <li><a href="${o.base}daily/">Daily Dig</a>: five questions, half about internet culture (memes, trends, fandoms, slang) and half about the strange world outside it (rituals, niche art, odd hobbies, lost history). The same for everyone, new every evening.</li>
       <li><a href="${o.base}clock/">Endless</a>: trivia lanes with three lives: this week online, flags and capitals, word origins, brain bugs, history and more.</li>
     </ul>
     <p>No login, no ads, no cookies. Today's Daily Dig #${o.today.n}: ${esc(topics(o.today))}. <a href="${o.base}dig/">Past Digs and their answers</a>.</p>
@@ -235,14 +241,14 @@ async function main() {
   const dist = fileURLToPath(new URL("../dist/", import.meta.url));
   const template = await readFile(`${dist}index.html`, "utf8");
   if (!template.includes("<!--diggsy:body-->")) throw new Error("dist/index.html has no <!--diggsy:body--> placeholder");
-  const digs = await loadDigs();
+  const { out: digs, next } = splitDigs(await loadDigs());
   if (!digs.length) throw new Error("No Digs yet. Run `npm run dig` first.");
   const today = digs[digs.length - 1];
   const ticker = await loadTicker();
 
   const write = async (dir: string, o: { page: Page; dig?: Dig; lane?: string; all?: Dig[] }) => {
     await mkdir(`${dist}${dir}`, { recursive: true });
-    await writeFile(`${dist}${dir}index.html`, renderPage(template, { ...o, today, base, site, ticker }));
+    await writeFile(`${dist}${dir}index.html`, renderPage(template, { ...o, today, next, base, site, ticker }));
   };
   await write("", { page: "scroll" });
   await write("daily/", { page: "today" });
@@ -259,7 +265,7 @@ async function main() {
     await writeFile(`${dist}sitemap.xml`, sitemap);
     await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${home({ site, base }, base)}sitemap.xml\n`);
   }
-  console.info(`Wrote Scroll, Daily (Dig #${today.n}), Endless, ${LANES.length} lanes, Burrow, ${digs.length} archive pages and the list${site ? ", sitemap and robots.txt" : ""}.`);
+  console.info(`Wrote Scroll, Daily (Dig #${today.n}), Endless, ${LANES.length} lanes, Burrow, ${digs.length} archive pages and the list, ${next.length} Dig${next.length === 1 ? "" : "s"} waiting${site ? ", sitemap and robots.txt" : ""}.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

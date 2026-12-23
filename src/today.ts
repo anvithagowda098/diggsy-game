@@ -1,7 +1,7 @@
 // Daily: the Daily Dig (five questions, same for everyone), its result and sharing.
 
 import { ROUND_NAMES, type Card, type Dig, type Round } from "./types.ts";
-import { boot, cleanName, mount, nav, setFocusMode, state, topbar } from "./app.ts";
+import { boot, cleanName, mount, nav, rollOver, setFocusMode, state, topbar } from "./app.ts";
 import { BASE, W_WORDS, boom, buzz, countUp, exact, fmt, h, nice, pic, rand, shareOut, toast, whatsapp, type Child } from "./ui.ts";
 import { MILESTONES, currentStreak, finish, save, type Play } from "./store.ts";
 import { track } from "./track.ts";
@@ -20,7 +20,7 @@ const squares = (right: boolean[]) => right.map((r) => (r ? "🟩" : "⬜")).joi
 const digUrl = (n: number) => (n === boot.latest ? `${BASE}daily/` : `${BASE}dig/${n}/`);
 const playFor = (n: number): Play => (state.plays[n] ??= { picks: [], right: [], points: [], done: false });
 const art = (r: Round): IconName => (r.kind === "quiz" ? GENRE[r.q.g].icon : (r.icon as IconName) || (r.kind === "realfake" ? "cap" : r.kind === "guess" ? "clock" : "crown"));
-const label = (r: Round) => (r.kind === "quiz" ? `${GENRE[r.q.g].name} · ${FORMAT[r.q.f]}` : r.label || ROUND_NAMES[r.kind]);
+const label = (r: Round) => (r.kind === "quiz" ? `${r.q.tag || GENRE[r.q.g].name} · ${FORMAT[r.q.f]}` : r.label || ROUND_NAMES[r.kind]);
 const prompt = (r: Round) => (r.kind === "quiz" ? r.q.prompt : r.prompt);
 
 // ---------- the friend who sent the link ----------
@@ -39,6 +39,7 @@ const friendScore = (f: Friend) => `${f.right.filter(Boolean).length}/${f.right.
 // ---------- entry ----------
 
 export function todayView(which: "today" | "archive") {
+  rollOver();
   dig = which === "archive" && boot.dig ? boot.dig : boot.today;
   live = dig.n === boot.latest;
   const play = state.plays[dig.n];
@@ -90,7 +91,7 @@ function renderHome() {
         "div",
         { class: "daily f-yellow" },
         h("span", { class: "sticker", text: live ? `Daily Dig #${dig.n}` : `Dig #${dig.n} · ${nice(dig.date)}` }),
-        h("h1", { tabindex: "-1", text: live ? "What the internet did this week, in five questions." : `Dig #${dig.n}` }),
+        h("h1", { tabindex: "-1", text: live ? "Five rabbit holes, on the internet and off it." : `Dig #${dig.n}` }),
         today.length ? h("div", { class: "genre-row", "aria-label": "Today's questions" }, ...today.map((k) => h("span", { class: "pill" }, icon(GENRE[k.g].icon), k.label))) : null,
         dots(play, dig.rounds.length),
         h("button", { class: "btn btn-ink", onClick: start }, live ? "Play" : `Play #${dig.n}`, icon("play")),
@@ -502,6 +503,9 @@ function nextDropText() {
 function tickCountdown() {
   const el = document.querySelector<HTMLElement>("[data-next]");
   if (!el) return;
+  // It went live while this page was open.
+  const next = boot.next?.[0];
+  if (next && Date.parse(next.drop || "") <= Date.now()) return el.replaceWith(h("div", { style: "margin-top:16px" }, nav(`${BASE}daily/`, { class: "btn", text: `Dig #${next.n} is out` })));
   el.textContent = nextDropText();
   setTimeout(tickCountdown, 30_000);
 }

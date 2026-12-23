@@ -163,9 +163,9 @@ export async function attempt<T>(name: string, fn: () => Promise<T>): Promise<T 
 }
 
 /** Plain text (RSS, HTML pages), with the same politeness as request(). */
-export async function text(url: string, init: RequestInit = {}): Promise<string | null> {
+export async function text(url: string, init: RequestInit = {}, ms = 20_000): Promise<string | null> {
   try {
-    return await within(20_000, async (signal) => {
+    return await within(ms, async (signal) => {
       const res = await fetch(url, { ...init, headers: { "User-Agent": UA, Accept: "*/*", ...(init.headers || {}) }, signal, redirect: "follow" });
       return res.ok ? await res.text() : null;
     });

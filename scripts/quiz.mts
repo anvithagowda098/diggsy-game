@@ -13,6 +13,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import type { Estimate, Genre, Quiz, QuizSet } from "../src/types.ts";
 import { GENRES } from "../src/types.ts";
+import { aiReady, ask } from "./engine/ai.mts";
 import { NOT_LATIN, UA, addDays, cap, within, decode, firstSentences, get, okay, pick, shuffle, sleep, text, wikiLink, type Rand } from "./lib.mts";
 import { WORD_LISTS, type FeedData } from "./feed.mts";
 import { buildTrending } from "./trends.mts";
@@ -497,42 +498,6 @@ function spotQuestions(r: Rand, data: FeedData, howMany: number): Quiz[] {
 
 // ---------- Myth or fact (Groq, optional) ----------
 
-const GROQ = "https://api.groq.com/openai/v1/chat/completions";
-const WRITERS = [process.env.GROQ_MODEL || "openai/gpt-oss-120b", "openai/gpt-oss-20b"];
-const CHECKERS = ["qwen/qwen3.8-27b", "openai/gpt-oss-20b"];
-
-async function groq(models: string[], system: string, user: string, schema: object): Promise<any | null> {
-  const key = process.env.GROQ_API_KEY;
-  if (!key) return null;
-  for (const model of models) {
-    for (let i = 1; i <= 2; i++) {
-      try {
-        const got = await within(45_000, async (signal) => {
-          const res = await fetch(GROQ, {
-            method: "POST",
-            headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-            body: JSON.stringify({ model, temperature: 0.2, messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: { name: "out", strict: true, schema } } }),
-            signal,
-          });
-          if (res.status === 429) return { wait: Math.min(Number(res.headers.get("retry-after")) || 8, 30) };
-          if (!res.ok) return { next: true };
-          const j = await res.json();
-          return { out: JSON.parse(j.choices?.[0]?.message?.content || "null") };
-        });
-        if ("wait" in got) {
-          await sleep((got.wait || 8) * 1000);
-          continue;
-        }
-        if ("next" in got) break; // try the next model
-        return got.out;
-      } catch {
-        await sleep(2000);
-      }
-    }
-  }
-  return null;
-}
-
 const MYTH_SYSTEM = `You turn one correction from Wikipedia's list of common misconceptions into the popular false belief it corrects.
 Write "belief" as one short, confident sentence (under 25 words) that many people would say is true, but that the correction shows is false.
 No hedging words ("some say", "it is believed"). Do not add facts that are not in the text.
@@ -542,16 +507,16 @@ const CHECK_SYSTEM = `You check quiz statements against a source text. Answer on
 Reply "false" if the source shows the statement is false, "true" if the source shows it is true, "unclear" otherwise.`;
 
 async function mythQuestions(r: Rand, data: FeedData, howMany: number): Promise<Quiz[]> {
-  if (!process.env.GROQ_API_KEY) {
+  if (!aiReady()) {
     console.info("  myths: no GROQ_API_KEY, skipped");
     return [];
   }
   const out: Quiz[] = [];
-  const tried = shuffle(r, data.myths).slice(0, howMany * 2);
+  const tried = shuffle(r, data.myths).slice(0, howMany + 4);
   for (const m of tried) {
     if (out.length >= howMany) break;
     const source = `${m.claim} ${m.rest}`.trim();
-    const made = await groq(WRITERS, MYTH_SYSTEM, source, {
+    const made = await ask<{ belief: string; evidence: string }>("judge", MYTH_SYSTEM, source, {
       type: "object",
       additionalProperties: false,
       required: ["belief", "evidence"],
@@ -561,7 +526,7 @@ async function mythQuestions(r: Rand, data: FeedData, howMany: number): Promise<
     const evidence = String(made?.evidence || "").trim();
     // The quote must really be in the source, and the belief must read as a plain claim.
     if (!belief || belief.length > 180 || !evidence || !source.includes(evidence) || /\b(not|never|myth|misconception)\b/i.test(belief) || !okay(belief)) continue;
-    const check = await groq(CHECKERS, CHECK_SYSTEM, `Source: ${source}\n\nStatement: ${belief}`, {
+    const check = await ask<{ verdict: string }>("checker", CHECK_SYSTEM, `Source: ${source}\n\nStatement: ${belief}`, {
       type: "object",
       additionalProperties: false,
       required: ["verdict"],
@@ -686,6 +651,18 @@ async function whenQuestions(r: Rand, date: string): Promise<Quiz[]> {
 
 export type Questions = { sets: Map<Genre, Quiz[]>; estimates: Estimate[] };
 
+/** Questions from the content engine join the lanes and Scroll; the "world" ones have a file of their own. */
+export async function addQuestions(qs: Quiz[]) {
+  for (const g of ["trending", "world"] as const) {
+    const url = new URL(`${g}.json`, QS);
+    const old = JSON.parse(await readFile(url, "utf8").catch(() => `{"id":"${g}","qs":[]}`)) as QuizSet;
+    // Template questions stay; the engine's own are replaced by today's list.
+    const set: QuizSet = { id: g, builtAt: new Date().toISOString(), qs: [...old.qs.filter((q) => !q.about), ...qs.filter((q) => q.g === g)] };
+    await writeFile(url, JSON.stringify(set));
+    console.info(`  qs ${g}: ${set.qs.length}, ${set.qs.filter((q) => q.about).length} of them from the engine`);
+  }
+}
+
 export async function buildQuestions(date: string, r: Rand, data: FeedData, write = true): Promise<Questions> {
   await mkdir(QS, { recursive: true });
   const tables = await wikidata(date);
@@ -700,7 +677,7 @@ export async function buildQuestions(date: string, r: Rand, data: FeedData, writ
   all.push(...(await originQuestions(r, data, 60).catch(() => [])));
   all.push(...(await phobiaQuestions(r, 40).catch(() => [])));
   all.push(...spotQuestions(r, data, 160));
-  all.push(...(await mythQuestions(r, data, 24).catch(() => [])));
+  all.push(...(await mythQuestions(r, data, 8).catch(() => [])));
   all.push(...placeQuestions(r, tables));
   all.push(...makerQuestions(r, tables));
   all.push(...(await whenQuestions(r, date).catch(() => [])));
@@ -710,6 +687,7 @@ export async function buildQuestions(date: string, r: Rand, data: FeedData, writ
   for (const q of all) if (okay(`${q.clue || ""} ${q.opts.map((o) => o.t).join(" ")}`)) sets.get(q.g)!.push(q);
   if (write)
     for (const [g, qs] of sets) {
+      if (g === "world") continue; // the engine writes this one
       if (qs.length < 8) {
         console.warn(`  qs ${g}: only ${qs.length}, keeping the old file`);
         continue;
