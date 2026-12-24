@@ -7,9 +7,11 @@
 //   node scripts/weekly.mts check    what's wrong with the questions in .work/drafts.json
 //   node scripts/weekly.mts blind    the ones that pass, shuffled, without the answers
 //   node scripts/weekly.mts save     the ones that pass, into data/engine/week.json
+//   node scripts/weekly.mts save test-1    the same, into data/engine/week-test-1.json
 //   node scripts/weekly.mts save --bank    the same, into the reserve the Daily draws from
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { POLITICS, SKIP } from "../src/filters.ts";
 import type { Format } from "../src/types.ts";
 import { loadBank, saveBank } from "./engine/bank.mts";
 import { evidence, isTalk, ownerOf, passage, sells, shows, type Evidence, type Proof } from "./engine/evidence.mts";
@@ -18,9 +20,11 @@ import { AREAS, shortlist, type Area, type Half, type Judged, type Stage } from 
 import { loadMemory, mayAsk, recall, sameSubject } from "./engine/memory.mts";
 import { article, hostOf, pool } from "./engine/net.mts";
 import { deal, flaw, pack, quoted, SHAPES, type Banked, type Draft } from "./engine/write.mts";
-import { istToday, rng } from "./lib.mts";
+import { preview } from "./feed.mts";
+import { istToday, rng, shuffle } from "./lib.mts";
 
 const WORK = new URL("../.work/", import.meta.url);
+const KEPT = new URL("../data/engine/", import.meta.url);
 const today = istToday();
 const load = async <T,>(f: string): Promise<T> => JSON.parse(await readFile(new URL(f, WORK), "utf8"));
 const store = async (f: string, x: unknown) => {
@@ -29,18 +33,26 @@ const store = async (f: string, x: unknown) => {
 };
 
 type Lead = { id: number; topic: Omit<Topic, "words"> };
-/** `lead` is where the idea came from; `urls` are pages found by hand, used instead of looking for them. */
-type Pick = { n: number; lead?: number; subject: string; half: Half; stage: Stage; area: Area; urls?: string[] };
+/**
+ * `lead` is where the idea came from; `urls` are pages found by hand, used instead of looking for them;
+ * `year` is when people last really got into it.
+ */
+type Pick = { n: number; lead?: number; year: number; subject: string; half: Half; stage: Stage; area: Area; urls?: string[] };
 type Source = { pick: Pick; ev: Evidence };
 type Written = Draft & { n: number; quote2: string; fun: number };
 
 const PASSAGE = 3600;
+/** At most this many of one shape, from one first source, or in one area; and how much of the internet half must be recent. */
+const MOST = { shape: 10, source: 3, area: 5 };
+const RECENT = 0.7;
 const KINDS: Stage[] = ["breaking", "rising", "established", "niche", "evergreen"];
 
 /** Everything asked before or waiting to be asked. */
 async function known(): Promise<{ subject: string; urls: string[] }[]> {
-  const [bank, memory] = await Promise.all([loadBank(), loadMemory()]);
-  return [...bank.map((b) => ({ subject: b.subject, urls: b.urls })), ...memory.seen.filter((s) => !mayAsk(s, today, 3).ok).map((s) => ({ subject: s.subject, urls: s.urls }))];
+  const [bank, memory, files] = await Promise.all([loadBank(), loadMemory(), readdir(KEPT)]);
+  // Weeks written earlier count too, even when they were only a test.
+  const weeks = await Promise.all(files.filter((f) => /^week.*\.json$/.test(f)).map(async (f) => JSON.parse(await readFile(new URL(f, KEPT), "utf8")) as Banked[]));
+  return [...bank, ...weeks.flat()].map((b) => ({ subject: b.subject, urls: b.urls })).concat(memory.seen.filter((s) => !mayAsk(s, today, 3).ok).map((s) => ({ subject: s.subject, urls: s.urls })));
 }
 
 async function leads() {
@@ -69,7 +81,9 @@ async function byHand(p: Pick): Promise<Evidence | string> {
   if (!got[0] || !got[1]) return `couldn't read ${p.urls!.filter((_, i) => !got[i]).join(" or ") || "a second page"}`;
   if (ownerOf(got[0].host) === ownerOf(got[1].host)) return "both pages belong to the same site";
   if (got.some((g) => isTalk(g!.host) || sells(g!.url))) return "a social post or a shop isn't a source";
-  return { a: got[0], b: got[1] };
+  let img: string | undefined;
+  for (const url of p.urls!.slice(0, 2)) img ||= await shows((await preview(url).catch(() => null))?.img);
+  return { a: got[0], b: got[1], img };
 }
 
 async function read() {
@@ -78,15 +92,19 @@ async function read() {
   const finds = await load<Find[]>("finds.json");
   const have = await load<Source[]>("sources.json").catch(() => []);
   const old = await known();
-  const todo = picks.filter((p) => !have.some((h) => h.pick.n === p.n && h.pick.subject === p.subject));
+  // Fetched again only if the subject, the lead or the pages changed; other changes are just noted.
+  const pages = (p: Pick) => JSON.stringify([p.subject, p.lead, p.urls]);
+  const still = picks.flatMap((p) => have.filter((h) => h.pick.n === p.n && pages(h.pick) === pages(p)).map((h) => ({ ...h, pick: p })));
+  const todo = picks.filter((p) => !still.some((h) => h.pick.n === p.n));
   const got = await pool(3, todo, async (p): Promise<Source | string> => {
     if (!(AREAS as readonly string[]).includes(p.area) || !KINDS.includes(p.stage) || !["online", "world"].includes(p.half)) return "half, stage or area isn't one of the allowed words";
+    if (!(p.year > 0)) return "no year";
     const topic = all.find((l) => l.id === p.lead)?.topic;
     if (old.some((o) => sameSubject(o, { subject: p.subject, urls: topic?.finds.map((f) => f.url) || [] }))) return "asked before";
     if (p.urls?.length) {
       const ev = await byHand(p);
       if (typeof ev === "string") return ev;
-      return { pick: p, ev: { ...ev, img: await shows(topic?.finds.find((f) => f.img)?.img) } };
+      return { pick: p, ev: { ...ev, img: (await shows(topic?.finds.find((f) => f.img)?.img)) || ev.img } };
     }
     if (!topic) return "no lead with that id, and no urls";
     const j: Judged = { ...topic, words: new Set(), subject: p.subject, half: p.half, stage: p.stage, area: p.area, wow: 4, play: 4, share: 4, before: [] };
@@ -95,7 +113,7 @@ async function read() {
     return ev ? { pick: p, ev } : "no second source found: look for one yourself and give both pages in urls";
   });
   const good = got.filter((g): g is Source => Boolean(g) && typeof g !== "string");
-  await store("sources.json", [...have.filter((h) => picks.some((p) => p.n === h.pick.n && p.subject === h.pick.subject)), ...good]);
+  await store("sources.json", [...still, ...good]);
   for (const { pick: p, ev } of good) console.info(`\n######## ${p.n}. ${p.subject} (${p.half})\n--- SOURCE A ${ev.a.url}\n${ev.a.text}\n--- SOURCE B ${ev.b.url}\n${ev.b.text}`);
   console.info("\n######## nothing to go on");
   todo.forEach((p, i) => typeof got[i] !== "object" || !got[i] ? console.info(`${p.n}. ${p.subject}: ${got[i] || "failed"}`) : 0);
@@ -108,7 +126,8 @@ function wrong(d: Written, s: Source | undefined, finds: Topic["finds"]): string
   if (!s) return ["no sources were read for this number"];
   const out: string[] = [];
   const first = flaw(d, s.ev);
-  if (first) out.push(first);
+  const banned = `${d.prompt} ${d.answer} ${d.wrong1} ${d.wrong2} ${d.wrong3} ${d.reveal}`;
+  if (first) out.push(first === "not for a light game" ? `${first}: "${(banned.match(SKIP) || banned.match(POLITICS))?.[0]}"` : first);
   if (!Object.keys(SHAPES).includes(d.format)) out.push("no such shape");
   if (d.prompt.length > 170) out.push(`question is ${d.prompt.length} characters, 170 is the most`);
   if (d.reveal.length > 220) out.push(`reveal is ${d.reveal.length} characters, 220 is the most`);
@@ -145,23 +164,36 @@ async function passed(show: boolean): Promise<Banked[]> {
   return out;
 }
 
-const tally = (xs: string[]) => Object.entries(xs.reduce<Record<string, number>>((a, x) => ({ ...a, [x]: (a[x] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ");
+const count = (xs: string[]) => xs.reduce<Record<string, number>>((a, x) => ({ ...a, [x]: (a[x] || 0) + 1 }), {});
+const tally = (xs: string[]) => Object.entries(count(xs)).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ");
 
 async function check(show = true): Promise<Banked[]> {
   const ok = await passed(show);
   const longest = ok.filter((b) => b.q.opts.every((o, i) => i === b.q.answer || o.t.length < b.q.opts[b.q.answer].t.length)).length;
   console.info(`\n${ok.length} pass. ${tally(ok.map((b) => b.half))}\nshapes: ${tally(ok.map((b) => b.q.f as Format))}\nareas: ${tally(ok.map((b) => b.area))}\nstages: ${tally(ok.map((b) => b.stage))}\nfirst sources: ${tally(ok.map((b) => b.hosts[0]))}\nthe right option is the longest in ${longest} of ${ok.length} (chance would be about a quarter)`);
+  const over = (what: string, xs: string[], most: number) => {
+    for (const [k, n] of Object.entries(count(xs))) if (n > most) console.info(`too many: ${n} ${what} ${k}, ${most} is the most`);
+  };
+  over("with the shape", ok.map((b) => b.q.f as string), MOST.shape);
+  over("starting from", ok.map((b) => b.hosts[0]), MOST.source);
+  over("about", ok.map((b) => b.area), MOST.area);
+  const picks = (await load<Source[]>("sources.json")).map((s) => s.pick);
+  const online = ok.filter((b) => b.half === "online");
+  const recent = online.filter((b) => (picks.find((p) => p.subject === b.subject)?.year || 0) >= Number(today.slice(0, 4)) - 1).length;
+  console.info(`${recent} of ${online.length} internet questions are about the last two years${recent < online.length * RECENT ? `: too few, at least ${Math.ceil(online.length * RECENT)} should be` : ""}`);
+  console.info(`${ok.filter((b) => b.q.img).length} of ${ok.length} have a picture`);
   return ok;
 }
 
 async function blind() {
-  for (const [i, b] of (await passed(false)).entries()) console.info(`\n${i + 1}. ${b.q.clue || b.q.prompt}\n${b.q.opts.map((o, k) => `   ${"ABCD"[k]}. ${o.t}`).join("\n")}`);
+  for (const [i, b] of shuffle(rng(`weekly:blind:${today}`), await passed(false)).entries()) console.info(`\n${i + 1}. ${b.q.clue || b.q.prompt}\n${b.q.opts.map((o, k) => `   ${"ABCD"[k]}. ${o.t}`).join("\n")}`);
 }
 
 async function save() {
   const ok = await check();
+  const name = process.argv[3]?.replace(/[^a-z0-9-]/g, "");
   if (process.argv.includes("--bank")) await saveBank([...(await loadBank()), ...ok], today);
-  else await writeFile(new URL("../data/engine/week.json", import.meta.url), JSON.stringify(ok, null, 1));
+  else await writeFile(new URL(name ? `week-${name}.json` : "week.json", KEPT), JSON.stringify(ok, null, 1));
   console.info(`saved ${ok.length}`);
 }
 

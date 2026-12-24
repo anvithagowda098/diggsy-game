@@ -73,7 +73,8 @@ export function sameStory(first: string, second: string, subject: string, url = 
 /** The part of a long article that's about the subject: its opening plus the paragraphs that name it. */
 export function passage(text: string, subject: string, max = 2300): string {
   const want = new Set(wordsOf(subject));
-  const parts = text.split(/\n+/).filter(Boolean);
+  // A page that is one huge paragraph would never fit whole, so long ones are cut at sentences.
+  const parts = text.split(/\n+/).filter(Boolean).flatMap((p, i) => (i && p.length > max * 0.4 ? p.match(new RegExp(`[^]{1,${Math.round(max * 0.3)}}(?:(?<=[.!?]["”’)]?)\\s|$)`, "g")) || [p] : [p]));
   if (!parts.length) return "";
   // The opening says what it is, so it always goes in. A long one is split at a sentence, and
   // its second half has to earn its place like any other paragraph.

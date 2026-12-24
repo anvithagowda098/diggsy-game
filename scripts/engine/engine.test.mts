@@ -281,10 +281,14 @@ test("the closing rabbit hole is strange, has a picture and never repeats", () =
 test("a passage opens the way the article does, word for word", () => {
   const lede = "Celebrity Number Six was the nickname of a face printed on a curtain that nobody could name. ".repeat(14).trim();
   const text = [lede, "Nothing to do with it at all, this one.", "Celebrity Number Six was found after years of searching.", "x ".repeat(900)].join("\n");
-  const p = passage(text, "Celebrity Number Six");
+  const p = passage(text, "Celebrity Number Six", 1700);
   assert.ok(p.startsWith("Celebrity Number Six was the nickname of a face printed on a curtain"));
   assert.ok(p.includes("found after years of searching"));
   assert.ok(p.length <= 1900);
   assert.ok(p.split("\n").every((line) => text.includes(line)));
   assert.equal(passage("", "anything"), "");
+  // One huge paragraph is cut at its sentences, and the ones about the subject make it in.
+  const wall = `${"The weather was mild and the shops were open that day. ".repeat(40)}The spite house was five feet wide. ${"Nobody minded the rain much either. ".repeat(40)}`;
+  const q = passage(`A short start about streets.\n${wall}`, "spite house", 1700);
+  assert.ok(q.includes("The spite house was five feet wide.") && q.length <= 1900 && q.split("\n").every((line) => wall.includes(line) || line.startsWith("A short start")));
 });
