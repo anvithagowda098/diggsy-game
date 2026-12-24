@@ -10,7 +10,6 @@
 //   npm run dig -- --force             rebuild a Dig that already exists
 //   npm run dig -- --dry               print the Dig, write nothing
 //   npm run dig -- --pools-only        refresh the feed, questions and pools; leave the Dig alone
-//   npm run dig -- --engine-only       find, write and check questions for the reserve, nothing else
 //   npm run dig -- --fresh-memes       refetch the meme pool even if it is under a week old
 //
 //   public/feed/<id>.json    the Scroll feed (scripts/feed.mts)
@@ -28,7 +27,7 @@ import { buildFeed, type FeedData } from "./feed.mts";
 import { buildCulture } from "./culture.mts";
 import { addQuestions, buildQuestions } from "./quiz.mts";
 import { buildDig, daysToBuild } from "./dig.mts";
-import { closeEngine, lowOn, openEngine, questionsFor, restock } from "./engine/index.mts";
+import { closeEngine, openEngine, questionsFor } from "./engine/index.mts";
 import { LOCAL, POP, SKIP, okay } from "../src/filters.ts";
 import { UA, addDays, attempt, between, cap, chunks, decode, firstSentences, fromPage, get, istToday, noEmoji, NOT_LATIN, pick, query, request, rng, shortTitle, shuffle, sleep, viewsParams, wikiDetails, wikiLink, type Rand, type Wiki } from "./lib.mts";
 
@@ -458,14 +457,8 @@ async function main() {
   const engine = await openEngine(date, digs.filter((d) => !days.includes(d.date)));
   // The job runs twice a day so that a late or failed run doesn't matter. If the other one has
   // already done today's work, there's nothing to do.
-  if (flag("if-needed") && !days.length && !lowOn(engine)) {
-    console.info("The next Digs are ready and the reserve is full. Nothing to do.");
-    return;
-  }
-
-  if (flag("engine-only")) {
-    await restock(engine);
-    await closeEngine(engine);
+  if (flag("if-needed") && !days.length) {
+    console.info("The next Digs are ready. Nothing to do.");
     return;
   }
 
@@ -476,8 +469,6 @@ async function main() {
   const data = await buildFeed(date, rng(`diggsy:feed:${date}`), !flag("dry"));
   console.info("Building the culture half");
   const culture = await buildCulture(date, rng(`diggsy:culture:${date}`), !flag("dry"));
-  // The engine writes first, so it gets first use of the AI's daily share.
-  await attempt("The content engine", () => restock(engine));
   console.info("Building questions");
   const qs = await buildQuestions(date, rng(`diggsy:qs:${date}`), data, !flag("dry"));
 

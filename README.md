@@ -74,17 +74,20 @@ Wikidata answers are cached in `data/wikidata.json` for a week; a query that tim
 
 ### The content engine (`scripts/engine/`)
 
-Writes the Daily Dig by itself, and nobody has to review it. Anything doubtful is dropped.
+Keeps the Daily Dig in good questions without anybody having to review them. A cloud Claude task runs every morning, follows [`scripts/engine/WEEKLY.md`](scripts/engine/WEEKLY.md) and stops at once if there are enough. (Free AI models were tried first. Their questions weren't good enough.)
 
-1. **Discovery** (`find.mts`, `sources.mts`): 77 open feeds, Lemmy, Google Trends, Bluesky and, with a key, YouTube searches for kinds of video in 8 countries. There is no list of topics. The same story in several places counts as one subject.
-2. **Cultural intelligence** (`judge.mts`, `memory.mts`): an AI names each subject and scores how surprising it is. Code decides whether it is new, rising, established or timeless, from dates and from how many places mention it. `data/engine/memory.json` remembers what was asked; a used subject stays away for 180 days.
+1. **Discovery** (`find.mts`, `sources.mts`): 77 open feeds, Lemmy, Google Trends and Bluesky. There is no list of topics. The same story in several places counts as one subject, and `judge.mts` counts places and dates to get hundreds of finds down to a list worth reading. Claude also searches the web itself.
+2. **Memory** (`memory.mts`): `data/engine/memory.json` remembers what was asked; a used subject stays away for 180 days.
 3. **Proof** (`evidence.mts`): every question needs two separate sites telling the same story. Social posts can start a question but never settle one. Pages are only read where `robots.txt` allows it.
-4. **Writing** (`write.mts`): one AI writes from the two sources, another answers it blind. Both have to quote the sources word for word, and code checks the quotes.
-5. **Choosing** (`bank.mts`): checked questions wait in `data/engine/bank.json`. Each day takes five, keeping the balance over the last seven Digs and mixing areas, shapes and sources. What the reserve doesn't need goes to Scroll and Endless.
+4. **Writing** (`voice.mts`, `write.mts`): Claude writes from the two sources and quotes both word for word. Code checks the quotes, the lengths, the wording and the mix.
+5. **The inbox** (`data/engine/new/`): the task adds one file and touches nothing else. The next daily build checks each question again, takes the good ones into the reserve and removes the file.
+6. **Choosing** (`bank.mts`): questions wait in `data/engine/bank.json`, up to 80 of them. Each day takes five, trends first, keeping the balance over the last seven Digs and mixing areas, shapes and sources. Two days later they join Scroll and Endless.
 
-Digs are built a day or two early and appear at 8 pm IST by the visitor's clock, so a late or failed run doesn't matter. With no AI at all, Digs come from the reserve, then from the week's trends.
+`node scripts/weekly.mts stock` says how many are left. When it's under five days' worth, the daily build's last job fails on purpose, so GitHub sends an email.
 
-`ai.mts` keeps a ledger of every AI request and stops at 80 requests and 150,000 tokens per model in any 24 hours, below Groq's free limits of 100 and 200,000. `npm test` checks this and the other promises above.
+Digs are built a day or two early and appear at 8 pm IST by the visitor's clock, so a late or failed run doesn't matter. If the reserve ever runs dry, Digs come from the week's trends.
+
+`ai.mts` is only used to reword myths for "Myth or fact". It keeps a ledger of every AI request and stops at 80 requests and 150,000 tokens per model in any 24 hours, below Groq's free limits of 100 and 200,000. `npm test` checks this and the other promises above.
 
 ### This week online (`scripts/trends.mts`)
 
@@ -163,8 +166,7 @@ Optional settings, under **Settings → Secrets and variables → Actions**:
 | Name | Kind | What it does |
 |---|---|---|
 | `DIGGSY_CONTACT` | variable | The site URL or an email for the User-Agent. Wikimedia asks every client for a contact. |
-| `GROQ_API_KEY` | secret | Free tier. Judges, writes and checks the Daily's questions. Without it no new ones are written. |
-| `YOUTUBE_API_KEY` | secret | Optional and free. Lets the engine search public YouTube videos. It isn't tied to anyone's account or history. |
+| `GROQ_API_KEY` | secret | Optional, free tier. Rewords myths for "Myth or fact". Without it there are just none of those. |
 | `GOATCOUNTER_URL` | variable | Where visits are counted. Defaults to `https://diggsy.goatcounter.com/count`. |
 | `SITE_URL`, `BASE_PATH` | variables | The home address. Defaults to `https://diggsy.pages.dev`; change both for a custom domain, for example `https://diggsy.app` and `/`. |
 

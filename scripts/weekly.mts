@@ -1,19 +1,19 @@
-// The tools behind a week of questions written by Claude. The steps are in scripts/engine/WEEKLY.md.
+// The tools behind the questions Claude writes. The steps are in scripts/engine/WEEKLY.md.
 // This only finds, fetches and checks: no AI is called and no key is needed. Working files go in
 // .work, which stays out of git, because they hold other people's text.
 //
+//   node scripts/weekly.mts stock    how many questions are left, and how many to write now
 //   node scripts/weekly.mts leads    what people are into right now, minus what was already asked
 //   node scripts/weekly.mts read     both sources for each subject in .work/picks.json
 //   node scripts/weekly.mts check    what's wrong with the questions in .work/drafts.json
 //   node scripts/weekly.mts blind    the ones that pass, shuffled, without the answers
-//   node scripts/weekly.mts save     the ones that pass, into data/engine/week.json
-//   node scripts/weekly.mts save test-1    the same, into data/engine/week-test-1.json
-//   node scripts/weekly.mts save --bank    the same, into the reserve the Daily draws from
+//   node scripts/weekly.mts save     the ones that pass, into data/engine/new/, for the next daily build
+//   node scripts/weekly.mts save test-1    a test: into data/engine/week-test-1.json, which nothing uses
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { POLITICS, SKIP } from "../src/filters.ts";
 import type { Format } from "../src/types.ts";
-import { loadBank, saveBank } from "./engine/bank.mts";
+import { INBOX, loadBank, sound, stock, takeIn, waiting, wanted } from "./engine/bank.mts";
 import { evidence, isTalk, ownerOf, passage, sells, shows, type Evidence, type Proof } from "./engine/evidence.mts";
 import { findAll, group, type Find, type Topic } from "./engine/find.mts";
 import { AREAS, shortlist, type Area, type Half, type Judged, type Stage } from "./engine/judge.mts";
@@ -42,17 +42,36 @@ type Source = { pick: Pick; ev: Evidence };
 type Written = Draft & { n: number; quote2: string; fun: number };
 
 const PASSAGE = 3600;
-/** At most this many of one shape, from one first source, or in one area; and how much of the internet half must be recent. */
-const MOST = { shape: 10, source: 3, area: 5 };
+/** At most this many of one shape, from one first source, or in one area, for a set of n; and how much of the internet half must be recent. */
+const most = (n: number) => ({ shape: Math.max(3, Math.ceil(n * 0.28)), source: Math.max(2, Math.round(n / 12)), area: Math.max(3, Math.round(n / 7)) });
 const RECENT = 0.7;
 const KINDS: Stage[] = ["breaking", "rising", "established", "niche", "evergreen"];
 
 /** Everything asked before or waiting to be asked. */
 async function known(): Promise<{ subject: string; urls: string[] }[]> {
   const [bank, memory, files] = await Promise.all([loadBank(), loadMemory(), readdir(KEPT)]);
-  // Weeks written earlier count too, even when they were only a test.
+  // Tests, questions left out, and ones waiting to be taken in count too.
   const weeks = await Promise.all(files.filter((f) => /^week.*\.json$/.test(f)).map(async (f) => JSON.parse(await readFile(new URL(f, KEPT), "utf8")) as Banked[]));
-  return [...bank, ...weeks.flat()].map((b) => ({ subject: b.subject, urls: b.urls })).concat(memory.seen.filter((s) => !mayAsk(s, today, 3).ok).map((s) => ({ subject: s.subject, urls: s.urls })));
+  return [...bank, ...weeks.flat(), ...(await waiting())].map((b) => ({ subject: b.subject, urls: b.urls })).concat(memory.seen.filter((s) => !mayAsk(s, today, 3).ok).map((s) => ({ subject: s.subject, urls: s.urls })));
+}
+
+/** The bank as the next build will see it. */
+async function reserve(): Promise<Banked[]> {
+  const bank = await loadBank();
+  takeIn(bank, await waiting());
+  return bank;
+}
+
+async function left() {
+  const have = stock(await reserve(), today);
+  const need = wanted(have);
+  const days = Math.floor((have.online + have.world) / 5);
+  console.info(`${have.online} internet culture and ${have.world} wider world questions left, about ${days} days.`);
+  console.info(need.online + need.world ? `WRITE ${need.online + need.world}: ${need.online} about internet culture, ${need.world} about the wider odd world.` : "ENOUGH: nothing to write today.");
+  if (process.argv.includes("--alarm") && days < 5) {
+    console.error("Fewer than five days of questions left: the daily Claude task may have stopped. See https://claude.ai/code/routines");
+    process.exit(1);
+  }
 }
 
 async function leads() {
@@ -174,9 +193,10 @@ async function check(show = true): Promise<Banked[]> {
   const over = (what: string, xs: string[], most: number) => {
     for (const [k, n] of Object.entries(count(xs))) if (n > most) console.info(`too many: ${n} ${what} ${k}, ${most} is the most`);
   };
-  over("with the shape", ok.map((b) => b.q.f as string), MOST.shape);
-  over("starting from", ok.map((b) => b.hosts[0]), MOST.source);
-  over("about", ok.map((b) => b.area), MOST.area);
+  const at = most(ok.length);
+  over("with the shape", ok.map((b) => b.q.f as string), at.shape);
+  over("starting from", ok.map((b) => b.hosts[0]), at.source);
+  over("about", ok.map((b) => b.area), at.area);
   const picks = (await load<Source[]>("sources.json")).map((s) => s.pick);
   const online = ok.filter((b) => b.half === "online");
   const recent = online.filter((b) => (picks.find((p) => p.subject === b.subject)?.year || 0) >= Number(today.slice(0, 4)) - 1).length;
@@ -190,16 +210,17 @@ async function blind() {
 }
 
 async function save() {
-  const ok = await check();
+  const ok = (await check()).filter((b) => sound(b) || console.info(`${b.subject}: the build wouldn't take this one`));
   const name = process.argv[3]?.replace(/[^a-z0-9-]/g, "");
-  if (process.argv.includes("--bank")) await saveBank([...(await loadBank()), ...ok], today);
-  else await writeFile(new URL(name ? `week-${name}.json` : "week.json", KEPT), JSON.stringify(ok, null, 1));
-  console.info(`saved ${ok.length}`);
+  await mkdir(INBOX, { recursive: true });
+  const file = name ? new URL(`week-${name}.json`, KEPT) : new URL(`${today}.json`, INBOX);
+  await writeFile(file, JSON.stringify(ok, null, 1));
+  console.info(`saved ${ok.length} to ${file.pathname.split("/").slice(-4).join("/")}`);
 }
 
-const step = { leads, read, check, blind, save }[process.argv[2] as "leads"];
+const step = { stock: left, leads, read, check, blind, save }[process.argv[2] as "leads"];
 if (!step) {
-  console.error("say which step: leads, read, check, blind or save");
+  console.error("say which step: stock, leads, read, check, blind or save");
   process.exit(1);
 }
 await step();

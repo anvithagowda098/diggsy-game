@@ -1,0 +1,327 @@
+[
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "wololo",
+   "prompt": "In an old strategy game, priests win over enemy soldiers by chanting 'wololo'. Fans have hunted for its meaning for years. Where did the sound come from?",
+   "opts": [
+    {
+     "t": "A prayer heard in a Greek monastery"
+    },
+    {
+     "t": "Funny noises in an old family recording"
+    },
+    {
+     "t": "A cooking show played backwards"
+    },
+    {
+     "t": "The sound designer's cat asking for food"
+    }
+   ],
+   "answer": 1,
+   "why": "One fan went through a Latin dictionary and got 'I want from him'. In fact the noises were just changed a bit on a computer and stuck together.",
+   "link": "https://aftermath.site/boss-fight-age-of-empires/",
+   "img": "https://storage.ghost.io/c/30/f5/30f5b1bb-84ee-4c26-b446-fb9a5e512994/content/images/2026/12/bosff.png"
+  },
+  "subject": "wololo",
+  "half": "online",
+  "stage": "established",
+  "area": "games",
+  "hosts": [
+   "aftermath.site",
+   "lifeandtimes.games"
+  ],
+  "urls": [
+   "https://aftermath.site/boss-fight-age-of-empires/",
+   "https://lifeandtimes.games/episodes/files/22"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "egg punk",
+   "prompt": "Punk fans online place bands on a line, with 'chain punk' at one end and 'egg punk' at the other. What makes a band more egg?",
+   "opts": [
+    {
+     "t": "Smashing a guitar at every show"
+    },
+    {
+     "t": "Being goofy and sounding badly recorded"
+    },
+    {
+     "t": "Singing only about food and farms"
+    },
+    {
+     "t": "Never playing the same song twice"
+    }
+   ],
+   "answer": 1,
+   "why": "Chain means the tough, traditional sort. The names began as a joke online, and now egg punk is a real kind of music with its own bands.",
+   "link": "https://en.wikipedia.org/wiki/Egg_punk"
+  },
+  "subject": "egg punk",
+  "half": "online",
+  "stage": "niche",
+  "area": "music",
+  "hosts": [
+   "wikipedia.org",
+   "knowyourmeme.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Egg_punk",
+   "https://knowyourmeme.com/memes/egg-punk-vs-chain-punk"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "the Wikipede",
+   "prompt": "The volunteers behind Wikipedia once voted on whether to have a mascot, and what it should be. What got the most votes?",
+   "opts": [
+    {
+     "t": "A sleepy owl on a pile of books"
+    },
+    {
+     "t": "A snail with a library on its back"
+    },
+    {
+     "t": "A goldfish that forgets everything"
+    },
+    {
+     "t": "A green centipede in round glasses"
+    }
+   ],
+   "answer": 3,
+   "why": "He's called the Wikipede: a shy book lover with several degrees and no job. No mascot was chosen in the end, but in 2026 dozens of artists drew him with two of the others.",
+   "link": "https://en.wikipedia.org/wiki/Wikipedia_mascots"
+  },
+  "subject": "the Wikipede",
+  "half": "online",
+  "stage": "niche",
+  "area": "art",
+  "hosts": [
+   "wikipedia.org",
+   "knowyourmeme.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Wikipedia_mascots",
+   "https://knowyourmeme.com/memes/wikipedia-mascot-trio"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Internet Roadtrip",
+   "prompt": "A student radio station in the US suddenly had 100 times more people listening online. What had brought them all there?",
+   "opts": [
+    {
+     "t": "A song that puts babies to sleep"
+    },
+    {
+     "t": "A car that strangers steer by voting"
+    },
+    {
+     "t": "A wrong link on a homework page"
+    },
+    {
+     "t": "A cat that kept walking on the desk"
+    }
+   ],
+   "answer": 1,
+   "why": "The car rolls through online street photos at about 5 km an hour, playing whatever radio is near. The students let the players pick songs, so the players came to visit.",
+   "link": "https://en.wikipedia.org/wiki/Internet_Roadtrip"
+  },
+  "subject": "Internet Roadtrip",
+  "half": "online",
+  "stage": "established",
+  "area": "games",
+  "hosts": [
+   "wikipedia.org",
+   "laughingsquid.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Internet_Roadtrip",
+   "https://laughingsquid.com/internet-roadtrip-simulator/"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "the 2011 Jupiter Incident",
+   "prompt": "Finish the sentence",
+   "clue": "In late 2026 people passed round fake recordings from a 2011 trip to Jupiter that never happened. On them, famous streamers are chased by _____.",
+   "opts": [
+    {
+     "t": "Their own angry subscribers"
+    },
+    {
+     "t": "A group of alien keys"
+    },
+    {
+     "t": "A cloud that can talk"
+    },
+    {
+     "t": "A giant pair of headphones"
+    }
+   ],
+   "answer": 1,
+   "why": "The voices are real, cut out of the streamers' old videos. One person posted that they remember hearing the news like it was yesterday.",
+   "link": "https://knowyourmeme.com/memes/jupiter-incident-2011"
+  },
+  "subject": "the 2011 Jupiter Incident",
+  "half": "online",
+  "stage": "established",
+  "area": "web",
+  "hosts": [
+   "knowyourmeme.com",
+   "contentrewards.com"
+  ],
+  "urls": [
+   "https://knowyourmeme.com/memes/jupiter-incident-2011",
+   "https://contentrewards.com/articles/2011-jupiter-incident"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the powder of sympathy",
+   "prompt": "A joke plan from 1688: take a wounded dog to sea, and it will suddenly calm down when it's noon in London. What would somebody in London be doing?",
+   "opts": [
+    {
+     "t": "Singing its favourite song to a map"
+    },
+    {
+     "t": "Giving its brother a warm dinner"
+    },
+    {
+     "t": "Brushing a lock of its old hair"
+    },
+    {
+     "t": "Dipping its bandage in healing powder"
+    }
+   ],
+   "answer": 3,
+   "why": "That way the ship would always know the time at home. People really did believe in the powder, and some put their cure on the sword instead of the cut.",
+   "link": "https://publicdomainreview.org/collection/of-the-sympathetick-powder"
+  },
+  "subject": "the powder of sympathy",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "science",
+  "hosts": [
+   "publicdomainreview.org",
+   "royalsociety.org"
+  ],
+  "urls": [
+   "https://publicdomainreview.org/collection/of-the-sympathetick-powder",
+   "https://royalsociety.org/blog/2022/01/powders-of-sympathy"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "dwarf reed snake",
+   "prompt": "Finish the sentence",
+   "clue": "When something scares it, a small, shy snake from Southeast Asia gets away by _____.",
+   "opts": [
+    {
+     "t": "Hopping like a frog"
+    },
+    {
+     "t": "Doing cartwheels"
+    },
+    {
+     "t": "Surfing on a wet leaf"
+    },
+    {
+     "t": "Swinging from its tail"
+    }
+   ],
+   "answer": 1,
+   "why": "It keeps its head almost still while its body goes round, like a ballerina. That makes it about four times as fast as when it slithers.",
+   "link": "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
+   "img": "https://d2rj6cu2ik1biv.cloudfront.net/193c804a-a673-47bd-b09b-11baf4822a17/4ab85c25-23c4-4bd2-8e5a-c22d7d167efc/2abcb7ab-4346-4597-9373-59f3696847d3/thumbnails/169d1593-00c0-41fa-8312-39ce77ae6a0a.jpg?appId=6ab86ca8-b028-4715-93c8-27c92ae62f2a&platform=WEB&w=1200"
+  },
+  "subject": "dwarf reed snake",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "sciencefocus.com",
+   "nhm.ac.uk"
+  ],
+  "urls": [
+   "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
+   "https://www.nhm.ac.uk/discover/news/2023/april/snake-that-cartwheels-away-from-predators-described-first-time.html"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Night of the Radishes",
+   "prompt": "Every 23 December in Oaxaca, Mexico, there are long queues to see sculptures that only last a few hours. What are they carved from?",
+   "opts": [
+    {
+     "t": "Blocks of goat's cheese"
+    },
+    {
+     "t": "Frozen hot chocolate"
+    },
+    {
+     "t": "Old birthday candles"
+    },
+    {
+     "t": "Giant radishes"
+    }
+   ],
+   "answer": 3,
+   "why": "Farmers first carved them to catch the eye of shoppers at the market. Now they're grown specially, and one can weigh up to three kilos.",
+   "link": "https://en.wikipedia.org/wiki/Night_of_the_Radishes",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Rabanos2014_068.JPG/1280px-Rabanos2014_068.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+  },
+  "subject": "Night of the Radishes",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "food",
+  "hosts": [
+   "wikipedia.org",
+   "mentalfloss.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Night_of_the_Radishes",
+   "https://www.mentalfloss.com/geography/wanderlust/oaxacas-night-radishes"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ }
+]

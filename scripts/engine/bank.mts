@@ -1,17 +1,25 @@
 // Layer 3, editorial selection, and the reserve it draws from.
-// data/engine/bank.json holds every checked question that hasn't been in a Daily yet, so a day
-// when the sources are quiet or the AI's share runs out still gets a good Dig.
+// data/engine/bank.json holds every question that hasn't been in a Daily yet, about two weeks of
+// them, so a few days when nothing new gets written still have good Digs. New ones arrive as files
+// in data/engine/new/: whoever writes them only ever adds a file, so it can't clash with the daily
+// build, which takes them in and marks the used ones.
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { okay } from "../../src/filters.ts";
 import type { Dig, Quiz } from "../../src/types.ts";
 import type { Rand } from "../lib.mts";
 import { mayAsk, notice, recall, sameSubject, type Memory } from "./memory.mts";
-import type { Area, Half, Stage } from "./judge.mts";
-import type { Banked } from "./write.mts";
+import { AREAS, type Area, type Half, type Stage } from "./judge.mts";
+import { SHAPES, TAGS, type Banked } from "./write.mts";
 
 const FILE = new URL("../../data/engine/bank.json", import.meta.url);
-/** Kept back for future Dailies; anything beyond goes to Scroll and Endless straight away. */
-export const RESERVE = 24;
+/** Where new questions wait to be taken in. */
+export const INBOX = new URL("../../data/engine/new/", import.meta.url);
+/** What a full reserve holds: sixteen days, half internet culture and half the wider world. */
+export const RESERVE = 80;
+/** New questions are written once this many are missing, and never more than BATCH at a time. */
+const WORTH_IT = 14;
+const BATCH = 36;
 /** How many days a question stays true to its sticker. A trend goes stale; a strange village doesn't. */
 const KEEPS: Record<Stage, number> = { breaking: 9, rising: 12, established: 120, niche: 240, evergreen: 400 };
 /** What a question that is no longer news becomes, rather than being called new. */
@@ -26,6 +34,44 @@ export async function loadBank(): Promise<Banked[]> {
 export async function saveBank(bank: Banked[], today: string) {
   await mkdir(new URL("./", FILE), { recursive: true });
   await writeFile(FILE, JSON.stringify(bank.filter((b) => days(b.made, today) <= 400), null, 1));
+}
+
+const text = (s: unknown, min: number, max: number): s is string => typeof s === "string" && s.length >= min && s.length <= max;
+const page = (s: unknown) => typeof s === "string" && /^https:\/\/[^\s"<>]+$/.test(s);
+/** Is this a whole, harmless question? Nobody looks at them on the way in, so anything odd stays out. */
+export function sound(b: Banked): boolean {
+  const q = b?.q;
+  return Boolean(
+    q && text(b.subject, 2, 80) && ["online", "world"].includes(b.half) && b.stage in KEEPS && (AREAS as readonly string[]).includes(b.area) &&
+      /^\d{4}-\d\d-\d\d$/.test(b.made) && b.score >= 0 && b.score <= 40 && !b.used && !b.for &&
+      Array.isArray(b.hosts) && b.hosts.length >= 2 && Array.isArray(b.urls) && b.urls.length >= 2 && b.urls.every(page) &&
+      q.f in SHAPES && q.g === (b.half === "online" ? "trending" : "world") && q.tag === TAGS[b.stage] &&
+      text(q.prompt, 15, 190) && (q.f === "finish" ? text(q.clue, 20, 190) && q.clue.includes("___") : !q.clue) && text(q.why, 30, 330) &&
+      Array.isArray(q.opts) && q.opts.length === 4 && q.opts.every((o) => text(o.t, 2, 95)) && new Set(q.opts.map((o) => o.t.toLowerCase())).size === 4 &&
+      Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4 && page(q.link) && (q.img === undefined || page(q.img)) &&
+      okay(`${q.prompt} ${q.clue || ""} ${q.opts.map((o) => o.t).join(" ")} ${q.why}`),
+  );
+}
+
+const arrivals = async () => (await readdir(INBOX).catch(() => [])).filter((f) => f.endsWith(".json")).sort();
+/** Everything waiting in the inbox. A file that can't be read is skipped, never a reason to stop. */
+export async function waiting(): Promise<Banked[]> {
+  const files = await Promise.all((await arrivals()).map(async (f) => JSON.parse(await readFile(new URL(f, INBOX), "utf8").catch(() => "[]")) as Banked[]).map((p) => p.catch(() => [])));
+  return files.flatMap((x) => (Array.isArray(x) ? x : []));
+}
+/** Takes the new questions into the bank, leaving out broken ones and subjects it already has. */
+export function takeIn(bank: Banked[], news: Banked[]): number {
+  const before = bank.length;
+  for (const b of news) if (sound(b) && !bank.some((x) => sameSubject(x, b))) bank.push(b);
+  return bank.length - before;
+}
+export async function absorb(bank: Banked[]) {
+  const news = await waiting();
+  if (news.length) console.info(`Took in ${takeIn(bank, news)} of ${news.length} new questions`);
+}
+/** Once the bank is saved, the files it came from can go. */
+export async function clearInbox() {
+  for (const f of await arrivals()) await rm(new URL(f, INBOX));
 }
 
 export const fresh = (b: Banked, on: string) => days(b.made, on) <= KEEPS[b.stage];
@@ -62,8 +108,8 @@ export function choose(bank: Banked[], memory: Memory, digs: Dig[], on: string, 
   };
   const open = bank.filter((b) => !b.used && b.for !== "scroll" && fresh(b, on) && !asked(b));
   const value = (b: Banked) => {
-    const age = days(b.made, on);
-    let s = b.score + (b.stage === "breaking" || b.stage === "rising" ? 6 - age * 0.5 : 0);
+    // Trends go first: in under two weeks they're no good for a Daily.
+    let s = b.score + (b.stage === "breaking" || b.stage === "rising" ? 8 : 0);
     if (out.some((x) => x.area === b.area)) s -= 9;
     if (out.some((x) => x.q.f === b.q.f)) s -= 5;
     if (out.some((x) => x.hosts[0] === b.hosts[0])) s -= 8;
@@ -101,12 +147,18 @@ export function stock(bank: Banked[], on: string): Record<Half, number> {
   return { online: ready.filter((b) => b.half === "online").length, world: ready.filter((b) => b.half === "world").length };
 }
 
-/** Beyond the reserve, the rest go to Scroll and Endless. Once there they never come back as a Daily. */
+/** How many to write now to fill the reserve, per half. None while only a few are missing: small batches cost nearly as much as big ones. */
+export function wanted(have: Record<Half, number>): Record<Half, number> {
+  const need = { online: Math.max(0, RESERVE / 2 - have.online), world: Math.max(0, RESERVE / 2 - have.world) };
+  const all = need.online + need.world;
+  if (all < WORTH_IT) return { online: 0, world: 0 };
+  const share = Math.min(1, BATCH / all);
+  return { online: Math.round(need.online * share), world: Math.round(need.world * share) };
+}
+
+/** A trend that was never asked while it was news goes to Scroll and Endless, as internet lore. */
 export function release(bank: Banked[], on: string) {
-  for (const half of ["online", "world"] as const) {
-    const ready = bank.filter((b) => !b.used && !b.for && b.half === half && fresh(b, on)).sort((a, b) => b.score - a.score);
-    for (const b of ready.slice(RESERVE / 2)) b.for = "scroll";
-  }
+  for (const b of bank) if (!b.used && !b.for && !fresh(b, on)) b.for = "scroll";
 }
 
 /** What Scroll and Endless may ask: released questions, and Dailies that are over. */

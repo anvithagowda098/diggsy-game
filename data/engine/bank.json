@@ -157,8 +157,7 @@
    "https://en.wikipedia.org/wiki/Corporate_Memphis"
   ],
   "made": "2026-12-23",
-  "score": 22,
-  "for": "scroll"
+  "score": 22
  },
  {
   "q": {
@@ -479,8 +478,7 @@
    "https://www.dazeddigital.com/music/article/71556/1/what-is-laptop-twee-music-new-genre-ear-bassvictim-worldpeace-dmt-gen-z-optimism"
   ],
   "made": "2026-12-23",
-  "score": 21,
-  "for": "scroll"
+  "score": 21
  },
  {
   "q": {
@@ -1207,166 +1205,1587 @@
  },
  {
   "q": {
-   "f": "reason",
-   "g": "world",
-   "tag": "Rabbit hole",
-   "about": "17 camels puzzle",
-   "prompt": "Why do the brothers call a stranger to solve the 17‑camel inheritance puzzle?",
-   "opts": [
-    {
-     "t": "He draws a new map"
-    },
-    {
-     "t": "He adds his own camel"
-    },
-    {
-     "t": "He splits the camels in half"
-    },
-    {
-     "t": "He trades for extra goats"
-    }
-   ],
-   "answer": 1,
-   "why": "A wise friend lends his camel, making 18, which divides cleanly, leaving his camel to take back.",
-   "link": "https://www.futilitycloset.com/2026/12/21/17-camels/",
-   "img": "https://www.futilitycloset.com/wp-content/uploads/2026/12/2026-12-21-17-camels-1.jpg"
-  },
-  "subject": "17 camels puzzle",
-  "half": "world",
-  "stage": "evergreen",
-  "area": "science",
-  "hosts": [
-   "futilitycloset.com",
-   "wikipedia.org"
-  ],
-  "urls": [
-   "https://www.futilitycloset.com/2026/12/21/17-camels/"
-  ],
-  "made": "2026-12-23",
-  "score": 26
- },
- {
-  "q": {
-   "f": "reason",
+   "f": "scene",
    "g": "trending",
    "tag": "Niche corner",
-   "about": "Smartest Country",
-   "prompt": "Why are strangers teaming up online to answer five questions and then brag about their country's score?",
+   "about": "Doom on a pregnancy test",
+   "prompt": "Someone got the old game Doom to run on a home fertility tester. There's a fire button on the screen, but a better way to shoot. What is it?",
    "opts": [
     {
-     "t": "They vote for favorite travel spots"
+     "t": "Breathing on the little sensor"
     },
     {
-     "t": "They rank countries by quiz accuracy"
+     "t": "Pushing a test strip into the slot"
     },
     {
-     "t": "They trade secret recipes worldwide"
+     "t": "Snapping the battery lid shut"
     },
     {
-     "t": "They stream live music battles"
+     "t": "Shaking it like an old thermometer"
     }
    ],
    "answer": 1,
-   "why": "The game matches random players for a five‑question quiz and tallies each country's share of correct answers on a global leaderboard.",
-   "link": "https://www.dexerto.com/entertainment/viral-trivia-game-pits-strangers-against-each-other-to-crown-the-worlds-smartest-country-3438226/",
-   "img": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/12/19/Flag-collage.jpg?width=1080&quality=75&format=auto"
+   "why": "It's the same slot that reads the real tests. When nobody is playing, the thing still works as a normal tester.",
+   "link": "https://hackaday.com/2026/12/23/the-pregnancy-test-actually-is-positive-for-doom-this-time/",
+   "img": "https://hackaday.com/wp-content/uploads/2026/12/pregnancy-test-DOOM-e1798056249589.jpg"
   },
-  "subject": "Smartest Country",
+  "subject": "Doom on a pregnancy test",
   "half": "online",
   "stage": "niche",
-  "area": "games",
+  "area": "hobbies",
   "hosts": [
-   "dexerto.com",
-   "smartestcountry.org"
+   "hackaday.com",
+   "circuitdigest.com"
   ],
   "urls": [
-   "https://www.dexerto.com/entertainment/viral-trivia-game-pits-strangers-against-each-other-to-crown-the-worlds-smartest-country-3438226/"
+   "https://hackaday.com/2026/12/23/the-pregnancy-test-actually-is-positive-for-doom-this-time/",
+   "https://circuitdigest.com/news/doom-runs-on-a-stock-clearblue-pregnancy-test-with-48-kb-ram-and-zero-hardware-mods"
   ],
-  "made": "2026-12-23",
-  "score": 22,
-  "for": "scroll"
+  "made": "2026-12-24",
+  "score": 29
  },
  {
   "q": {
-   "f": "backstory",
+   "f": "scene",
    "g": "trending",
-   "tag": "Rabbit hole",
-   "about": "Google AI Search in Schools",
-   "prompt": "How did schools get the power to disable AI features in Google Search?",
+   "tag": "Blowing up",
+   "about": "huss huss huss",
+   "prompt": "A blocky game character says everyone in his town goes out partying except him. He keeps puffing 'huss, huss, huss'. What is he busy doing?",
    "opts": [
     {
-     "t": "Google voluntarily removed AI for all users"
+     "t": "Practising with his basketball"
     },
     {
-     "t": "Teachers voted to ban AI in classrooms"
+     "t": "Blowing up balloons for the party"
     },
     {
-     "t": "FTC settlement forced Google to offer AI‑free search"
+     "t": "Digging a tunnel out of town"
     },
     {
-     "t": "Students hacked the search engine themselves"
+     "t": "Carrying everybody's shopping home"
     }
    ],
-   "answer": 2,
-   "why": "After an FTC settlement, Google must let schools choose a search version without AI features.",
-   "link": "https://feed.tedium.co/link/15204/17574624/google-search-ftc-public-reaction",
-   "img": "https://proxy.tedium.co/nmmv_3fnZVwW05OIfh0jV9FciTI=/uploads/cbe77399ad3d3925-438ae980-mitchell-luo-uzqq8oi7pxk-unsplash-header.gif"
+   "answer": 0,
+   "why": "The 'huss' is the sound of his breath. People now say it when they're working hard at something, half joking and half serious.",
+   "link": "https://mashable.com/life/huss-huss-huss-meaning-roblox-meme-explained"
   },
-  "subject": "Google AI Search in Schools",
+  "subject": "huss huss huss",
   "half": "online",
-  "stage": "evergreen",
-  "area": "science",
+  "stage": "rising",
+  "area": "language",
   "hosts": [
-   "tedium.co",
-   "eff.org"
+   "mashable.com",
+   "knowyourmeme.com"
   ],
   "urls": [
-   "https://feed.tedium.co/link/15204/17574624/google-search-ftc-public-reaction"
+   "https://mashable.com/life/huss-huss-huss-meaning-roblox-meme-explained",
+   "https://knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me"
   ],
-  "made": "2026-12-23",
-  "score": 21,
-  "for": "scroll"
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "meat proxy",
+   "prompt": "At work, somebody sighs and calls a colleague a 'meat proxy'. What has the colleague just done?",
+   "opts": [
+    {
+     "t": "Gone to a meeting in the boss's place"
+    },
+    {
+     "t": "Pasted a chatbot's answer without reading it"
+    },
+    {
+     "t": "Kept a seat for someone who never came"
+    },
+    {
+     "t": "Eaten lunch over a shared keyboard"
+    }
+   ],
+   "answer": 1,
+   "why": "The developer who made the name popular admits he has done it too. He just got tired of being sent these, since he can talk to the chatbot himself.",
+   "link": "https://mashable.com/life/internet-slang-defined-2026"
+  },
+  "subject": "meat proxy",
+  "half": "online",
+  "stage": "niche",
+  "area": "language",
+  "hosts": [
+   "mashable.com",
+   "futurism.com"
+  ],
+  "urls": [
+   "https://mashable.com/life/internet-slang-defined-2026",
+   "https://futurism.com/artificial-intelligence/coworkers-becoming-meat-proxies-ai"
+  ],
+  "made": "2026-12-24",
+  "score": 24
  },
  {
   "q": {
    "f": "scene",
    "g": "trending",
    "tag": "Internet famous",
-   "about": "Charli XCX",
-   "prompt": "Your friend is picking a stage name and says, \"I’m just using my old chat handle, why not?\" What weird habit are they copying?",
+   "about": "aura battles",
+   "prompt": "Two teenagers stand face to face at a contest in Mexico City. One pretends to catch the other with a rope, and wins. How was that decided?",
    "opts": [
     {
-     "t": "Her MSN Messenger screen name"
+     "t": "By how loudly the crowd reacted"
     },
     {
-     "t": "A random dictionary word"
+     "t": "By who blinked or laughed first"
     },
     {
-     "t": "A childhood nickname"
+     "t": "By a referee with score cards"
     },
     {
-     "t": "A favorite comic character"
+     "t": "By a vote on everyone's phones"
     }
    ],
    "answer": 0,
-   "why": "Charli XCX literally lifted her stage name from the MSN Messenger display name she used as a teen.",
-   "link": "https://en.wikipedia.org/wiki/Charli_XCX",
-   "img": "https://imgix.bustle.com/uploads/getty/2026/12/17/6f8a2d30/new-york-ny-december.jpg?w=1200&fit=max"
+   "why": "They're called aura battles, and there's no touching or arguing. The boy with the rope won some money and 'infinite aura'. At another one, someone smashed an egg on his own head.",
+   "link": "https://www.dexerto.com/entertainment/teens-compete-for-prize-money-and-infinite-aura-in-bizarre-new-street-battles-3401165/"
   },
-  "subject": "Charli XCX",
+  "subject": "aura battles",
   "half": "online",
   "stage": "established",
-  "area": "fashion",
+  "area": "habits",
+  "hosts": [
+   "dexerto.com",
+   "fastcompany.com"
+  ],
+  "urls": [
+   "https://www.dexerto.com/entertainment/teens-compete-for-prize-money-and-infinite-aura-in-bizarre-new-street-battles-3401165/",
+   "https://www.fastcompany.com/91595081/aura-farming-battles-mexico-brazil-latin-america"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "footsteps into electricity captions",
+   "prompt": "Dance clips, cooking clips and game clips all had the same long caption, about floors in Japan that turn footsteps into electricity. What was it doing there?",
+   "opts": [
+    {
+     "t": "Honouring the man who built the floors"
+    },
+    {
+     "t": "Hiding an advert for running shoes"
+    },
+    {
+     "t": "Settling a bet between two dancers"
+    },
+    {
+     "t": "Tricking the app into spreading the clip"
+    }
+   ],
+   "answer": 3,
+   "why": "The floors are real, but each step makes very little power. The joke that followed was clips of people walking, called 'People in Japan when their phone dies'.",
+   "link": "https://knowyourmeme.com/memes/japan-is-turning-footsteps-into-electricity-copypasta"
+  },
+  "subject": "footsteps into electricity captions",
+  "half": "online",
+  "stage": "established",
+  "area": "web",
+  "hosts": [
+   "knowyourmeme.com",
+   "meme.com"
+  ],
+  "urls": [
+   "https://knowyourmeme.com/memes/japan-is-turning-footsteps-into-electricity-copypasta",
+   "https://meme.com/memes/japan-is-turning-footsteps-into-electricity-copypasta"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Group 7",
+   "prompt": "Strangers online started calling themselves the elite, because they were in 'Group 7' and other people weren't. What had put them in it?",
+   "opts": [
+    {
+     "t": "Passing a very hard music quiz"
+    },
+    {
+     "t": "Being shown a singer's seventh clip"
+    },
+    {
+     "t": "Having two sevens in their birthday"
+    },
+    {
+     "t": "Joining a chat before it filled up"
+    }
+   ],
+   "answer": 1,
+   "why": "She had posted seven clips in one night to see which one would reach the most people. Then she said Group 7 should all meet in real life.",
+   "link": "https://www.goodmorningamerica.com/living/story/viral-group-7-trend-explained-126714806"
+  },
+  "subject": "Group 7",
+  "half": "online",
+  "stage": "established",
+  "area": "music",
+  "hosts": [
+   "goodmorningamerica.com",
+   "dailydot.com"
+  ],
+  "urls": [
+   "https://www.goodmorningamerica.com/living/story/viral-group-7-trend-explained-126714806",
+   "https://www.dailydot.com/culture/group-7-tiktok-trend/"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Club Penguin iceberg",
+   "prompt": "For almost 12 years, kids in an online world of cartoon penguins crowded onto one iceberg and started drilling. What were they hoping for?",
+   "opts": [
+    {
+     "t": "That the whole thing would tip over"
+    },
+    {
+     "t": "That a frozen dinosaur would fall out"
+    },
+    {
+     "t": "That it would float to a new island"
+    },
+    {
+     "t": "That they would strike oil and get rich"
+    }
+   ],
+   "answer": 0,
+   "why": "It was only a rumour, until the game's last party in 2017. The iceberg finally flipped, and there was a dance floor on the other side.",
+   "link": "https://kotaku.com/after-12-years-famed-club-penguin-iceberg-finally-tips-1791892480"
+  },
+  "subject": "Club Penguin iceberg",
+  "half": "online",
+  "stage": "established",
+  "area": "games",
+  "hosts": [
+   "kotaku.com",
+   "thetab.com"
+  ],
+  "urls": [
+   "https://kotaku.com/after-12-years-famed-club-penguin-iceberg-finally-tips-1791892480",
+   "https://thetab.com/2023/07/05/parties-to-protests-the-maddest-things-youve-forgotten-happened-on-club-penguin"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "Dragon Quest hot plate",
+   "prompt": "Some Japanese players who race through an old Dragon Quest game sit the console on a hot plate first. What is the heat for?",
+   "opts": [
+    {
+     "t": "Making the monsters move more slowly"
+    },
+    {
+     "t": "Stopping the buttons from sticking"
+    },
+    {
+     "t": "Helping a glitch that makes them strong"
+    },
+    {
+     "t": "Drying the cartridge after washing it"
+    }
+   ],
+   "answer": 2,
+   "why": "One of their rivals does the opposite and uses ice packs. A player told worried fans that if the console breaks, he's quick to repair it.",
+   "link": "https://gamerant.com/dragon-quest-speedrunner-hot-plate-level-99-glitch/"
+  },
+  "subject": "Dragon Quest hot plate",
+  "half": "online",
+  "stage": "niche",
+  "area": "games",
+  "hosts": [
+   "gamerant.com",
+   "kotaku.com"
+  ],
+  "urls": [
+   "https://gamerant.com/dragon-quest-speedrunner-hot-plate-level-99-glitch/",
+   "https://kotaku.com/dragon-quest-speedrunners-are-roasting-their-classic-co-1845958614"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "the original Backrooms photo",
+   "prompt": "A photo of an empty yellow room creeped out the internet, and grew into games and a film. What was really going on in that room?",
+   "opts": [
+    {
+     "t": "A school's last day before closing"
+    },
+    {
+     "t": "Work on a race track for toy cars"
+    },
+    {
+     "t": "A test of a new kind of wallpaper"
+    },
+    {
+     "t": "A film crew packing up its set"
+    }
+   ],
+   "answer": 1,
+   "why": "It used to be a furniture shop. The picture sat on a hobby shop's blog from 2003, and online detectives only found it in 2024.",
+   "link": "https://en.wikipedia.org/wiki/The_Backrooms"
+  },
+  "subject": "the original Backrooms photo",
+  "half": "online",
+  "stage": "established",
+  "area": "web",
   "hosts": [
    "wikipedia.org",
+   "80.lv"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/The_Backrooms",
+   "https://80.lv/articles/the-internet-finds-the-original-backrooms-location"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "yejeol shot",
+   "prompt": "Before the first bite, some people lay a small card with a face on it next to the plate and take a picture. Who are they?",
+   "opts": [
+    {
+     "t": "Football fans feeding a lucky player card"
+    },
+    {
+     "t": "K-pop fans eating with their favourite star"
+    },
+    {
+     "t": "Waiters learning who ordered what"
+    },
+    {
+     "t": "Magicians practising a dinner trick"
+    }
+   ],
+   "answer": 1,
+   "why": "The habit is named after the Korean word for etiquette, and some say that means a true fan has to do it. Others bring a doll of the singer instead.",
+   "link": "https://www.koreaherald.com/article/10385881"
+  },
+  "subject": "yejeol shot",
+  "half": "online",
+  "stage": "established",
+  "area": "food",
+  "hosts": [
+   "koreaherald.com",
+   "hanteonews.com"
+  ],
+  "urls": [
+   "https://www.koreaherald.com/article/10385881",
+   "https://hanteonews.com/en/article/35598"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "carrier pigeon internet",
+   "prompt": "In 2001 a Norwegian computer club made an old April Fools joke come true: sending internet data by pigeon. How did the birds carry it?",
+   "opts": [
+    {
+     "t": "On a chip in a tiny backpack"
+    },
+    {
+     "t": "As black and white dots on their wings"
+    },
+    {
+     "t": "On a printout fixed to one leg"
+    },
+    {
+     "t": "As a tune they had been taught"
+    }
+   ],
+   "answer": 2,
+   "why": "The first bird took over an hour instead of ten minutes. It had joined some other pigeons for a fly around the valley, then stopped on the roof to clean its wings.",
+   "link": "https://salon.com/2001/05/10/pigeons_2"
+  },
+  "subject": "carrier pigeon internet",
+  "half": "online",
+  "stage": "niche",
+  "area": "hobbies",
+  "hosts": [
+   "salon.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://salon.com/2001/05/10/pigeons_2",
+   "https://en.wikipedia.org/wiki/IP_over_Avian_Carriers"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "DashCon ball pit",
+   "prompt": "A fan convention in 2014 was falling apart, and a talk was cancelled. What did the organisers offer people to make up for it?",
+   "opts": [
+    {
+     "t": "A free haircut from a volunteer"
+    },
+    {
+     "t": "Lunch with the hotel manager"
+    },
+    {
+     "t": "An extra hour in the ball pit"
+    },
+    {
+     "t": "Their name on next year's poster"
+    }
+   ],
+   "answer": 2,
+   "why": "The ball pit was about the size of a paddling pool. When fans brought the event back, that extra hour became a raffle prize.",
+   "link": "https://en.wikipedia.org/wiki/DashCon"
+  },
+  "subject": "DashCon ball pit",
+  "half": "online",
+  "stage": "niche",
+  "area": "rituals",
+  "hosts": [
+   "wikipedia.org",
+   "dashcontwo.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/DashCon",
+   "https://www.dashcontwo.com/faqs/"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "gg ez",
+   "prompt": "Finish the sentence",
+   "clue": "Winners in one online shooter liked to type 'gg ez', meaning 'that was easy'. So the makers had the game swap it for 'I'm wrestling with _____'",
+   "opts": [
+    {
+     "t": "My little sister for the controller"
+    },
+    {
+     "t": "Some insecurity issues in my life"
+    },
+    {
+     "t": "A crocodile, please send help"
+    },
+    {
+     "t": "The buttons, it was all luck"
+    }
+   ],
+   "answer": 1,
+   "why": "The line went on to thank everyone for playing. The makers wrote a whole set of these, so bad winners ended up looking silly.",
+   "link": "https://www.pcgamer.com/uk/gg-ez-overwatch/"
+  },
+  "subject": "gg ez",
+  "half": "online",
+  "stage": "established",
+  "area": "games",
+  "hosts": [
+   "pcgamer.com",
+   "kotaku.com"
+  ],
+  "urls": [
+   "https://www.pcgamer.com/uk/gg-ez-overwatch/",
+   "https://kotaku.com/new-overwatch-test-update-filters-popular-insult-into-p-1785466538"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Venice bridge brawls",
+   "prompt": "On Sundays in old Venice, shipbuilders and fishermen used to meet on bridges that had no railings. What were they there to do?",
+   "opts": [
+    {
+     "t": "Swap a week's fish for new boats"
+    },
+    {
+     "t": "Race across with a barrel of wine"
+    },
+    {
+     "t": "Punch each other into the canal"
+    },
+    {
+     "t": "Vote on who would lead the city"
+    }
+   ],
+   "answer": 2,
+   "why": "At the last big fight, in 1705, nobody noticed that a building nearby was on fire. The firemen were busy throwing punches.",
+   "link": "https://www.amusingplanet.com/2019/10/fist-fights-on-venetian-bridges.html"
+  },
+  "subject": "Venice bridge brawls",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "places",
+  "hosts": [
+   "amusingplanet.com",
+   "publicdomainreview.org"
+  ],
+  "urls": [
+   "https://www.amusingplanet.com/2019/10/fist-fights-on-venetian-bridges.html",
+   "https://publicdomainreview.org/collection/venice-bridge-fights"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Room 8 the cat",
+   "prompt": "It's the first day of term in 1960s Los Angeles, and TV crews are outside a primary school at dawn. What are they waiting for?",
+   "opts": [
+    {
+     "t": "A cat coming back from summer break"
+    },
+    {
+     "t": "A film star dropping off her twins"
+    },
+    {
+     "t": "A boy who rides to class on a horse"
+    },
+    {
+     "t": "A teacher who sings every name"
+    }
+   ],
+   "answer": 0,
+   "why": "He was called Room 8, after his classroom. He slept on the desks and got so much fan mail that pupils worked as his secretaries.",
+   "link": "https://laist.com/news/room-8-the-cat-that-adopted-an-la-school-died-50-years-ago-today"
+  },
+  "subject": "Room 8 the cat",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "laist.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://laist.com/news/room-8-the-cat-that-adopted-an-la-school-died-50-years-ago-today",
+   "https://en.wikipedia.org/wiki/Room_8"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Wilde's mine supper",
+   "prompt": "Finish the sentence",
+   "clue": "The writer Oscar Wilde went down a silver mine in a bucket in 1882. He said the miners gave him a supper of three courses: _____.",
+   "opts": [
+    {
+     "t": "Beans, cold beans and black coffee"
+    },
+    {
+     "t": "Soup, roast snake and a cigar"
+    },
+    {
+     "t": "Whiskey, whiskey and more whiskey"
+    },
+    {
+     "t": "Bread, bacon and a wedding cake"
+    }
+   ],
+   "answer": 2,
+   "why": "They also let him drill the start of a new shaft and named it 'The Oscar'. He joked that he'd been hoping for a share of the money.",
+   "link": "https://historynet.com/oscar-wilde/"
+  },
+  "subject": "Wilde's mine supper",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "history",
+  "hosts": [
+   "historynet.com",
+   "lithub.com"
+  ],
+  "urls": [
+   "https://historynet.com/oscar-wilde/",
+   "https://lithub.com/how-oscar-wilde-won-over-the-american-press/",
+   "https://theconversation.com/oscar-wilde-had-a-surprising-rapport-with-colorado-miners-why-it-is-hard-to-imagine-that-happening-today-294318"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "manhole cover poetry",
+   "prompt": "It's raining in Gothenburg, Sweden, and someone has stopped in the street to read a manhole cover. What is on it?",
+   "opts": [
+    {
+     "t": "An old weather forecast"
+    },
+    {
+     "t": "A sorry note from the water company"
+    },
+    {
+     "t": "A list of people who fell in"
+    },
+    {
+     "t": "A poem about the rain"
+    }
+   ],
+   "answer": 3,
+   "why": "A new poet is picked every year. The idea was to put poems in places where you rarely see them, and to make people think of the pipes below.",
+   "link": "https://www.goteborg.com/en/places/poesiplatsen"
+  },
+  "subject": "manhole cover poetry",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "places",
+  "hosts": [
+   "goteborg.com",
+   "mynewsdesk.com"
+  ],
+  "urls": [
+   "https://www.goteborg.com/en/places/poesiplatsen",
+   "https://www.mynewsdesk.com/se/vasyd/news/brunnslockspoesi-bildar-bibliotek-paa-marken-457293"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "snapdragon the Christmas game",
+   "prompt": "It's Christmas Eve in Victorian England. The lights go out, and everyone starts grabbing at a bowl of blue flames. What are they after?",
+   "opts": [
+    {
+     "t": "Gold coins, to keep"
+    },
+    {
+     "t": "Hot chestnuts, to throw"
+    },
+    {
+     "t": "Paper wishes, to read out"
+    },
+    {
+     "t": "Burning raisins, to eat"
+    }
+   ],
+   "answer": 3,
+   "why": "The bowl was full of brandy. You put the fire out by biting down, and part of the fun was how much your friends looked like demons.",
+   "link": "https://www.mentalfloss.com/holidays/christmas/snap-dragon-victorian-christmas-game-burning-raisins"
+  },
+  "subject": "snapdragon the Christmas game",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "rituals",
+  "hosts": [
+   "mentalfloss.com",
+   "history.co.uk"
+  ],
+  "urls": [
+   "https://www.mentalfloss.com/holidays/christmas/snap-dragon-victorian-christmas-game-burning-raisins",
+   "https://www.history.co.uk/articles/what-is-snapdragon"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "sailing wheelbarrows",
+   "prompt": "Travellers in old China saw one person moving six passengers down the road, three on each side with their feet hanging down. What were they riding on?",
+   "opts": [
+    {
+     "t": "A long bench on a strong man's back"
+    },
+    {
+     "t": "A bed frame pulled by two geese"
+    },
+    {
+     "t": "A boat on rollers made of bamboo"
+    },
+    {
+     "t": "A wheelbarrow with one big wheel"
+    }
+   ],
+   "answer": 3,
+   "why": "The wheel sat in the middle and took all the weight. Armies found it so useful that early writings talk about it in code.",
+   "link": "https://solar.lowtechmagazine.com/2011/12/how-to-downsize-a-transport-network-the-chinese-wheelbarrow/",
+   "img": "https://solar.lowtechmagazine.com/2026/04/rediscovering-the-handcart/images/dithers/IMG_2725_dithered.png"
+  },
+  "subject": "sailing wheelbarrows",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "history",
+  "hosts": [
+   "solar.lowtechmagazine.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://solar.lowtechmagazine.com/2011/12/how-to-downsize-a-transport-network-the-chinese-wheelbarrow/",
+   "https://en.wikipedia.org/wiki/Wheelbarrow",
+   "https://solar.lowtechmagazine.com/2026/04/rediscovering-the-handcart/"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the laughing record",
+   "prompt": "One of the big hit records of the 1920s starts with a slow, sad tune on a cornet. What goes wrong?",
+   "opts": [
+    {
+     "t": "Two people can't stop laughing"
+    },
+    {
+     "t": "A dog starts howling along"
+    },
+    {
+     "t": "A waiter drops all the glasses"
+    },
+    {
+     "t": "The player falls asleep"
+    }
+   ],
+   "answer": 0,
+   "why": "They were opera singers, and it may not have been planned at all. It sold millions, and the record company later brought out a crying one.",
+   "link": "https://blogs.loc.gov/now-see-hear/2021/06/on-the-recording-registry-the-okeh-laughing-record-1922/"
+  },
+  "subject": "the laughing record",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "music",
+  "hosts": [
+   "blogs.loc.gov",
+   "publicdomainreview.org"
+  ],
+  "urls": [
+   "https://blogs.loc.gov/now-see-hear/2021/06/on-the-recording-registry-the-okeh-laughing-record-1922/",
+   "https://publicdomainreview.org/collection/cat-astrophe"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the gull puppet",
+   "prompt": "Keepers at a New York zoo hid their hands and faces, then fed a baby gull with a puppet of a grown-up gull. Why go to all that trouble?",
+   "opts": [
+    {
+     "t": "So he wouldn't bite off a finger"
+    },
+    {
+     "t": "So his parents wouldn't get jealous"
+    },
+    {
+     "t": "So he would learn to catch fish"
+    },
+    {
+     "t": "So he wouldn't get attached to people"
+    }
+   ],
+   "answer": 3,
+   "why": "They also played him recordings of other gulls. His name is Sudoku, and his parents are Jigsaw and Crossword.",
+   "link": "https://popsci.com/environment/baby-seagull-puppet-parent-bronx-zoo"
+  },
+  "subject": "the gull puppet",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "popsci.com",
+   "laughingsquid.com"
+  ],
+  "urls": [
+   "https://popsci.com/environment/baby-seagull-puppet-parent-bronx-zoo",
+   "https://laughingsquid.com/bronx-zoo-puppet-feeds-baby-gull/"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Wollemi pine",
+   "prompt": "Finish the sentence",
+   "clue": "Even scientists were blindfolded before they were flown to one spot in Australia, to keep secret the home of _____.",
+   "opts": [
+    {
+     "t": "Trees everyone thought were extinct"
+    },
+    {
+     "t": "The last blue parrots in the wild"
+    },
+    {
+     "t": "The oldest paintings on earth"
+    },
+    {
+     "t": "A lake that glows one night a year"
+    }
+   ],
+   "answer": 0,
+   "why": "Only about 200 grow wild. When huge fires came close, firefighters were lowered from helicopters just to keep the ground around them wet.",
+   "link": "https://www.npr.org/2020/01/16/796994699/aussie-firefighters-save-worlds-only-groves-of-prehistoric-wollemi-pines"
+  },
+  "subject": "Wollemi pine",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "npr.org",
+   "phys.org"
+  ],
+  "urls": [
+   "https://www.npr.org/2020/01/16/796994699/aussie-firefighters-save-worlds-only-groves-of-prehistoric-wollemi-pines",
+   "https://phys.org/news/2005-10-jurassic-tree-australia.html",
+   "https://lemmy.world/pictrs/image/6fc2718b-fefa-40cf-9577-01823e2cef47.jpeg"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "talking gloves",
+   "prompt": "An American doctor who had lost his hearing and his sight always kept a glove in his pocket. What was it for?",
+   "opts": [
+    {
+     "t": "So his dog could always find him"
+    },
+    {
+     "t": "So shopkeepers would know who he was"
+    },
+    {
+     "t": "So he could feel when rain was coming"
+    },
+    {
+     "t": "So strangers could spell words to him"
+    }
+   ],
+   "answer": 3,
+   "why": "The glove had the alphabet marked on it. He picked up so much news this way that friends who could see felt embarrassed at how little they knew.",
+   "link": "https://publicdomainreview.org/collection/talking-gloves"
+  },
+  "subject": "talking gloves",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "language",
+  "hosts": [
+   "publicdomainreview.org",
+   "onlineexhibits.library.yale.edu"
+  ],
+  "urls": [
+   "https://publicdomainreview.org/collection/talking-gloves",
+   "https://onlineexhibits.library.yale.edu/s/deaf-culture/page/manual-systems"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "the Quiet Achiever",
+   "prompt": "Two men crossed Australia in the 1980s in a car that ran only on sunshine. It looked like a bathtub on bicycle wheels. Who paid for it?",
+   "opts": [
+    {
+     "t": "A maker of sun cream"
+    },
+    {
+     "t": "A chain of bathroom shops"
+    },
+    {
+     "t": "A big oil company"
+    },
+    {
+     "t": "A bicycle club in Perth"
+    }
+   ],
+   "answer": 2,
+   "why": "It averaged about 23 km an hour and took under 20 days. The first petrol car to do the same trip needed 30.",
+   "link": "https://en.wikipedia.org/wiki/The_Quiet_Achiever"
+  },
+  "subject": "the Quiet Achiever",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "science",
+  "hosts": [
+   "wikipedia.org",
+   "csmonitor.com"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/The_Quiet_Achiever",
+   "https://csmonitor.com/1983/0310/031036.html"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Sapeurs",
+   "prompt": "In Kinshasa and Brazzaville, people face off in the street like dancers in a dance battle, while a crowd looks on. What do they try to win with?",
+   "opts": [
+    {
+     "t": "The longest story about their family"
+    },
+    {
+     "t": "A drum and a very clever dog"
+    },
+    {
+     "t": "A great suit and a great walk"
+    },
+    {
+     "t": "The loudest laugh in the street"
+    }
+   ],
+   "answer": 2,
+   "why": "They're called sapeurs. Many are mechanics, builders or farm workers. They believe that if you dress like someone who matters, the world will treat you like one.",
+   "link": "https://cyprus-mail.com/2024/05/25/meet-paris-black-dandies-the-sapeurs",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Flickr_-_enric_bach_-_Entrevista_a_Mangrokoto_Bayaya.jpg/500px-Flickr_-_enric_bach_-_Entrevista_a_Mangrokoto_Bayaya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "subject": "Sapeurs",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "fashion",
+  "hosts": [
+   "cyprus-mail.com",
+   "99percentinvisible.org"
+  ],
+  "urls": [
+   "https://cyprus-mail.com/2024/05/25/meet-paris-black-dandies-the-sapeurs",
+   "https://99percentinvisible.org/episode/personnes-elegantes/",
+   "https://en.wikipedia.org/wiki/La_Sape"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Ghana movie posters",
+   "prompt": "Hand-painted film posters in Ghana sometimes showed scenes that weren't in the film at all. One of the painters had a simple reason. What was it?",
+   "opts": [
+    {
+     "t": "The cinema owner wanted to be in it"
+    },
+    {
+     "t": "He could only paint snakes well"
+    },
+    {
+     "t": "The real film was too boring"
+    },
+    {
+     "t": "The film was different every night"
+    }
+   ],
+   "answer": 2,
+   "why": "They were painted on flour sacks, for cinemas that travelled by truck. Many painters never saw the films at all. Somebody just described them.",
+   "link": "https://amp.cnn.com/cnn/style/article/ghana-film-posters"
+  },
+  "subject": "Ghana movie posters",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "screen",
+  "hosts": [
+   "cnn.com",
+   "gizmodo.com"
+  ],
+  "urls": [
+   "https://amp.cnn.com/cnn/style/article/ghana-film-posters",
+   "https://gizmodo.com/the-curious-art-of-ghanas-mobile-movie-posters-5355252"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Peatónito",
+   "prompt": "A man in a wrestling mask and a striped cape jumps out into the traffic in Mexico City and pushes cars back. Who is he fighting for?",
+   "opts": [
+    {
+     "t": "Taxi drivers stuck behind buses"
+    },
+    {
+     "t": "Street dogs with nowhere to sleep"
+    },
+    {
+     "t": "Wrestlers who have lost their jobs"
+    },
+    {
+     "t": "People trying to cross the road"
+    }
+   ],
+   "answer": 3,
+   "why": "His grandma sewed the cape. His mother has begged him to stop walking over the cars that park on the pavement.",
+   "link": "https://grist.org/cities/mexico-city-has-an-awesome-masked-defender-of-pedestrians-and-were-jealous"
+  },
+  "subject": "Peatónito",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "places",
+  "hosts": [
+   "grist.org",
+   "thenationalnews.com"
+  ],
+  "urls": [
+   "https://grist.org/cities/mexico-city-has-an-awesome-masked-defender-of-pedestrians-and-were-jealous",
+   "https://www.thenationalnews.com/world/masked-hero-making-mexicos-streets-safe-for-pedestrians-1.639582"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Pudding mit Gabel",
+   "prompt": "Finish the sentence",
+   "clue": "In 2025, crowds of young people began meeting in German parks to count down together and then _____.",
+   "opts": [
+    {
+     "t": "Swap their left shoes"
+    },
+    {
+     "t": "Eat pudding with a fork"
+    },
+    {
+     "t": "Pop a hundred balloons"
+    },
+    {
+     "t": "Hug the nearest tree"
+    }
+   ],
+   "answer": 1,
+   "why": "It started with a mystery flyer in the city of Karlsruhe. Everyone taps the lid with their fork first, and over 1,000 people turned up in Hannover.",
+   "link": "https://www.upworthy.com/pudding-with-a-fork-trend",
+   "img": "https://www.upworthy.com/wp-content/uploads/sites/2/2025/10/origin_50f829.jpg?w=900&quality=82"
+  },
+  "subject": "Pudding mit Gabel",
+  "half": "online",
+  "stage": "established",
+  "area": "food",
+  "hosts": [
+   "upworthy.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.upworthy.com/pudding-with-a-fork-trend",
+   "https://en.wikipedia.org/wiki/Pudding_mit_Gabel"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "hobby dogging",
+   "prompt": "On a walk in Germany, someone calls out commands, waits patiently for the sniffing to finish, then gives praise. What's on the end of the lead?",
+   "opts": [
+    {
+     "t": "A robot dog on wheels"
+    },
+    {
+     "t": "Nothing but thin air"
+    },
+    {
+     "t": "A very well-trained goat"
+    },
+    {
+     "t": "Somebody else's cat"
+    }
+   ],
+   "answer": 1,
+   "why": "It's called hobby dogging. One class brought in real dogs to see how they'd react to the invisible ones. They took no notice at all.",
+   "link": "https://en.tengrinews.kz/europe/hobbydogging-germanys-new-viral-pastime-replaces-the-269993",
+   "img": "https://tengrinews.kz/userdata/news_en/2025/news_269993/thumb_b/photo_59388.png.webp"
+  },
+  "subject": "hobby dogging",
+  "half": "online",
+  "stage": "niche",
+  "area": "hobbies",
+  "hosts": [
+   "tengrinews.kz",
+   "weekend.at"
+  ],
+  "urls": [
+   "https://en.tengrinews.kz/europe/hobbydogging-germanys-new-viral-pastime-replaces-the-269993",
+   "https://www.weekend.at/chronik/hobby-dogging-leine-ohne-hund"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "crying horse",
+   "prompt": "A red toy horse with a sad face was the hit of Lunar New Year 2026 in China, loved by tired workers. How did it get that face?",
+   "opts": [
+    {
+     "t": "A child drew it for a contest"
+    },
+    {
+     "t": "Its smile was sewn on upside down"
+    },
+    {
+     "t": "The designer copied his tired boss"
+    },
+    {
+     "t": "It was left over from a sad cartoon"
+    }
+   ],
+   "answer": 1,
+   "why": "The factory went from two production lines to more than ten, and trained its workers to repeat the exact mistake they used to be told to avoid.",
+   "link": "https://www.nbcnews.com/world/asia/year-sad-horse-defective-toy-goes-viral-china-sums-nations-mood-rcna257011",
+   "img": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-02/260302-cry-cry-horse-mb-0841-ae6b21.jpg"
+  },
+  "subject": "crying horse",
+  "half": "online",
+  "stage": "established",
+  "area": "art",
+  "hosts": [
+   "nbcnews.com",
+   "thestar.com.my"
+  ],
+  "urls": [
+   "https://www.nbcnews.com/world/asia/year-sad-horse-defective-toy-goes-viral-china-sums-nations-mood-rcna257011",
+   "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/01/12/production-error-at-chinese-factory-catapults-cry-cry-toy-horse-to-unexpected-fame"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "bird theory",
+   "prompt": "Your partner points out a very ordinary bird, then watches closely to see what you do. Why?",
+   "opts": [
+    {
+     "t": "To check that you still care"
+    },
+    {
+     "t": "To win a bet about your eyesight"
+    },
+    {
+     "t": "To hide a present behind you"
+    },
+    {
+     "t": "To get out of doing the dishes"
+    }
+   ],
+   "answer": 0,
+   "why": "It's called the bird theory: sound curious and you pass. The woman who started it had once spent about ten minutes watching a woodpecker with a new friend.",
+   "link": "https://www.fastcompany.com/91429443/bird-theory-tiktok-viral-relationship-instagram",
+   "img": "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms-2/2025/10/p-1-91429443-the-viral-bird-theory-is-the-latest-online-relationship-test.jpg"
+  },
+  "subject": "bird theory",
+  "half": "online",
+  "stage": "established",
+  "area": "habits",
+  "hosts": [
+   "fastcompany.com",
+   "simplypsychology.org"
+  ],
+  "urls": [
+   "https://www.fastcompany.com/91429443/bird-theory-tiktok-viral-relationship-instagram",
+   "https://www.simplypsychology.org/bird-test-predict-relationship-satisfaction.html"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "pretend to work offices",
+   "prompt": "In some offices in China, the people at the desks don't get paid. They pay to be there, by the day. Who are they?",
+   "opts": [
+    {
+     "t": "Tourists trying out local life"
+    },
+    {
+     "t": "People pretending to have a job"
+    },
+    {
+     "t": "Actors learning to look bored"
+    },
+    {
+     "t": "Fans of a famous office drama"
+    }
+   ],
+   "answer": 1,
+   "why": "Lunch and snacks are often included. One founder calls his place a social experiment, and within a month of opening it was full.",
+   "link": "https://fortune.com/2025/08/12/china-gen-z-unemployment-fake-work-offices-careers-jobs-lying-flat-rat-people/",
+   "img": "https://fortune.com/img-assets/wp-content/uploads/2025/08/GettyImages-1390479650-e1755011372158.jpg?resize=1200,600"
+  },
+  "subject": "pretend to work offices",
+  "half": "online",
+  "stage": "established",
+  "area": "places",
+  "hosts": [
+   "fortune.com",
+   "thatsmags.com"
+  ],
+  "urls": [
+   "https://fortune.com/2025/08/12/china-gen-z-unemployment-fake-work-offices-careers-jobs-lying-flat-rat-people/",
+   "https://www.thatsmags.com/china/post/39454/bizarre-trend-of-pretend-to-work-offices-sweeping-across-china"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "Gyeongdo tag meetups",
+   "prompt": "It's a cold night in a park in Seoul, and people in their twenties are running away from strangers they met online. What's going on?",
+   "opts": [
+    {
+     "t": "A playground game of cops and robbers"
+    },
+    {
+     "t": "A speed dating night for shy runners"
+    },
+    {
+     "t": "A race for the last bus home"
+    },
+    {
+     "t": "A fitness test for a new job"
+    }
+   ],
+   "answer": 0,
+   "why": "One group has more than 2,000 members. Some also play red light, green light, and afterwards they usually go for food and drinks together.",
+   "link": "https://www.koreatimes.co.kr/lifestyle/trends/20260102/inside-new-korean-trend-where-adults-meet-up-to-play-childrens-games",
+   "img": "https://newsimg.koreatimes.co.kr/2026/01/02/324ed016-e62b-4f02-bf1a-7916a0644075.png"
+  },
+  "subject": "Gyeongdo tag meetups",
+  "half": "online",
+  "stage": "niche",
+  "area": "games",
+  "hosts": [
+   "koreatimes.co.kr",
+   "venturesquare.net"
+  ],
+  "urls": [
+   "https://www.koreatimes.co.kr/lifestyle/trends/20260102/inside-new-korean-trend-where-adults-meet-up-to-play-childrens-games",
+   "https://www.venturesquare.net/en/1061539/"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "365 buttons",
+   "prompt": "A woman said she was getting 365 buttons for 2026, one for each day. Strangers kept asking what she'd do with them. What did she tell them?",
+   "opts": [
+    {
+     "t": "You'll all find out in December"
+    },
+    {
+     "t": "My grandmother made me promise"
+    },
+    {
+     "t": "Get your own buttons and see"
+    },
+    {
+     "t": "It only has to make sense to me"
+    }
+   ],
+   "answer": 3,
+   "why": "Tamara had said she was scared of time and wanted to notice it more. Her reply became a motto, and even the Empire State Building's account borrowed it.",
+   "link": "https://www.euronews.com/2026/01/09/what-is-365-buttons-everything-you-need-to-know-about-2026s-first-viral-tiktok-trend",
+   "img": "https://images.euronews.com/articles/stories/09/60/75/13/1200x675_cmsv2_d540e09c-5756-5948-904e-a2620ff37662-9607513.jpg"
+  },
+  "subject": "365 buttons",
+  "half": "online",
+  "stage": "established",
+  "area": "habits",
+  "hosts": [
+   "euronews.com",
    "knowyourmeme.com"
   ],
   "urls": [
-   "https://www.nylon.com/fashion/fashion-news-dec-17-2026",
-   "https://www.nylon.com/entertainment/charli-xcx-apple-music-hall-spotify-wrapped"
+   "https://www.euronews.com/2026/01/09/what-is-365-buttons-everything-you-need-to-know-about-2026s-first-viral-tiktok-trend",
+   "https://knowyourmeme.com/memes/365-buttons"
   ],
-  "made": "2026-12-23",
-  "score": 21,
-  "for": "scroll"
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "Great Moose Migration",
+   "prompt": "Finish the sentence",
+   "clue": "For weeks each spring, Swedish TV films a quiet forest live, day and night, while fans at home wait for _____.",
+   "opts": [
+    {
+     "t": "A bear to wake up from its long sleep"
+    },
+    {
+     "t": "A moose to swim across the river"
+    },
+    {
+     "t": "The last patch of snow to melt"
+    },
+    {
+     "t": "A lost reindeer to find its herd"
+    }
+   ],
+   "answer": 1,
+   "why": "The makers relied on the notes of a local woman who counted every moose she saw swim past her house. One fan calls it their Super Bowl.",
+   "link": "https://www.slu.se/en/research/knowledge-bank/nj/moore-than-just-moose/",
+   "img": "https://www.slu.se/contentassets/fdfd44a86c384cd0adda4b8eced22de1/alg-illustration.jpg?width=1200&upscale=false"
+  },
+  "subject": "Great Moose Migration",
+  "half": "online",
+  "stage": "niche",
+  "area": "nature",
+  "hosts": [
+   "slu.se",
+   "npr.org"
+  ],
+  "urls": [
+   "https://www.slu.se/en/research/knowledge-bank/nj/moore-than-just-moose/",
+   "https://www.npr.org/2025/04/25/nx-s1-5372841/great-moose-migration-stream-sweden"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Yellow Sam phone call",
+   "prompt": "At an Irish racecourse in 1975, a man held on to the only phone box, talking to a sick aunt he had made up. Why?",
+   "opts": [
+    {
+     "t": "To stop news of big bets getting in"
+    },
+    {
+     "t": "To hide from a man he owed money"
+    },
+    {
+     "t": "To win a bet about long phone calls"
+    },
+    {
+     "t": "To keep dry until the last race"
+    }
+   ],
+   "answer": 0,
+   "why": "His friend had secretly bet on a slow horse called Yellow Sam. Nobody could warn the racecourse, so the odds stayed at 20 to 1, and it won.",
+   "link": "https://www.irishtimes.com/sport/racing/barney-curley-renowned-gambler-and-trainer-dies-aged-81-1.4573050",
+   "img": "https://www.irishtimes.com/resizer/v2/JAC2JZJN3TSC2KB2IYKSEO3XKI.jpg?smart=true&auth=2acddb3c263f3972a4538db11a274fc138d00ca2a9c95a03239169d4a8d2e1f4&width=1200&height=630"
+  },
+  "subject": "Yellow Sam phone call",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "history",
+  "hosts": [
+   "irishtimes.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.irishtimes.com/sport/racing/barney-curley-renowned-gambler-and-trainer-dies-aged-81-1.4573050",
+   "https://en.wikipedia.org/wiki/Yellow_Sam_betting_coup"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "typesetting races",
+   "prompt": "In the 1880s, Americans filled amusement halls to watch people called 'Swifts' race each other for prize money. What was a Swift?",
+   "opts": [
+    {
+     "t": "A waiter carrying a tray of full glasses"
+    },
+    {
+     "t": "A tailor sewing buttons on coats"
+    },
+    {
+     "t": "A worker lining up letters to print"
+    },
+    {
+     "t": "A clerk stamping piles of envelopes"
+    }
+   ],
+   "answer": 2,
+   "why": "In Boston, two monkeys were moved out for the men's race but came back for the women's. Three of the four women beat every one of the men.",
+   "link": "https://publicdomainreview.org/essay/twilight-of-the-velocipede",
+   "img": "https://pdr-assets.b-cdn.net/essays/twilight-of-the-velocipede/typsetting-thumb.jpg"
+  },
+  "subject": "typesetting races",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "history",
+  "hosts": [
+   "publicdomainreview.org",
+   "daily.jstor.org"
+  ],
+  "urls": [
+   "https://publicdomainreview.org/essay/twilight-of-the-velocipede",
+   "https://daily.jstor.org/on-your-mark-get-set-print"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "milk carton crime stories",
+   "prompt": "Finish the sentence",
+   "clue": "At Easter, families in Norway sit down to breakfast and find _____ printed on the milk carton.",
+   "opts": [
+    {
+     "t": "A map of hidden eggs"
+    },
+    {
+     "t": "A short crime story"
+    },
+    {
+     "t": "A love poem to a cow"
+    },
+    {
+     "t": "A recipe for rabbit cake"
+    }
+   ],
+   "answer": 1,
+   "why": "It goes back to 1923, when a newspaper advert for a crime novel looked like real news of a train robbery, and readers fell for it.",
+   "link": "https://www.lifeinnorway.net/easter-crime/",
+   "img": "https://www.lifeinnorway.net/wp-content/uploads/2021/03/easter-crime-rabbit-ears.jpg"
+  },
+  "subject": "milk carton crime stories",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "books",
+  "hosts": [
+   "lifeinnorway.net",
+   "sciencenorway.no"
+  ],
+  "urls": [
+   "https://www.lifeinnorway.net/easter-crime/",
+   "https://www.sciencenorway.no/christianity-history-tradition/how-did-crime-fiction-become-a-norwegian-easter-tradition/2344752"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "sourdough library",
+   "prompt": "You're in a Belgian library where everything on the shelves has to be fed every two months. What is in the jars?",
+   "opts": [
+    {
+     "t": "Silkworms from old royal farms"
+    },
+    {
+     "t": "Living dough for making bread"
+    },
+    {
+     "t": "Leeches once used by doctors"
+    },
+    {
+     "t": "Snails saved from dry gardens"
+    }
+   ],
+   "answer": 1,
+   "why": "The librarian travels the world to find more, and the bakers who gave each one still provide the flour it's fed with.",
+   "link": "https://www.atlasobscura.com/articles/sourdough-library",
+   "img": "https://images2.minutemediacdn.com/image/upload/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/shape/cover/sport/568733-istock-473248606-2823b0651fa8561991e84ba72a20971d.jpg"
+  },
+  "subject": "sourdough library",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "food",
+  "hosts": [
+   "atlasobscura.com",
+   "mentalfloss.com"
+  ],
+  "urls": [
+   "https://www.atlasobscura.com/articles/sourdough-library",
+   "https://www.mentalfloss.com/article/568733/sourdough-library-belgium"
+  ],
+  "made": "2026-12-24",
+  "score": 24
  }
 ]

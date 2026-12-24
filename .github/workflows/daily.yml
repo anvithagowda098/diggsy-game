@@ -1,6 +1,7 @@
-# Finds what people are into, writes and checks new questions, builds the next Digs a day or two
-# before they go live (8 pm IST), saves it all in the repo, and publishes the site. Runs by itself;
-# the second run of the day does nothing if the first one managed.
+# Builds the next Digs a day or two before they go live (8 pm IST), refreshes Scroll and the lanes,
+# saves it all in the repo, and publishes the site. Runs by itself; the second run of the day does
+# nothing if the first one managed. The questions themselves come from a daily Claude task, which
+# leaves them in data/engine/new/ (see scripts/engine/WEEKLY.md).
 # Cloudflare Pages (diggsy.pages.dev) rebuilds on that commit; the GitHub Pages copy forwards there.
 name: Daily Dig
 
@@ -10,15 +11,6 @@ on:
     - cron: "23 1 * * *"
     - cron: "23 13 * * *"
   workflow_dispatch:
-    inputs:
-      questions_only:
-        description: Only find and write new questions for the reserve
-        type: boolean
-        default: false
-      trial:
-        description: Compare two AI models on a few subjects
-        type: boolean
-        default: false
   push:
     branches: [main]
 
@@ -46,10 +38,9 @@ jobs:
         if: github.event_name != 'push'
         env:
           DIGGSY_CONTACT: ${{ vars.DIGGSY_CONTACT }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # free tier: writes and checks the questions, never past 80 of its 100 requests a day per model
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }} # optional, free: public data only
-        timeout-minutes: 90
-        run: ${{ inputs.trial && 'node scripts/engine/trial.mts' || 'npm run dig --' }} ${{ github.event_name == 'schedule' && '--if-needed' || inputs.questions_only && '--engine-only' || '' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # optional, free tier: rewords myths for "Myth or fact", nothing else
+        timeout-minutes: 45
+        run: npm run dig -- ${{ github.event_name == 'schedule' && '--if-needed' || '' }}
 
       - name: Save it to the repo
         if: github.event_name != 'push'
@@ -87,3 +78,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Fails, so that GitHub sends an email, when the reserve is nearly empty. The site is out by then.
+  questions-left:
+    needs: build
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # with what this run just saved
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/weekly.mts stock --alarm

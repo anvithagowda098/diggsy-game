@@ -9,12 +9,12 @@ import { rng } from "../lib.mts";
 import { buildDig, daysToBuild, dropOf } from "../dig.mts";
 import { splitDigs } from "../pages.mts";
 import { LIMIT, ask, fits, left } from "./ai.mts";
-import { choose, onlineShare, published, release, spend, stock } from "./bank.mts";
+import { choose, onlineShare, published, release, RESERVE, sound, spend, stock, takeIn, wanted } from "./bank.mts";
 import { group, type Find } from "./find.mts";
 import { learnDigs, mayAsk, notice, recall, sameSubject, type Memory } from "./memory.mts";
 import { parseRobots, permits, outbound } from "./net.mts";
-import { examples, GOOD } from "./voice.mts";
-import { doubt, flaw, quoted, type Banked, type Check, type Draft } from "./write.mts";
+import { GOOD } from "./voice.mts";
+import { flaw, quoted, type Banked, type Draft } from "./write.mts";
 import { likeliest, near, ownerOf, passage, plainName, sameStory, sells, type Evidence } from "./evidence.mts";
 
 // The real allowance file is put back afterwards.
@@ -117,21 +117,42 @@ test("exam questions and giveaways are turned down", () => {
   assert.equal(flaw({ ...good, prompt: "Why do people swallow grapes with every chime of the clock at midnight?", answer: "Swallowing grapes on each chime brings luck" }, ev), "answer in the question");
 });
 
-test("the writer sees a different handful of examples each time, and can't hand one back", () => {
-  assert.notEqual(examples(1), examples(2));
-  assert.equal(examples(3).split("Right:").length - 1, 5);
+test("an example can't be handed back as a new question", () => {
   assert.equal(flaw({ ...good, answer: GOOD[0].right }, ev), "copied an example");
 });
 
-test("the second reader has to agree on everything", () => {
-  const ok: Check = { pick: "B", also: "", quote: "said to bring good luck for each month ahead", reveal_true: true, fits: true, obvious: false, needs_post: false, exam: false, retell: "They choke on grapes for luck.", fun: 4 };
-  assert.equal(doubt(ok, "B", ev), null);
-  assert.ok(doubt({ ...ok, pick: "A" }, "B", ev));
-  assert.ok(doubt({ ...ok, also: "C" }, "B", ev));
-  assert.ok(doubt({ ...ok, quote: "" }, "B", ev));
-  assert.ok(doubt({ ...ok, reveal_true: false }, "B", ev));
-  assert.ok(doubt({ ...ok, fits: false }, "B", ev));
-  assert.ok(doubt({ ...ok, fun: 3 }, "B", ev));
+test("only whole, harmless, new questions get in", async () => {
+  // The real bank is the best sample there is of questions that should be let in. (The first 30 were
+  // written by hand, before both pages were kept.)
+  const real = (JSON.parse(await readFile(new URL("../../data/engine/bank.json", import.meta.url), "utf8")) as Banked[]).filter((b) => b.urls.length > 1).map(({ used, for: _, ...b }) => b as Banked);
+  assert.ok(real.length >= 20);
+  assert.deepEqual(real.filter((b) => !sound(b)).map((b) => b.subject), []);
+  const b = real[0];
+  const bad: unknown[] = [null, {}, { ...b, q: undefined }, { ...b, half: "both" }, { ...b, used: "2026-12-24" }, { ...b, urls: [b.urls[0]] }, { ...b, urls: ["javascript:alert(1)", b.urls[0]] }];
+  const q = (x: object) => bad.push({ ...b, q: { ...b.q, ...x } });
+  q({ answer: 4 }), q({ opts: b.q.opts.slice(1) }), q({ opts: b.q.opts.map(() => ({ t: "the same" })) }), q({ link: "http://a.com" }), q({ img: "data:image/png;base64,x" }), q({ why: "" }), q({ tag: "Buy now" }), q({ prompt: "x".repeat(400) });
+  for (const [i, x] of bad.entries()) assert.equal(sound(x as Banked), false, `bad question ${i} got in`);
+  const bank = real.slice(0, 3);
+  assert.equal(takeIn(bank, [real[1], real[5], bad[7] as Banked, real[5]]), 1);
+  assert.equal(bank.length, 4);
+});
+
+test("new questions are asked for in good time, and never too many at once", () => {
+  assert.deepEqual(wanted({ online: 40, world: 40 }), { online: 0, world: 0 });
+  assert.deepEqual(wanted({ online: 34, world: 33 }), { online: 0, world: 0 });
+  assert.deepEqual(wanted({ online: 33, world: 33 }), { online: 7, world: 7 });
+  assert.deepEqual(wanted({ online: 50, world: 20 }), { online: 0, world: 20 });
+  assert.deepEqual(wanted({ online: 0, world: 0 }), { online: 18, world: 18 });
+  // Five go a day. Even if the writer only manages every third day, there's always more than a week left.
+  const have = { online: RESERVE / 2, world: RESERVE / 2 };
+  for (let day = 1; day <= 60; day++) {
+    have.online -= day % 2 ? 3 : 2;
+    have.world -= day % 2 ? 2 : 3;
+    const w = day % 3 ? { online: 0, world: 0 } : wanted(have);
+    have.online += w.online;
+    have.world += w.world;
+    assert.ok(have.online + have.world >= 40, `day ${day}`);
+  }
 });
 
 test("rewording isn't a new subject", () => {
@@ -200,10 +221,15 @@ test("old Digs are remembered, and only finished or released questions reach Scr
   const out = published(bank, "2026-12-23").map((x) => x.prompt);
   assert.ok(!out.includes("Question 0?"), "a Dig that isn't over must not leak");
   assert.ok(out.includes("Question 1?"));
-  assert.deepEqual(stock(bank, "2026-12-23"), { online: 12, world: 12 });
+  assert.deepEqual(stock(bank, "2026-12-23"), { online: 19, world: 19 });
   // A trend that has gone stale isn't used in a Daily.
   const old = bankOf(10, "2026-12-01").map((b) => ({ ...b, stage: "breaking" as const }));
   assert.equal(choose(old, { seen: [] }, [], "2026-12-23", rng("x")).length, 0);
+  // It goes to Scroll instead, without the sticker that says it's new.
+  release(old, "2026-12-23");
+  const lore = published(old, "2026-12-23");
+  assert.equal(lore.length, 10);
+  assert.ok(lore.filter((x) => x.g === "trending").every((x) => x.tag === "Internet lore"));
 });
 
 test("a Dig is always waiting, even when the job runs a day late", () => {

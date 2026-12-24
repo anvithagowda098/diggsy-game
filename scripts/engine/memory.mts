@@ -52,7 +52,6 @@ export function sameSubject(a: { subject: string; urls: string[] }, b: { subject
   return both / Math.min(x.size, y.size) >= 0.99 ? both >= 2 || (x.size === 1 && y.size === 1) : both / (x.size + y.size - both) >= 0.6;
 }
 
-export const sameAsAny = (b: { subject: string; urls: string[] }, j: { subject: string; finds: { url: string }[] }) => sameSubject(b, { subject: j.subject, urls: j.finds.map((f) => f.url) });
 export const recall = (m: Memory, s: { subject: string; urls: string[] }) => m.seen.find((x) => sameSubject(x, s));
 
 /** Notice a subject today: when it was first seen, and whether more places talk about it than before. */
