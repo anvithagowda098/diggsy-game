@@ -1,0 +1,660 @@
+[
+ {
+  "q": {
+   "f": "crowd",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Ryan Meetup",
+   "prompt": "Thousands of people named Ryan now meet up simply because they are all called Ryan. The group has a strict door policy. Who can't come in?",
+   "opts": [
+    {
+     "t": "Anyone famous called Ryan"
+    },
+    {
+     "t": "Anyone called Bryan"
+    },
+    {
+     "t": "Anyone with a fake beard"
+    },
+    {
+     "t": "Anyone who brings a date"
+    }
+   ],
+   "answer": 1,
+   "why": "It started with a flyer put up in Brooklyn and three Ryans in a New York bar. They dream of holding a RyanCon and breaking the record for the biggest same-name gathering.",
+   "link": "https://abc7ny.com/post/ryan-meetup-holds-rytoberfest-event-union-square-nyc-attempting-set-guinness-world-record/17808903/",
+   "img": "https://cdn.abcotvs.com/dip/images/17808413_091325-wabc-ryan-meetup-img.jpg?w=1600"
+  },
+  "subject": "Ryan Meetup",
+  "half": "online",
+  "stage": "established",
+  "area": "hobbies",
+  "hosts": [
+   "abc7ny.com",
+   "boston25news.com"
+  ],
+  "urls": [
+   "https://abc7ny.com/post/ryan-meetup-holds-rytoberfest-event-union-square-nyc-attempting-set-guinness-world-record/17808903/",
+   "https://www.boston25news.com/news/local/non-profit-organization-assemble-many-ryans-possible-boston/WJMKCEMA6ZHQDBU4WOEPY5VZKM/"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "chicken jockey",
+   "prompt": "In 2025 cinema crowds screamed and threw popcorn whenever Jack Black said 'chicken jockey'. One group in the US got kicked out. What had they done?",
+   "opts": [
+    {
+     "t": "Fried chicken in the front row"
+    },
+    {
+     "t": "Held up a live chicken"
+    },
+    {
+     "t": "Rode in on a toy horse"
+    },
+    {
+     "t": "Threw two hundred boiled eggs"
+    }
+   ],
+   "answer": 1,
+   "why": "One of them sat on a friend's shoulders to do it, while snacks flew around them. The film's director called it 'farm-boy shenanigans' and said he'd been laughing at the videos.",
+   "link": "https://www.sltrib.com/news/2025/04/12/someone-provo-brought-live-chicken",
+   "img": "https://www.sltrib.com/resizer/v2/MHSMOA55OBB3XAV2CSTR6S5MCM.jpeg?auth=5bcafd09268b38f2b4f2cd664d113c27928b33f5018004793b70f9071540f748&width=1200&height=630&quality=88&smart=true"
+  },
+  "subject": "chicken jockey",
+  "half": "online",
+  "stage": "established",
+  "area": "screen",
+  "hosts": [
+   "sltrib.com",
+   "pcgamer.com"
+  ],
+  "urls": [
+   "https://www.sltrib.com/news/2025/04/12/someone-provo-brought-live-chicken",
+   "https://www.pcgamer.com/movies-tv/ok-this-is-too-far-someone-brought-an-actual-chicken-to-a-minecraft-movie"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "performative male contest",
+   "prompt": "Students cheer for whoever looks best with a matcha, a tote bag and a feminist book, and one becomes top 'performative male'. What is that?",
+   "opts": [
+    {
+     "t": "A man who rehearses his small talk"
+    },
+    {
+     "t": "A man faking tastes to impress women"
+    },
+    {
+     "t": "A man acting out scenes from novels"
+    },
+    {
+     "t": "A man dressed by his girlfriend's friends"
+    }
+   ],
+   "answer": 1,
+   "why": "At MIT, a woman won with a guitar and a drawn-on moustache, blowing kisses to the crowd. Another player put his wired earphones into his matcha to listen to it.",
+   "link": "https://stanforddaily.com/2025/09/22/tote-bags-and-matcha-take-over-roble-field-in-performative-male-contest/",
+   "img": "https://stanforddaily.com/wp-content/uploads/2025/09/IMG_2808.jpg"
+  },
+  "subject": "performative male contest",
+  "half": "online",
+  "stage": "established",
+  "area": "web",
+  "hosts": [
+   "stanforddaily.com",
+   "thetech.com"
+  ],
+  "urls": [
+   "https://stanforddaily.com/2025/09/22/tote-bags-and-matcha-take-over-roble-field-in-performative-male-contest/",
+   "https://thetech.com/2025/09/09/performative-male-contest"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "trending",
+   "tag": "Niche corner",
+   "about": "man mums",
+   "prompt": "In 2025, stressed women in Chinese cities went online to find a 'man mum', a strong but gentle stranger. What did they pay him for?",
+   "opts": [
+    {
+     "t": "A five-minute hug"
+    },
+    {
+     "t": "A home-cooked lunch"
+    },
+    {
+     "t": "A bedtime phone call"
+    },
+    {
+     "t": "A lift up the stairs"
+    }
+   ],
+   "answer": 0,
+   "why": "Many meet at underground stations. One man who had given 34 of them said he always styles his hair and puts on perfume and make-up first.",
+   "link": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/06/06/man-mums-in-china-sell-five-minute-hugs-for-us7-gain-popularity-among-lonely-women",
+   "img": "https://apicms.thestar.com.my/uploads/images/2025/06/06/3351883.jpg"
+  },
+  "subject": "man mums",
+  "half": "online",
+  "stage": "niche",
+  "area": "habits",
+  "hosts": [
+   "thestar.com.my",
+   "daoinsights.com"
+  ],
+  "urls": [
+   "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/06/06/man-mums-in-china-sell-five-minute-hugs-for-us7-gain-popularity-among-lonely-women",
+   "https://daoinsights.com/news/why-are-chinese-women-paying-50-rmb-for-a-hug-from-man-mums/"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "reason",
+   "g": "trending",
+   "tag": "Internet famous",
+   "about": "Valko",
+   "prompt": "In 2026 a dating game showed off a new werewolf boyfriend. Players were so angry that he was cancelled about a week later. What was the main complaint?",
+   "opts": [
+    {
+     "t": "He was already married in the story"
+    },
+    {
+     "t": "He'd take time from the older boyfriends"
+    },
+    {
+     "t": "He looked too much like a real actor"
+    },
+    {
+     "t": "He only turned up at full moon"
+    }
+   ],
+   "answer": 1,
+   "why": "The studio promised never to add another boyfriend. Then the players who had liked the werewolf filled its pages with messages begging for him back.",
+   "link": "https://www.dexerto.com/gaming/chinese-romance-game-cancels-new-love-interest-after-fans-mail-cow-poo-to-devs-in-protest-3381289/",
+   "img": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/06/30/New-Love-and-Deepspace-character.jpg"
+  },
+  "subject": "Valko",
+  "half": "online",
+  "stage": "established",
+  "area": "games",
+  "hosts": [
+   "dexerto.com",
+   "kotaku.com"
+  ],
+  "urls": [
+   "https://www.dexerto.com/gaming/chinese-romance-game-cancels-new-love-interest-after-fans-mail-cow-poo-to-devs-in-protest-3381289/",
+   "https://kotaku.com/love-and-deepspace-devs-decide-to-cancel-new-werewolf-love-interest-after-fans-reportedly-send-them-cow-shit-2000711611"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "chimp grass earrings",
+   "prompt": "Some chimps at a sanctuary in Zambia wear a blade of grass in one ear, for no clear reason. Where might one group have got the idea?",
+   "opts": [
+    {
+     "t": "Keepers cleaning their own ears"
+    },
+    {
+     "t": "Tourists wearing long earrings"
+    },
+    {
+     "t": "Birds collecting grass for nests"
+    },
+    {
+     "t": "A vet checking them for ticks"
+    }
+   ],
+   "answer": 0,
+   "why": "The first known trendsetter was a chimp called Julie, back in 2010. The newer group took the fashion further and wore grass at the other end too.",
+   "link": "https://www.uu.nl/en/news/a-pointless-fashion-trend-chimpanzees-wear-blades-of-grass-in-their-ears-and-rears",
+   "img": "https://www.uu.nl/sites/default/files/Image5_klein.jpg?mt=1751888224"
+  },
+  "subject": "chimp grass earrings",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "uu.nl",
+   "livescience.com"
+  ],
+  "urls": [
+   "https://www.uu.nl/en/news/a-pointless-fashion-trend-chimpanzees-wear-blades-of-grass-in-their-ears-and-rears",
+   "https://www.livescience.com/animals/land-mammals/chimps-develop-fashion-trend-by-shoving-grass-in-their-ears-and-in-their-butts"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "World Stone Skimming Championships",
+   "prompt": "At the 2025 world stone skimming contest in Scotland, a few players were thrown out for cheating. What had they done?",
+   "opts": [
+    {
+     "t": "Coated their stones in candle wax"
+    },
+    {
+     "t": "Glued two thin stones together"
+    },
+    {
+     "t": "Hid an extra throw behind a splash"
+    },
+    {
+     "t": "Secretly made their stones rounder"
+    }
+   ],
+   "answer": 3,
+   "why": "The man in charge is known as the Toss Master, and stones are checked with a tool called the 'ring of truth'. The cheats owned up as soon as he asked them.",
+   "link": "https://www.popsci.com/science/stone-skipping-scandal/",
+   "img": "https://www.popsci.com/wp-content/uploads/2025/09/Skimming-Stone-Measure-Tool.jpg?w=1200"
+  },
+  "subject": "World Stone Skimming Championships",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "hobbies",
+  "hosts": [
+   "popsci.com",
+   "explorersweb.com"
+  ],
+  "urls": [
+   "https://www.popsci.com/science/stone-skipping-scandal/",
+   "https://explorersweb.com/world-stone-skimming-championship-cheating/"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Gävle goat",
+   "prompt": "Every Christmas a Swedish town builds a giant straw goat, and guards protect it from people who want it gone. Who got past them in 2023?",
+   "opts": [
+    {
+     "t": "Real goats from a nearby farm"
+    },
+    {
+     "t": "Birds who wanted a snack"
+    },
+    {
+     "t": "Children playing hide and seek"
+    },
+    {
+     "t": "Mice looking for a warm bed"
+    }
+   ],
+   "answer": 1,
+   "why": "A wet summer had left extra grain in the straw. The goat's official spokesperson said he was still handsome, but looked a bit like a punk rocker.",
+   "link": "https://www.npr.org/2023/12/22/1221362676/this-40-foot-goat-has-been-burned-battered-and-bruised-will-it-survive-the-birds",
+   "img": "https://media.npr.org/include/images/facebook-default-wide-s1400-c85.jpg"
+  },
+  "subject": "Gävle goat",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "rituals",
+  "hosts": [
+   "npr.org",
+   "neatorama.com"
+  ],
+  "urls": [
+   "https://www.npr.org/2023/12/22/1221362676/this-40-foot-goat-has-been-burned-battered-and-bruised-will-it-survive-the-birds",
+   "https://neatorama.com/2023/12/18/The-2023-Gvle-Goat-Faces-a-Different-Danger"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Mari Lwyd",
+   "prompt": "It's Christmas in Wales. You open the door to a singing group with a horse's skull on a pole, covered in ribbons. What do they want from you first?",
+   "opts": [
+    {
+     "t": "A battle of rhymes"
+    },
+    {
+     "t": "A carrot for the horse"
+    },
+    {
+     "t": "A lock of your hair"
+    },
+    {
+     "t": "A dance on the doorstep"
+    }
+   ],
+   "answer": 0,
+   "why": "It's called the Mari Lwyd. After the back and forth it gets let in, the singers are given cakes and ale, and the horse causes some trouble before the next house.",
+   "link": "https://www.atlasobscura.com/articles/mari-lwyd-wales-horse-skull-holidays",
+   "img": "https://www.horniman.ac.uk/wp-content/uploads/2022/11/Mari-Lwyd-banner-test.jpg"
+  },
+  "subject": "Mari Lwyd",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "rituals",
+  "hosts": [
+   "atlasobscura.com",
+   "horniman.ac.uk"
+  ],
+  "urls": [
+   "https://www.atlasobscura.com/articles/mari-lwyd-wales-horse-skull-holidays",
+   "https://www.horniman.ac.uk/story/the-mystery-of-mari-lwyd/"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "backstory",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "tempest prognosticator",
+   "prompt": "In 1851 an English doctor showed off a machine that rang a bell when a storm was coming. What was inside, doing the work?",
+   "opts": [
+    {
+     "t": "Frogs on tiny ladders"
+    },
+    {
+     "t": "Mice afraid of thunder"
+    },
+    {
+     "t": "Leeches in little bottles"
+    },
+    {
+     "t": "Snails on a glass slope"
+    }
+   ],
+   "answer": 2,
+   "why": "He called them his 'jury', and set the bottles in a circle so that nobody inside would suffer 'the affliction of solitary confinement'.",
+   "link": "https://www.vice.com/en/article/the-device-that-tried-to-predict-the-weather-with-leeches/",
+   "img": "https://www.vice.com/wp-content/uploads/sites/2/2022/01/1641935393143-gettyimages-1127365444.jpeg?resize=2000,1338"
+  },
+  "subject": "tempest prognosticator",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "history",
+  "hosts": [
+   "vice.com",
+   "wikipedia.org"
+  ],
+  "urls": [
+   "https://www.vice.com/en/article/the-device-that-tried-to-predict-the-weather-with-leeches/",
+   "https://en.wikipedia.org/wiki/Tempest_prognosticator"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "rainbow lizard pizza",
+   "prompt": "Finish the sentence",
+   "clue": "Lizards at a beach resort in Togo kept stealing pizza from tourists, so scientists gave them two kinds to choose from. The lizards _____.",
+   "opts": [
+    {
+     "t": "Only ate the burnt crusts"
+    },
+    {
+     "t": "Only ate the four-cheese one"
+    },
+    {
+     "t": "Picked off all the olives"
+    },
+    {
+     "t": "Dragged both under a sunbed"
+    }
+   ],
+   "answer": 1,
+   "why": "Some climbed down from trees to get to it. The scientists think the strong smell may be what pulls them in, and followed some of the lizards for years.",
+   "link": "https://www.popsci.com/science/ig-nobel-prizes-2025/",
+   "img": "https://www.popsci.com/wp-content/uploads/2025/09/upside-down-bat.png?quality=85&w=1200"
+  },
+  "subject": "rainbow lizard pizza",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "popsci.com",
+   "rnz.co.nz"
+  ],
+  "urls": [
+   "https://www.popsci.com/science/ig-nobel-prizes-2025/",
+   "https://www.rnz.co.nz/news/world/573556/ig-nobel-prizes-celebrate-pizza-eating-lizards-drunk-bats-and-garlic-flavoured-breast-milk"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "cigar factory readers",
+   "prompt": "In Cuban cigar factories, one person sits on a stage in front of the workers, and it isn't to roll cigars. What are they doing?",
+   "opts": [
+    {
+     "t": "Smelling every tenth cigar"
+    },
+    {
+     "t": "Reading novels out loud"
+    },
+    {
+     "t": "Playing slow songs to keep time"
+    },
+    {
+     "t": "Watching for sleeping workers"
+    }
+   ],
+   "answer": 1,
+   "why": "The workers choose the reader by vote. If they like what they hear, they rattle their cutters. If they don't, they may drop them on the floor.",
+   "link": "https://mentalfloss.com/article/71485/lectores-who-read-cubas-cigar-rollers",
+   "img": "https://images2.minutemediacdn.com/image/upload/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/shape/cover/sport/pretexts-8b2244adee2e0a7a00292f47ad2511b2.jpg"
+  },
+  "subject": "cigar factory readers",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "habits",
+  "hosts": [
+   "mentalfloss.com",
+   "nbcnews.com"
+  ],
+  "urls": [
+   "https://mentalfloss.com/article/71485/lectores-who-read-cubas-cigar-rollers",
+   "https://www.nbcnews.com/news/latino/love-job-reading-cigar-workers-cuba-rcna1335"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "means",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Swansea road sign",
+   "prompt": "A council in Wales put up a road sign in English and Welsh. The English part said no heavy trucks. What did the Welsh part say?",
+   "opts": [
+    {
+     "t": "Please ask Gareth, he speaks Welsh"
+    },
+    {
+     "t": "Your Welsh text will go here"
+    },
+    {
+     "t": "Beware of the sleeping sheep"
+    },
+    {
+     "t": "I'm not in the office right now"
+    }
+   ],
+   "answer": 3,
+   "why": "The council had emailed its translator and got an automatic reply in Welsh. Nobody there realised what it meant, so it went straight onto the sign.",
+   "link": "https://gulfnews.com/world/europe/warning-sign-in-welsh-not-meant-for-drivers-1.141604",
+   "img": "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2008/11/01/sign.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctYWdlLTIwMDgucG5n&enable=upscale&s=e4d8573cbcab9510a519f9d718b67b47"
+  },
+  "subject": "Swansea road sign",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "language",
+  "hosts": [
+   "gulfnews.com",
+   "theguardian.com"
+  ],
+  "urls": [
+   "https://gulfnews.com/world/europe/warning-sign-in-welsh-not-meant-for-drivers-1.141604",
+   "https://www.theguardian.com/theguardian/2008/nov/01/5"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "scene",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "Els Enfarinats",
+   "prompt": "It's 28 December in a small Spanish town. People in army clothes are throwing flour and eggs under a cloud of fireworks. What are they pretending to do?",
+   "opts": [
+    {
+     "t": "Bake the world's biggest cake"
+    },
+    {
+     "t": "Take over the town until sunset"
+    },
+    {
+     "t": "Chase winter into the sea"
+    },
+    {
+     "t": "Win back a stolen recipe"
+    }
+   ],
+   "answer": 1,
+   "why": "Once in charge, they make up silly laws, such as a fine for walking on the pavement. The money goes to charity.",
+   "link": "https://abc13.com/post/els-enfarinats-spain-festival-annual-mock-coup-holy-innocents-day/12635533/",
+   "img": "https://cdn.abcotvs.com/dip/images/12635535_123122-ktrk-reuters-spain-festival-desi-SAT-vid.jpg?w=1600"
+  },
+  "subject": "Els Enfarinats",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "rituals",
+  "hosts": [
+   "abc13.com",
+   "euronews.com"
+  ],
+  "urls": [
+   "https://abc13.com/post/els-enfarinats-spain-festival-annual-mock-coup-holy-innocents-day/12635533/",
+   "https://www.euronews.com/2025/12/28/els-enfarinats-revelers-battle-with-flour-and-eggs-in-traditional-spanish-festival"
+  ],
+  "made": "2026-12-24",
+  "score": 24
+ },
+ {
+  "q": {
+   "f": "finish",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "car-licking moose",
+   "prompt": "Finish the sentence",
+   "clue": "Road signs in a national park in Canada once gave drivers this order: 'Do not let moose _____.'",
+   "opts": [
+    {
+     "t": "Follow you home"
+    },
+    {
+     "t": "Share your lunch"
+    },
+    {
+     "t": "Lick your car"
+    },
+    {
+     "t": "Use the bus stop"
+    }
+   ],
+   "answer": 2,
+   "why": "They love the road salt that splashes onto cars, and will even go for the mirrors. If one starts walking up to you, the park says to just drive away.",
+   "link": "https://www.theweathernetwork.com/en/news/nature/animals/moose-beware-dont-lick-cars-youve-been-warned-jasper-national-park-alberta",
+   "img": "https://images.twnmm.com/c55i45ef3o2a/3dUXRjLvc4h8Uk4m6N2QZR/9dfc4e59fb42abfdb1821554740a1b73/MooseSign.jpg?fm=jpg&q=80"
+  },
+  "subject": "car-licking moose",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "nature",
+  "hosts": [
+   "theweathernetwork.com",
+   "dailyhive.com"
+  ],
+  "urls": [
+   "https://www.theweathernetwork.com/en/news/nature/animals/moose-beware-dont-lick-cars-youve-been-warned-jasper-national-park-alberta",
+   "https://dailyhive.com/edmonton/jasper-dont-let-moose-lick-cars"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ },
+ {
+  "q": {
+   "f": "crowd",
+   "g": "world",
+   "tag": "Rabbit hole",
+   "about": "sluggard wakers",
+   "prompt": "In old England, a man walks around during a long sermon with a pole: a brass knob on one end, a fox tail on the other. Who is he after?",
+   "opts": [
+    {
+     "t": "Children hiding under the seats"
+    },
+    {
+     "t": "Anyone singing out of tune"
+    },
+    {
+     "t": "People who have fallen asleep"
+    },
+    {
+     "t": "Bats hanging from the roof"
+    }
+   ],
+   "answer": 2,
+   "why": "Men got a knock on the head with the hard end. Women got a gentle tickle with the fluffy one. The same man often had to chase stray dogs away too.",
+   "link": "https://www.amusingplanet.com/2020/03/forgotten-jobs-dog-whipper-and-sluggard.html",
+   "img": "https://cdn.mos.cms.futurecdn.net/mjJ8t6VpqhpdyZfPn5xVGT-2222-80.jpg"
+  },
+  "subject": "sluggard wakers",
+  "half": "world",
+  "stage": "evergreen",
+  "area": "history",
+  "hosts": [
+   "amusingplanet.com",
+   "countrylife.co.uk"
+  ],
+  "urls": [
+   "https://www.amusingplanet.com/2020/03/forgotten-jobs-dog-whipper-and-sluggard.html",
+   "https://www.countrylife.co.uk/culture/what-happened-to-bottom-knockers-canine-bothering-dog-whippers-and-grime-caked-mudlarks"
+  ],
+  "made": "2026-12-24",
+  "score": 29
+ }
+]
