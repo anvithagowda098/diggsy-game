@@ -1,155 +1,142 @@
 {
   "n": 15,
   "date": "2026-12-24",
-  "drop": "2026-12-24T14:30:00Z",
   "dataDate": "2026-12-22",
   "rounds": [
     {
       "kind": "quiz",
       "q": {
-        "f": "scene",
+        "f": "blank",
         "g": "trending",
-        "tag": "Blowing up",
-        "about": "microdrama",
-        "prompt": "Your friend says they watched 60 episodes of a drama on one bus ride, and they're not lying. How?",
+        "prompt": "Fill in the headline",
         "opts": [
           {
-            "t": "It plays at ten times the speed"
+            "t": "Minecraft Live"
           },
           {
-            "t": "Every episode lasts about a minute"
+            "t": "iShowSpeed"
           },
           {
-            "t": "Each episode is just one photo"
+            "t": "Arknights: Endfield"
           },
           {
-            "t": "They only read the subtitles"
+            "t": "Big Guy"
           }
         ],
         "answer": 1,
-        "why": "They're called microdramas: shot upright for phones, full of cliffhangers, and famous for billionaire romances and werewolf love triangles.",
-        "link": "https://mashable.com/life/tiktok-to-die-for-love-musical-barlow-bear",
-        "img": "https://helios-i.mashable.com/imagery/articles/01mxWIIZN4uXtkJRdlDY07X/hero-image.fill.size_1200x675.v1797886561.jpg"
+        "why": "Have you heard? iShowSpeed gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO",
+        "link": "https://www.tubefilter.com/2026/12/18/have-you-heard-ishowspeed-balun-twitch-chat-gta-vi-bereal/",
+        "clue": "Have you heard? _____ gets his kicks, Twitch chat gets into ‘GTA VI’, and BeReal gets a new CEO"
       }
     },
     {
       "kind": "quiz",
       "q": {
-        "f": "reason",
+        "f": "where",
         "g": "trending",
-        "tag": "Niche corner",
-        "about": "reality shifting",
-        "prompt": "In lockdown, some Harry Potter fans tried to get to Hogwarts without leaving their beds. How?",
+        "prompt": "Where did “Bazooka” take off?",
         "opts": [
           {
-            "t": "By posting letters to owl sanctuaries"
+            "t": "Instagram"
           },
           {
-            "t": "By sleeping to train sounds on a loop"
+            "t": "TikTok"
           },
           {
-            "t": "By painting their ceilings like the hall"
+            "t": "Discord"
           },
           {
-            "t": "By hypnotising themselves before sleep"
+            "t": "Reddit"
           }
         ],
-        "answer": 3,
-        "why": "They call it reality shifting, and fans of other stories soon picked it up too. Scientists say nobody actually goes anywhere.",
-        "link": "https://www.vulture.com/article/harry-potter-fans-are-using-ai-to-make-their-own-hogwarts.html",
-        "img": "https://pyxis.nymag.com/v1/imgs/78a/78d/a20fa3efeed8f342b0fcbd775a88e5daa9-harry-potter-fans-ai.1x.rsocial.w1200.gif"
+        "answer": 1,
+        "why": "\"Bazooka\" is a single by American rapper Miami XO, released independently on December 29, 2025. It quickly went viral, initially gaining traction on SoundCloud before spreading to platforms YouTube, TikTok and Twitter.",
+        "link": "https://en.wikipedia.org/wiki/Bazooka_(song)"
       }
     },
     {
       "kind": "quiz",
       "q": {
-        "f": "means",
+        "f": "why",
         "g": "trending",
-        "tag": "Blowing up",
-        "about": "pleccative numbers",
-        "prompt": "In November 2026 someone online announced they'd invented the 'pleccative', and people lost it. What is one?",
+        "prompt": "Why is “Cliff Booth” trending?",
         "opts": [
           {
-            "t": "A number that's neither plus nor minus"
+            "t": "___ is still the coolest guy in Hollywood movie review: ___ is still the coolest guy in Hollywood"
           },
           {
-            "t": "A pasta shape with no edges"
+            "t": "Aaron Parnas warns that fake AI-generated clips are now hard to tell apart from real footage."
           },
           {
-            "t": "A pet that's half cat, half app"
+            "t": "‘___’ bosses promise ‘the same smutty show’ in ___ 2 as Shane and Ilya ‘grow up a bit’ (exclusive)"
           },
           {
-            "t": "A chord nobody can play twice"
+            "t": "‘___ but ___: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie"
           }
         ],
         "answer": 0,
-        "why": "You write it with a little vertical line in front. Within days people were building real equations and arguing about whether the maths could work.",
-        "link": "https://knowyourmeme.com/memes/pleccative-numbers",
-        "img": "https://i.kym-cdn.com/entries/icons/mobile/000/057/901/pleccativenumberscover.jpg"
+        "why": "Cliff Booth is still the coolest guy in Hollywood movie review: Cliff Booth is still the coolest guy in Hollywood",
+        "link": "https://www.rte.ie/entertainment/movie-reviews/2026/1223/1600296-cliff-booth-is-still-the-coolest-guy-in-hollywood/"
       }
     },
     {
       "kind": "quiz",
       "q": {
-        "f": "backstory",
-        "g": "world",
-        "tag": "Rabbit hole",
-        "about": "the sting pain index",
-        "prompt": "There's a proper scientific scale for the pain of insect stings. How did the man behind it work it out?",
+        "f": "memepic",
+        "g": "trending",
+        "prompt": "Name this meme",
         "opts": [
           {
-            "t": "He filmed a thousand nervous hikers"
+            "t": "Malfoid"
           },
           {
-            "t": "He measured how loudly people yelled"
+            "t": "6-7"
           },
           {
-            "t": "He asked beekeepers to keep diaries"
+            "t": "Italian brainrot"
           },
           {
-            "t": "He got stung, about a thousand times"
-          }
-        ],
-        "answer": 3,
-        "why": "Justin Schmidt used a honey bee as the middle of the scale. Near the top is the bullet ant, and the advice is simple: never get stung by one.",
-        "link": "https://en.wikipedia.org/wiki/Schmidt_sting_pain_index",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Schmidt_-_Filippo_Turetta.jpg/500px-Schmidt_-_Filippo_Turetta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    },
-    {
-      "kind": "quiz",
-      "q": {
-        "f": "reason",
-        "g": "world",
-        "tag": "Rabbit hole",
-        "about": "spite houses",
-        "prompt": "In the 1880s a rich New Yorker built a house five feet wide, then lived in it for years. Why bother?",
-        "opts": [
-          {
-            "t": "To win a bet with his brother"
-          },
-          {
-            "t": "To fit a very long painting"
-          },
-          {
-            "t": "To ruin his neighbour's view"
-          },
-          {
-            "t": "To dodge a tax on windows"
+            "t": "Aura farming"
           }
         ],
         "answer": 2,
-        "why": "Joseph Richardson hated attention, and the house made him famous. There's a whole family of these, and they're called spite houses.",
-        "link": "https://blog.newspapers.com/the-bizarre-manhattan-home-built-out-of-spite/",
-        "img": "https://blog.newspapers.com/wp-content/uploads/2026/11/SpiteHouse_FtImage.jpg"
+        "why": "Italian brainrot is a series of internet memes that emerged in early 2025 characterized by AI-generated absurd and surrealist images of creatures who are mostly given Italian-inspired names.",
+        "link": "https://en.wikipedia.org/wiki/Italian_brainrot",
+        "pic": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Italian_brainrot_characters.png/500px-Italian_brainrot_characters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "whatis",
+        "g": "trending",
+        "prompt": "What is “Give Me Some Sugah”?",
+        "opts": [
+          {
+            "t": "2025 Marvel Studios film"
+          },
+          {
+            "t": "2026 Spanish film"
+          },
+          {
+            "t": "2026 film by Brad Bird"
+          },
+          {
+            "t": "2026 American film"
+          }
+        ],
+        "answer": 3,
+        "why": "Give Me Some Sugah is a 2026 American drama film directed by Tasha Smith and written by Randy Brown. It is based on the true story of Chicago bakery owner Lenore Lindsey and produced by DeVon Franklin and Tyler Perry.",
+        "link": "https://en.wikipedia.org/wiki/Give_Me_Some_Sugah"
       }
     }
   ],
   "hole": {
-    "title": "Webdriver Torso",
-    "extract": "Webdriver Torso is a YouTube automated performance testing account that became famous in 2014 for speculations about its (then unexplained) nature and jokes featured in some of its videos. The channel began uploading videos in September 2013, consisting of simple slides accompanied by beeps.",
-    "link": "https://en.wikipedia.org/wiki/Webdriver_Torso",
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Webdriver_Torso_Slide.tiff/lossless-page1-500px-Webdriver_Torso_Slide.tiff.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "title": "McKenzie & Willis Store",
+    "extract": "The McKenzie & Willis Store was demolished after the 2011 Christchurch earthquake, but its facade was kept and restored. McKenzie & Willis facade is a building facade in Christchurch, New Zealand. The building was constructed in 1910 for a furniture retailer and continued to be used for furniture retail until the 2010 and 2011 Christchurch earthquakes occurred, which caused damage to the building.",
+    "link": "https://en.wikipedia.org/wiki/McKenzie_%26_Willis_Store",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/McKenzie_%26_Willis_Store%2C_Christchurch%2C_New_Zealand.jpg/500px-McKenzie_%26_Willis_Store%2C_Christchurch%2C_New_Zealand.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
-  "builtAt": "2026-12-23T13:21:57.754Z"
+  "builtAt": "2026-12-23T19:53:42.977Z"
 }
