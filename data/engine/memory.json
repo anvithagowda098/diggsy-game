@@ -57,6 +57,10 @@
     {
      "on": "2026-12-23",
      "asked": "Where did “Italian brainrot” take off?"
+    },
+    {
+     "on": "2026-12-24",
+     "asked": "Name this meme"
     }
    ]
   },
@@ -917,6 +921,10 @@
     {
      "on": "2026-12-18",
      "asked": "Where did “Bazooka” take off?"
+    },
+    {
+     "on": "2026-12-24",
+     "asked": "Where did “Bazooka” take off?"
     }
    ]
   },
@@ -1180,6 +1188,10 @@
     },
     {
      "on": "2026-12-23",
+     "asked": "Fill in the headline"
+    },
+    {
+     "on": "2026-12-24",
      "asked": "Fill in the headline"
     }
    ]
@@ -3888,6 +3900,12 @@
    ],
    "urls": [
     "https://publicdomainreview.org/essay/animal-vegetable-lamb"
+   ],
+   "used": [
+    {
+     "on": "2026-12-25",
+     "asked": "In the Middle Ages, word spread of a plant in Central Asia with a very odd fruit. What grew on the stalk?"
+    }
    ]
   },
   {
@@ -5220,6 +5238,169 @@
    ],
    "urls": [
     "https://www.sixthtone.com/news/1019323/Quick Thrills or Hard-Won Catharsis"
+   ]
+  },
+  {
+   "subject": "Cliff Booth",
+   "first": "2026-12-24",
+   "last": "2026-12-24",
+   "heat": [
+    [
+     "2026-12-24",
+     1
+    ]
+   ],
+   "urls": [
+    "https://www.rte.ie/entertainment/movie-reviews/2026/1223/1600296-cliff-booth-is-still-the-coolest-guy-in-hollywood/"
+   ],
+   "used": [
+    {
+     "on": "2026-12-24",
+     "asked": "Why is “Cliff Booth” trending?"
+    }
+   ]
+  },
+  {
+   "subject": "Give Me Some Sugah",
+   "first": "2026-12-24",
+   "last": "2026-12-24",
+   "heat": [
+    [
+     "2026-12-24",
+     1
+    ]
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Give_Me_Some_Sugah"
+   ],
+   "used": [
+    {
+     "on": "2026-12-24",
+     "asked": "What is “Give Me Some Sugah”?"
+    }
+   ]
+  },
+  {
+   "subject": "McKenzie & Willis Store",
+   "first": "2026-12-24",
+   "last": "2026-12-24",
+   "heat": [
+    [
+     "2026-12-24",
+     1
+    ]
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/McKenzie_%26_Willis_Store"
+   ],
+   "used": [
+    {
+     "on": "2026-12-24",
+     "asked": "rabbit hole"
+    }
+   ]
+  },
+  {
+   "subject": "slopaganda",
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "heat": [
+    [
+     "2026-12-25",
+     2
+    ]
+   ],
+   "urls": [
+    "https://www.aljazeera.com/news/2026/12/1/slopaganda-wins-oxford-word-of-the-year-amid-rising-fears-of-ai-influence"
+   ],
+   "used": [
+    {
+     "on": "2026-12-25",
+     "asked": "Oxford's word of the year for 2026 is 'slopaganda'. What is it?"
+    }
+   ]
+  },
+  {
+   "subject": "Gävle goat",
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "heat": [
+    [
+     "2026-12-25",
+     2
+    ]
+   ],
+   "urls": [
+    "https://www.npr.org/2023/12/22/1221362676/this-40-foot-goat-has-been-burned-battered-and-bruised-will-it-survive-the-birds",
+    "https://neatorama.com/2023/12/18/The-2023-Gvle-Goat-Faces-a-Different-Danger"
+   ],
+   "used": [
+    {
+     "on": "2026-12-25",
+     "asked": "Every Christmas a Swedish town builds a giant straw goat, and guards protect it from people who want it gone. Who got past them in 2023?"
+    }
+   ]
+  },
+  {
+   "subject": "365 buttons",
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "heat": [
+    [
+     "2026-12-25",
+     2
+    ]
+   ],
+   "urls": [
+    "https://www.euronews.com/2026/01/09/what-is-365-buttons-everything-you-need-to-know-about-2026s-first-viral-tiktok-trend",
+    "https://knowyourmeme.com/memes/365-buttons"
+   ],
+   "used": [
+    {
+     "on": "2026-12-25",
+     "asked": "A woman said she was getting 365 buttons for 2026, one for each day. Strangers kept asking what she'd do with them. What did she tell them?"
+    }
+   ]
+  },
+  {
+   "subject": "tempest prognosticator",
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "heat": [
+    [
+     "2026-12-25",
+     2
+    ]
+   ],
+   "urls": [
+    "https://www.vice.com/en/article/the-device-that-tried-to-predict-the-weather-with-leeches/",
+    "https://en.wikipedia.org/wiki/Tempest_prognosticator"
+   ],
+   "used": [
+    {
+     "on": "2026-12-25",
+     "asked": "In 1851 an English doctor showed off a machine that rang a bell when a storm was coming. What was inside, doing the work?"
+    }
+   ]
+  },
+  {
+   "subject": "Waldspirale",
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "heat": [
+    [
+     "2026-12-25",
+     1
+    ]
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Waldspirale"
+   ],
+   "used": [
+    {
+     "on": "2026-12-25",
+     "asked": "rabbit hole"
+    }
    ]
   }
  ]

@@ -1,0 +1,155 @@
+{
+  "n": 17,
+  "date": "2026-12-25",
+  "drop": "2026-12-25T14:30:00Z",
+  "dataDate": "2026-12-23",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "backstory",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "tempest prognosticator",
+        "prompt": "In 1851 an English doctor showed off a machine that rang a bell when a storm was coming. What was inside, doing the work?",
+        "opts": [
+          {
+            "t": "Frogs on tiny ladders"
+          },
+          {
+            "t": "Mice afraid of thunder"
+          },
+          {
+            "t": "Leeches in little bottles"
+          },
+          {
+            "t": "Snails on a glass slope"
+          }
+        ],
+        "answer": 2,
+        "why": "He called them his 'jury', and set the bottles in a circle so that nobody inside would suffer 'the affliction of solitary confinement'.",
+        "link": "https://www.vice.com/en/article/the-device-that-tried-to-predict-the-weather-with-leeches/",
+        "img": "https://www.vice.com/wp-content/uploads/sites/2/2022/01/1641935393143-gettyimages-1127365444.jpeg?resize=2000,1338"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "scene",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "Vegetable Lamb of Tartary",
+        "prompt": "In the Middle Ages, word spread of a plant in Central Asia with a very odd fruit. What grew on the stalk?",
+        "opts": [
+          {
+            "t": "A real, living lamb"
+          },
+          {
+            "t": "A small sleeping bird"
+          },
+          {
+            "t": "A face that whispered"
+          },
+          {
+            "t": "A ball of cold fire"
+          }
+        ],
+        "answer": 0,
+        "why": "It was said to be tied to the stem by a cord, eating all the grass it could reach until it starved. One theory is that people were trying to explain cotton.",
+        "link": "https://publicdomainreview.org/essay/animal-vegetable-lamb",
+        "img": "https://pdr-assets.b-cdn.net/essays/animal-vegetable-lamb/vegetable-lamb-thumb.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "crowd",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "Gävle goat",
+        "prompt": "Every Christmas a Swedish town builds a giant straw goat, and guards protect it from people who want it gone. Who got past them in 2023?",
+        "opts": [
+          {
+            "t": "Real goats from a nearby farm"
+          },
+          {
+            "t": "Birds who wanted a snack"
+          },
+          {
+            "t": "Children playing hide and seek"
+          },
+          {
+            "t": "Mice looking for a warm bed"
+          }
+        ],
+        "answer": 1,
+        "why": "A wet summer had left extra grain in the straw. The goat's official spokesperson said he was still handsome, but looked a bit like a punk rocker.",
+        "link": "https://www.npr.org/2023/12/22/1221362676/this-40-foot-goat-has-been-burned-battered-and-bruised-will-it-survive-the-birds",
+        "img": "https://media.npr.org/include/images/facebook-default-wide-s1400-c85.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "reason",
+        "g": "trending",
+        "tag": "Internet famous",
+        "about": "365 buttons",
+        "prompt": "A woman said she was getting 365 buttons for 2026, one for each day. Strangers kept asking what she'd do with them. What did she tell them?",
+        "opts": [
+          {
+            "t": "You'll all find out in December"
+          },
+          {
+            "t": "My grandmother made me promise"
+          },
+          {
+            "t": "Get your own buttons and see"
+          },
+          {
+            "t": "It only has to make sense to me"
+          }
+        ],
+        "answer": 3,
+        "why": "Tamara had said she was scared of time and wanted to notice it more. Her reply became a motto, and even the Empire State Building's account borrowed it.",
+        "link": "https://www.euronews.com/2026/01/09/what-is-365-buttons-everything-you-need-to-know-about-2026s-first-viral-tiktok-trend",
+        "img": "https://images.euronews.com/articles/stories/09/60/75/13/1200x675_cmsv2_d540e09c-5756-5948-904e-a2620ff37662-9607513.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "tag": "Blowing up",
+        "about": "slopaganda",
+        "prompt": "Oxford's word of the year for 2026 is 'slopaganda'. What is it?",
+        "opts": [
+          {
+            "t": "Free food handed out at rallies"
+          },
+          {
+            "t": "Fan art of world leaders in love"
+          },
+          {
+            "t": "Adverts written by bored interns"
+          },
+          {
+            "t": "AI-made junk that pushes an agenda"
+          }
+        ],
+        "answer": 3,
+        "why": "It beat doomerism, microdrama and postliterate. Oddly, a magazine had already used the word in 1925, for lazy Hollywood gossip.",
+        "link": "https://www.aljazeera.com/news/2026/12/1/slopaganda-wins-oxford-word-of-the-year-amid-rising-fears-of-ai-influence",
+        "img": "https://www.aljazeera.com/wp-content/uploads/2026/11/GettyImages-2158370531-1793597602.jpg?resize=1920%2C1440"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Waldspirale",
+    "extract": "The Waldspirale is a residential building complex in Darmstadt, Germany, built in the 1990s. The name translates into English as forest spiral, reflecting both the general plan of the building and the fact that it has a green roof.",
+    "link": "https://en.wikipedia.org/wiki/Waldspirale",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Waldspirale_Darmstadt_-_Hundertwasser-Haus.JPG/500px-Waldspirale_Darmstadt_-_Hundertwasser-Haus.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-24T19:41:39.043Z"
+}
