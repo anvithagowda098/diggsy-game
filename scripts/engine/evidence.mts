@@ -172,7 +172,7 @@ export function likeliest(urls: string[], subject: string, max: number): string[
 }
 
 /** `all` is everything found today: a passing mention elsewhere is often the best second source. */
-export async function evidence(j: Judged, all: Find[] = []): Promise<Evidence | null> {
+export async function evidence(j: Judged, all: Find[] = [], max?: number): Promise<Evidence | null> {
   let a: Proof | null = null;
   for (const f of j.finds.slice(0, 3)) {
     const text = f.host === "wikipedia.org" ? (await wikipedia(f.title).catch(() => []))[0]?.text : await article(f.url);
@@ -223,5 +223,5 @@ export async function evidence(j: Judged, all: Find[] = []): Promise<Evidence | 
   if (!b) return null;
   let img = await shows(j.finds.find((f) => f.img)?.img);
   for (const p of [first, b]) if (!img) img = await shows((await preview(p.url).catch(() => null))?.img);
-  return { a: { ...a, text: passage(a.text, j.subject) }, b: { ...b, text: passage(b.text, j.subject) }, img };
+  return { a: { ...a, text: passage(a.text, j.subject, max) }, b: { ...b, text: passage(b.text, j.subject, max) }, img };
 }
