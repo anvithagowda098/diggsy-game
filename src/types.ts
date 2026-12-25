@@ -105,3 +105,18 @@ export type Item = { title: string; sub: string; value: number; link: string; im
 export type Pool = { id: PoolId; builtAt: string; items: Item[] };
 
 export type LaneId = Genre;
+
+// ---------- the typed practice rounds (/train/) ----------
+
+/**
+ * One answer you can type. n: its name, v: how many people a day look it up on Wikipedia,
+ * w: how well known it is (v blended with how many languages cover it),
+ * a: other names, d: one line about it, i: a picture (thumb.wikimedia.org/wikipedia/...),
+ * t: the article's title when it isn't just the name, x: fine to say, but not one we teach.
+ */
+export type GymItem = { n: string; v: number; w: number; a?: string[]; d?: string; i?: string; t?: string; x?: 1 };
+/** Items run from best to least known. Countries come with their own prompts: which items fit each. */
+export type GymAsk = { k: string; p: string; m: number[] };
+export type GymFile = { id: string; items: GymItem[]; asks?: GymAsk[] };
+/** public/gym/index.json: the prompts there are. obv: good for "what would everyone say", easy: a fair one to open with. */
+export type GymList = { id: string; prompt: string; icon: string; color: string; strip?: string[]; obv?: boolean; easy?: boolean };

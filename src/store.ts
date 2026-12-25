@@ -22,6 +22,8 @@ export type State = {
   burrow: Find[]; // saved finds, newest first
   bests: Record<string, number>; // best run in each endless lane
   runs: number; // endless runs played
+  asked: string[]; // Train prompts they had lately, newest first
+  taught: Record<string, string[]>; // answers Train has shown them, by list
   seen: number; // Scroll cards seen
   intro: boolean; // has seen the welcome screen
   days: number; // different days they've opened Diggsy
@@ -30,7 +32,7 @@ export type State = {
 
 const KEY = "diggsy:v1";
 const MAX_SHIELDS = 2;
-const fresh = (): State => ({ v: 1, plays: {}, streak: 0, best: 0, lastN: 0, shields: 0, name: "", burrow: [], bests: {}, runs: 0, seen: 0, intro: false, days: 0, lastDay: "" });
+const fresh = (): State => ({ v: 1, plays: {}, streak: 0, best: 0, lastN: 0, shields: 0, name: "", burrow: [], bests: {}, runs: 0, asked: [], taught: {}, seen: 0, intro: false, days: 0, lastDay: "" });
 
 export function load(): State {
   try {

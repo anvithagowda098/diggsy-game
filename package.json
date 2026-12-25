@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "check": "tsc --noEmit",
     "dig": "node scripts/build-dig.mts",
-    "test": "node --test scripts/engine/engine.test.mts"
+    "gym": "node scripts/gym.mts",
+    "test": "node --test scripts/engine/engine.test.mts scripts/engine/train.test.mts"
   },
   "engines": {
     "node": ">=22.18"

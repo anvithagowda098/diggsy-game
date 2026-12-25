@@ -11,6 +11,7 @@ import { GENRE, FORMAT } from "./genres.ts";
 import { badge, icon, type IconName } from "./icons.ts";
 import { dock, nextButton, verdict } from "./widgets.ts";
 import { quizBody } from "./quizui.ts";
+import { trainTile } from "./train.ts";
 
 const LIVES = 3;
 
@@ -35,7 +36,7 @@ export function clockView() {
       { class: "enter" },
       topbar(),
       h("h1", { tabindex: "-1", class: "page-title", text: "Endless" }),
-      h("div", { class: "lanes" }, ...[LANES[LANES.length - 1], ...LANES.slice(0, -1)].map(laneTile)),
+      h("div", { class: "lanes" }, trainTile(), ...[LANES[LANES.length - 1], ...LANES.slice(0, -1)].map(laneTile)),
     ),
   );
 }

@@ -3,6 +3,7 @@
 //   /daily/         the Daily Dig, inline (nothing to fetch)
 //   /clock/         the endless lanes
 //   /clock/<lane>/  one lane (its own page, so a challenge link opens straight into it)
+//   /train/          typed practice for the daily trivia games (and /train/obvious/, /train/countries/)
 //   /scroll/        the feed again (old links)
 //   /burrow/        the player's saved stuff and stats
 //   /dig/<n>/       each past Dig, with its answers in the HTML for search engines
@@ -15,7 +16,28 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import type { Dig, Feed, Round } from "../src/types.ts";
 import { LANES } from "../src/lanes.ts";
 
-export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow";
+export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow" | "train";
+
+const TRAIN: Record<string, { path: string; title: string; description: string; og: string }> = {
+  rare: {
+    path: "train/",
+    title: "Practice for Krillion and other rare-answer trivia games · Diggsy",
+    description: "Type a right answer nobody else would say, see how rare it is, then get five rarer ones to remember. Free practice for daily trivia games, no login.",
+    og: "Get scarily good at daily trivia games",
+  },
+  obvious: {
+    path: "train/obvious/",
+    title: "Practice saying the obvious answer · Diggsy",
+    description: "Type the answer everyone would give. Practice for trivia games where the most common answer wins, like Noillirk. Free, no login.",
+    og: "Say what everyone would say",
+  },
+  countries: {
+    path: "train/countries/",
+    title: "Practice naming rare countries · Diggsy",
+    description: "Name the countries people forget, and learn five more each time. Practice for geography games like Farflung. Free, no login.",
+    og: "Name the countries people forget",
+  },
+};
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // JSON inside <script> must not be able to close the tag.
@@ -143,6 +165,10 @@ function meta(o: PageOpts): { path: string; title: string; description: string; 
         description: "Five questions a day: half internet culture, half the strange world outside it. Same for everyone.",
         og: "Can you beat my Diggsy score?",
       };
+    case "train": {
+      const t = TRAIN[o.lane || "rare"];
+      return { ...t, path: `${base}${t.path}` };
+    }
     case "burrow":
       return { path: `${base}burrow/`, title: "Your Burrow · Diggsy", description: "Your streak, bests and saved finds.", og: "Diggsy" };
     default:
@@ -188,6 +214,7 @@ export function renderPage(html: string, o: PageOpts): string {
       <li><a href="${o.base}">Scroll</a>: the endless feed, with a pop quiz every few cards.</li>
       <li><a href="${o.base}daily/">Daily Dig</a>: five questions, half about internet culture (memes, trends, fandoms, slang) and half about the strange world outside it (rituals, niche art, odd hobbies, lost history). The same for everyone, new every evening.</li>
       <li><a href="${o.base}clock/">Endless</a>: trivia lanes with three lives: this week online, flags and capitals, word origins, brain bugs, history and more.</li>
+      <li><a href="${o.base}train/">Train</a>: typed practice for daily trivia games where rare answers win. Type an answer, see how rare it is, get five rarer ones to remember. Diggsy isn't connected to Krillion, Noillirk or Farflung.</li>
     </ul>
     <p>No login, no ads, no cookies. Today's Daily Dig #${o.today.n}: ${esc(topics(o.today))}. <a href="${o.base}dig/">Past Digs and their answers</a>.</p>
   </section>`;
@@ -231,6 +258,8 @@ export function routeOf(path: string, base: string, digs: Dig[]): { page: Page; 
   if (l && LANES.some((x) => x.id === l[1])) return { page: "lane", lane: l[1] };
   if (/^daily\/?$/.test(p)) return { page: "today" };
   if (/^burrow\/?$/.test(p)) return { page: "burrow" };
+  const t = p.match(/^train(?:\/(obvious|countries))?\/?$/);
+  if (t) return { page: "train", lane: t[1] || "rare" };
   return { page: "scroll" };
 }
 
@@ -254,18 +283,19 @@ async function main() {
   await write("daily/", { page: "today" });
   await write("clock/", { page: "clock" });
   for (const l of LANES) await write(`clock/${l.id}/`, { page: "lane", lane: l.id });
+  for (const [id, t] of Object.entries(TRAIN)) await write(t.path, { page: "train", lane: id });
   await write("scroll/", { page: "scroll" });
   await write("burrow/", { page: "burrow" });
   for (const d of digs) await write(`dig/${d.n}/`, { page: "archive", dig: d });
   await write("dig/", { page: "list", all: digs });
 
   if (site) {
-    const urls = [base, `${base}daily/`, `${base}clock/`, ...LANES.map((l) => `${base}clock/${l.id}/`), `${base}scroll/`, `${base}dig/`, ...digs.map((d) => `${base}dig/${d.n}/`)];
+    const urls = [base, `${base}daily/`, `${base}clock/`, ...LANES.map((l) => `${base}clock/${l.id}/`), ...Object.values(TRAIN).map((t) => `${base}${t.path}`), `${base}scroll/`, `${base}dig/`, ...digs.map((d) => `${base}dig/${d.n}/`)];
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(home({ site, base }, u))}</loc></url>`).join("\n")}\n</urlset>\n`;
     await writeFile(`${dist}sitemap.xml`, sitemap);
     await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${home({ site, base }, base)}sitemap.xml\n`);
   }
-  console.info(`Wrote Scroll, Daily (Dig #${today.n}), Endless, ${LANES.length} lanes, Burrow, ${digs.length} archive pages and the list, ${next.length} Dig${next.length === 1 ? "" : "s"} waiting${site ? ", sitemap and robots.txt" : ""}.`);
+  console.info(`Wrote Scroll, Daily (Dig #${today.n}), Endless, ${LANES.length} lanes, Train, Burrow, ${digs.length} archive pages and the list, ${next.length} Dig${next.length === 1 ? "" : "s"} waiting${site ? ", sitemap and robots.txt" : ""}.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

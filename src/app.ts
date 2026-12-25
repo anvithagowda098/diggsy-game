@@ -1,12 +1,12 @@
 // What every screen shares: the boot data written into the page, the player's
 // state, in-app navigation, pool loading and the page chrome.
 
-import type { Dig, Feed, FeedId, Genre, Pool, PoolId, QuizSet } from "./types.ts";
+import type { Dig, Feed, FeedId, Genre, GymFile, GymList, Pool, PoolId, QuizSet } from "./types.ts";
 import { currentStreak, load, type State } from "./store.ts";
 import { BASE, h, type Child } from "./ui.ts";
 import { icon } from "./icons.ts";
 
-export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow";
+export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow" | "train";
 export type Tick = { i: string; t: string };
 export type Boot = { page: Page; latest: number; today: Dig; next?: Dig[]; dig?: Dig; ticker: Tick[]; lane?: string };
 
@@ -43,6 +43,8 @@ export function parseRoute(path = location.pathname): Route {
   if (l) return { page: "lane", lane: l[1] };
   if (/^scroll\/?$/.test(p)) return { page: "scroll" };
   if (/^burrow\/?$/.test(p)) return { page: "burrow" };
+  const t = p.match(/^train(?:\/(obvious|countries))?\/?$/);
+  if (t) return { page: "train", lane: t[1] || "rare" };
   return { page: "scroll" };
 }
 
@@ -102,6 +104,8 @@ function loadJson<T>(path: string): Promise<T> {
 }
 export const loadPool = (id: PoolId) => loadJson<Pool>(`pools/${id}.json`);
 export const loadFeed = (id: FeedId) => loadJson<Feed>(`feed/${id}.json`);
+export const loadGym = (id: string) => loadJson<GymFile>(`gym/${id}.json`);
+export const loadGymIndex = () => loadJson<GymList[]>("gym/index.json");
 export const loadQs = (g: Genre) => loadJson<QuizSet>(`qs/${g}.json`);
 
 // ---------- chrome ----------

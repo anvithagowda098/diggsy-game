@@ -5,6 +5,7 @@ import { boot, cleanName, mount, nav, setFocusMode, state, topbar } from "./app.
 import { BASE, h, pic } from "./ui.ts";
 import { currentStreak, save } from "./store.ts";
 import { badge, icon, type IconName } from "./icons.ts";
+import { MODES } from "./train.ts";
 
 export function burrowView() {
   setFocusMode(false);
@@ -77,6 +78,7 @@ export function burrowView() {
         "div",
         { class: "bests" },
         ...LANES.map((l) => nav(`${BASE}clock/${l.id}/`, { class: `best-row f-${l.color}` }, icon(l.icon as IconName), l.name, h("b", { text: state.bests[l.id] ? String(state.bests[l.id]) : "–" }))),
+        ...MODES.map((m) => nav(m.path, { class: `best-row f-${m.color}` }, icon(m.icon), m.name, h("b", { text: String(state.bests[`train-${m.id}`] || "–") }))),
       ),
       h("div", { class: "sec" }, h("h2", { text: "Saved" })),
       saved,

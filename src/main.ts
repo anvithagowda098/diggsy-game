@@ -12,6 +12,7 @@ import { listView, todayView } from "./today.ts";
 import { clockView, laneView } from "./clock.ts";
 import { scrollView } from "./scroll.ts";
 import { burrowView } from "./burrow.ts";
+import { trainView, type Mode } from "./train.ts";
 import { initTracking, track } from "./track.ts";
 
 const TABS: { page: Page; path: string; art: IconName; label: string }[] = [
@@ -20,7 +21,7 @@ const TABS: { page: Page; path: string; art: IconName; label: string }[] = [
   { page: "clock", path: `${BASE}clock/`, art: "bolt", label: "Endless" },
   { page: "burrow", path: `${BASE}burrow/`, art: "hole", label: "Burrow" },
 ];
-const TAB_OF: Record<Page, Page> = { today: "today", archive: "today", list: "today", clock: "clock", lane: "clock", scroll: "scroll", burrow: "burrow" };
+const TAB_OF: Record<Page, Page> = { today: "today", archive: "today", list: "today", clock: "clock", lane: "clock", scroll: "scroll", burrow: "burrow", train: "clock" };
 
 const tabLinks = TABS.map((t) => h("a", { class: "tab", href: t.path, "data-nav": "" }, icon(t.art), t.label));
 document.body.append(h("nav", { class: "tabs", "aria-label": "Sections" }, h("div", { class: "tabs-in" }, ...tabLinks)));
@@ -50,6 +51,9 @@ function render() {
       document.title = l ? `${l.name} · Diggsy` : "Diggsy";
       return laneView(r.lane || "");
     }
+    case "train":
+      document.title = "Train for trivia games · Diggsy";
+      return trainView(r.lane as Mode);
     case "today":
       document.title = "Daily Dig · Diggsy";
       return todayView("today");
