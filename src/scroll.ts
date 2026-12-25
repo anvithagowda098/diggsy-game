@@ -386,7 +386,9 @@ export function scrollView() {
       track("scroll-quiz");
     };
     draw(null);
-    el.append(h("span", { class: `sticker f-${g.color}` }, icon(g.icon), `Pop quiz · ${FORMAT[q.f]}`), h("h2", { class: "slide-title", text: q.prompt }), holder, out);
+    // The label and the question sit in one box, like on the other cards, so the label is only as wide as its words.
+    const head = h("div", { class: "quiz-top" }, h("span", { class: `sticker f-${g.color}` }, icon(g.icon), `Pop quiz · ${FORMAT[q.f]}`), h("h2", { class: "slide-title", text: q.prompt }));
+    el.append(head, holder, out);
   }
 
   // Load every source; start once a few are in, and keep filling as the rest arrive.
