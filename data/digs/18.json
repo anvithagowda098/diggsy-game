@@ -1,0 +1,154 @@
+{
+  "n": 18,
+  "date": "2026-12-26",
+  "drop": "2026-12-26T14:30:00Z",
+  "dataDate": "2026-12-24",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "crowd",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "sluggard wakers",
+        "prompt": "In old England, a man walks around during a long sermon with a pole: a brass knob on one end, a fox tail on the other. Who is he after?",
+        "opts": [
+          {
+            "t": "Children hiding under the seats"
+          },
+          {
+            "t": "Anyone singing out of tune"
+          },
+          {
+            "t": "People who have fallen asleep"
+          },
+          {
+            "t": "Bats hanging from the roof"
+          }
+        ],
+        "answer": 2,
+        "why": "Men got a knock on the head with the hard end. Women got a gentle tickle with the fluffy one. The same man often had to chase stray dogs away too.",
+        "link": "https://www.amusingplanet.com/2020/03/forgotten-jobs-dog-whipper-and-sluggard.html",
+        "img": "https://cdn.mos.cms.futurecdn.net/mjJ8t6VpqhpdyZfPn5xVGT-2222-80.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "backstory",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "the laughing record",
+        "prompt": "One of the big hit records of the 1920s starts with a slow, sad tune on a cornet. What goes wrong?",
+        "opts": [
+          {
+            "t": "Two people can't stop laughing"
+          },
+          {
+            "t": "A dog starts howling along"
+          },
+          {
+            "t": "A waiter drops all the glasses"
+          },
+          {
+            "t": "The player falls asleep"
+          }
+        ],
+        "answer": 0,
+        "why": "They were opera singers, and it may not have been planned at all. It sold millions, and the record company later brought out a crying one.",
+        "link": "https://blogs.loc.gov/now-see-hear/2021/06/on-the-recording-registry-the-okeh-laughing-record-1922/"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "means",
+        "g": "trending",
+        "tag": "Niche corner",
+        "about": "man mums",
+        "prompt": "In 2025, stressed women in Chinese cities went online to find a 'man mum', a strong but gentle stranger. What did they pay him for?",
+        "opts": [
+          {
+            "t": "A five-minute hug"
+          },
+          {
+            "t": "A home-cooked lunch"
+          },
+          {
+            "t": "A bedtime phone call"
+          },
+          {
+            "t": "A lift up the stairs"
+          }
+        ],
+        "answer": 0,
+        "why": "Many meet at underground stations. One man who had given 34 of them said he always styles his hair and puts on perfume and make-up first.",
+        "link": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/06/06/man-mums-in-china-sell-five-minute-hugs-for-us7-gain-popularity-among-lonely-women",
+        "img": "https://apicms.thestar.com.my/uploads/images/2025/06/06/3351883.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "scene",
+        "g": "trending",
+        "tag": "Niche corner",
+        "about": "Doom on a pregnancy test",
+        "prompt": "Someone got the old game Doom to run on a home fertility tester. There's a fire button on the screen, but a better way to shoot. What is it?",
+        "opts": [
+          {
+            "t": "Breathing on the little sensor"
+          },
+          {
+            "t": "Pushing a test strip into the slot"
+          },
+          {
+            "t": "Snapping the battery lid shut"
+          },
+          {
+            "t": "Shaking it like an old thermometer"
+          }
+        ],
+        "answer": 1,
+        "why": "It's the same slot that reads the real tests. When nobody is playing, the thing still works as a normal tester.",
+        "link": "https://hackaday.com/2026/12/23/the-pregnancy-test-actually-is-positive-for-doom-this-time/",
+        "img": "https://hackaday.com/wp-content/uploads/2026/12/pregnancy-test-DOOM-e1798056249589.jpg"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "finish",
+        "g": "trending",
+        "tag": "Internet famous",
+        "about": "gg ez",
+        "prompt": "Finish the sentence",
+        "clue": "Winners in one online shooter liked to type 'gg ez', meaning 'that was easy'. So the makers had the game swap it for 'I'm wrestling with _____'",
+        "opts": [
+          {
+            "t": "My little sister for the controller"
+          },
+          {
+            "t": "Some insecurity issues in my life"
+          },
+          {
+            "t": "A crocodile, please send help"
+          },
+          {
+            "t": "The buttons, it was all luck"
+          }
+        ],
+        "answer": 1,
+        "why": "The line went on to thank everyone for playing. The makers wrote a whole set of these, so bad winners ended up looking silly.",
+        "link": "https://www.pcgamer.com/uk/gg-ez-overwatch/"
+      }
+    }
+  ],
+  "hole": {
+    "title": "New Year's tree",
+    "extract": "New Year's trees are decorated trees similar to Christmas trees that are displayed to specifically celebrate the New Year. They should not be confused with the practice of leaving up a Christmas tree until after New Year's Day (traditionally until the Epiphany on 6 January).",
+    "link": "https://en.wikipedia.org/wiki/New_Year's_tree",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Basilius-Kathedrale_auf_dem_Roten_Platz_in_Moskau_212_origWI.jpg/500px-Basilius-Kathedrale_auf_dem_Roten_Platz_in_Moskau_212_origWI.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-25T07:51:13.735Z"
+}
