@@ -9,7 +9,7 @@ import { BASE, h } from "./ui.ts";
 import { icon, type IconName } from "./icons.ts";
 import { laneById } from "./lanes.ts";
 import { listView, todayView } from "./today.ts";
-import { clockView, laneView } from "./clock.ts";
+import { laneView } from "./clock.ts";
 import { scrollView } from "./scroll.ts";
 import { burrowView } from "./burrow.ts";
 import { trainView, type Mode } from "./train.ts";
@@ -18,10 +18,10 @@ import { initTracking, track } from "./track.ts";
 const TABS: { page: Page; path: string; art: IconName; label: string }[] = [
   { page: "scroll", path: BASE, art: "feed", label: "Scroll" },
   { page: "today", path: `${BASE}daily/`, art: "spade", label: "Daily" },
-  { page: "clock", path: `${BASE}clock/`, art: "bolt", label: "Endless" },
+  { page: "train", path: `${BASE}train/`, art: "trophy", label: "Train" },
   { page: "burrow", path: `${BASE}burrow/`, art: "hole", label: "Burrow" },
 ];
-const TAB_OF: Record<Page, Page> = { today: "today", archive: "today", list: "today", clock: "clock", lane: "clock", scroll: "scroll", burrow: "burrow", train: "clock" };
+const TAB_OF: Record<Page, Page> = { today: "today", archive: "today", list: "today", lane: "train", scroll: "scroll", burrow: "burrow", train: "train" };
 
 const tabLinks = TABS.map((t) => h("a", { class: "tab", href: t.path, "data-nav": "" }, icon(t.art), t.label));
 document.body.append(h("nav", { class: "tabs", "aria-label": "Sections" }, h("div", { class: "tabs-in" }, ...tabLinks)));
@@ -43,9 +43,6 @@ function render() {
   TABS.forEach((t, k) => (TAB_OF[r.page] === t.page ? tabLinks[k].setAttribute("aria-current", "page") : tabLinks[k].removeAttribute("aria-current")));
 
   switch (r.page) {
-    case "clock":
-      document.title = "Endless · Diggsy";
-      return clockView();
     case "lane": {
       const l = laneById(r.lane || "");
       document.title = l ? `${l.name} · Diggsy` : "Diggsy";

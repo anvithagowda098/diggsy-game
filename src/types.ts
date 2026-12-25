@@ -92,8 +92,7 @@ export type Feed = { id: FeedId; builtAt: string; posts: Post[] };
 
 // ---------- pools (endless lanes and the Scroll feed) ----------
 
-export type PoolId = "games" | "pokemon" | "music" | "artists" | "anime" | "characters" | "wiki" | "topics" | "memes" | "oddities" | "repos" | "books";
-export const POOL_IDS: PoolId[] = ["games", "pokemon", "music", "artists", "anime", "characters", "wiki", "topics", "memes", "oddities", "repos", "books"];
+export type PoolId = "games" | "pokemon" | "music" | "artists" | "anime" | "characters" | "wiki" | "memes" | "oddities" | "repos" | "books";
 
 /**
  * One thing in a pool. `value` is the number a question compares (players, fans,
@@ -103,8 +102,6 @@ export const POOL_IDS: PoolId[] = ["games", "pokemon", "music", "artists", "anim
 export type Item = { title: string; sub: string; value: number; link: string; img?: string; text?: string; real?: boolean; group?: string };
 
 export type Pool = { id: PoolId; builtAt: string; items: Item[] };
-
-export type LaneId = Genre;
 
 // ---------- the typed practice rounds (/train/) ----------
 

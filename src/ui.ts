@@ -56,7 +56,7 @@ export function pic(src: string | undefined, alt = "", cls = ""): HTMLImageEleme
       setTimeout(() => (el.src = `${src}${src.includes("?") ? "&" : "?"}retry=1`), 1500);
       return;
     }
-    const box = el.closest(".pic, .polaroid, .art, .banner, .saved-card, .hole, .quiz-pic");
+    const box = el.closest(".pic, .polaroid, .art, .banner, .saved-card, .quiz-pic");
     el.remove();
     box?.classList.add("noimg");
   });

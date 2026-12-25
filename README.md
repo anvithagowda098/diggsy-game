@@ -7,9 +7,9 @@ An endless, WikiTok-random feed of the whole internet: space, physics, weird lif
 Four tabs:
 
 - **Scroll** (home, `/`): full-screen cards, half internet culture and half random: of every two cards, one is what the internet is into now and one is a random find, in either order. Within its half, each card picks a source at random, with no ranking. Each card has a kicker (what it is), a title, a short explanation and link chips. A pop quiz drops in every 3 to 7 cards, half of them about this week online. Double-tap or the heart saves a card to the Burrow. When the day's cards run out, it loads random Wikipedia articles live.
-- **Daily** (`/daily/`): the Daily Dig. Five questions, the same for everyone: three about internet culture and two about the stranger parts of the wider world one day, two and three the next. They come from the content engine below. Then a share card that gives nothing away and one rabbit hole.
-- **Endless** (`/clock/`): lanes with three lives and a personal best each: This week online, Weird life, Brain bugs, Online lore, Word nerd, History's weird corners, Map brain and Chaos mode (every genre). Each question picks a format at random first (never the same one twice running), so no lane is all one kind of question. A score link (`/clock/<lane>/?s=12&n=Sam`) dares a friend to beat it.
-- **Burrow:** streak, shields, personal bests and saved finds. All of it stays on the device.
+- **Daily** (`/daily/`): the Daily Dig. Five questions, the same for everyone: three about internet culture and two about the stranger parts of the wider world one day, two and three the next. They come from the content engine below. Then a share card that gives nothing away.
+- **Train** (`/train/`): typed practice for daily trivia games. Five prompts, 30 seconds each: *Empty the room* (rare answers win), *Pack the room* (obvious ones win) and *Lost on the map* (countries). Answers and their rarity come from Wikipedia (`npm run gym` rebuilds the lists in `public/gym`). Two endless quizzes with three lives sit below them: This week online, and Chaos mode, which draws from every genre. Each question picks a format at random first (never the same one twice running). A score link dares a friend to beat it. The old Endless page and lane addresses still open.
+- **Burrow:** streak, personal bests and saved finds. All of it stays on the device.
 
 The look is "sticker-brutal": cream paper with a dot grid, thick ink outlines, hard shadows, pastel fills and stamp stickers. There are no emojis: every icon is a custom inline SVG in `src/icons.ts`. First-time visitors get one welcome screen with a single button. There's a dark mode, and motion follows the device's reduce-motion setting.
 
@@ -115,9 +115,9 @@ The builder leaves out adult content, tragedies, crime, politics, religion, curr
 ### On the player's device
 
 - **Streak:** goes up by one for each day's Dig played on its day. Old Digs don't count.
-- **Shields:** one is earned for every 7 days in a row, up to 2. A shield covers one missed day.
-- **Burrow:** keeps every rabbit hole the player opened and every card they saved from the feed.
-- **Personal bests:** one per endless lane.
+- **Shields:** one is earned for every 7 days in a row, up to 2. A shield covers one missed day. They work quietly: the player only hears about one when it saves their streak.
+- **Burrow:** keeps every card they saved from the feed.
+- **Personal bests:** one per Train round and endless quiz.
 - **Share link:** `/daily/?b=<dig>.<right/wrong bits>.<streak>.<name>`. A friend who opens it sees "Can you beat 4/5?". After they play, they see who won.
 
 ## Run it locally

@@ -6,9 +6,8 @@ import { currentStreak, load, type State } from "./store.ts";
 import { BASE, h, type Child } from "./ui.ts";
 import { icon } from "./icons.ts";
 
-export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow" | "train";
-export type Tick = { i: string; t: string };
-export type Boot = { page: Page; latest: number; today: Dig; next?: Dig[]; dig?: Dig; ticker: Tick[]; lane?: string };
+export type Page = "today" | "archive" | "list" | "lane" | "scroll" | "burrow" | "train";
+export type Boot = { page: Page; latest: number; today: Dig; next?: Dig[]; dig?: Dig; lane?: string };
 
 // Each page carries today's Dig inline (written at build time): nothing to fetch for it.
 export const boot: Boot = JSON.parse(document.getElementById("dig-data")?.textContent || "{}");
@@ -38,7 +37,7 @@ export function parseRoute(path = location.pathname): Route {
   if (/^dig\/?$/.test(p)) return { page: "list" };
   const d = p.match(/^dig\/(\d+)\/?$/);
   if (d) return { page: "archive", n: Number(d[1]) };
-  if (/^clock\/?$/.test(p)) return { page: "clock" };
+  if (/^clock\/?$/.test(p)) return { page: "train", lane: "rare" }; // the old Endless page
   const l = p.match(/^clock\/([a-z]+)\/?$/);
   if (l) return { page: "lane", lane: l[1] };
   if (/^scroll\/?$/.test(p)) return { page: "scroll" };
@@ -118,7 +117,7 @@ export function topbar(right?: Child) {
     "header",
     { class: "top" },
     logo(),
-    right ?? h("div", { class: "pills" }, nav(`${BASE}burrow/`, { class: "pill", "aria-label": `Daily streak: ${s}` }, icon("flame"), String(s))),
+    right ?? (s ? h("div", { class: "pills" }, nav(`${BASE}burrow/`, { class: "pill", "aria-label": `Daily streak: ${s}` }, icon("flame"), String(s))) : null),
   );
 }
 

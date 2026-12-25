@@ -101,8 +101,9 @@ export function scrollView() {
   onLeave(() => document.body.classList.remove("feed-mode"));
 
   const feed = h("div", { class: "feed", tabindex: "0", "aria-label": "Scroll feed" });
-  const quizPill = h("span", { class: "pill", "aria-label": "Pop quiz score" }, icon("cap"), "0/0");
-  const savedPill = nav(`${BASE}burrow/`, { class: "pill", "aria-label": "Saved" }, icon("heart"), String(state.burrow.length));
+  // Each counter shows up once there's something to count.
+  const quizPill = h("span", { class: "pill", "aria-label": "Pop quiz score", hidden: true }, icon("cap"));
+  const savedPill = nav(`${BASE}burrow/`, { class: "pill", "aria-label": "Saved", hidden: !state.burrow.length }, icon("heart"), String(state.burrow.length));
   const top = h("div", { class: "feed-top" }, logo(), h("div", { class: "pills" }, quizPill, savedPill));
   document.getElementById("app")!.replaceChildren(top, feed);
   feed.focus({ preventScroll: true });
@@ -243,6 +244,7 @@ export function scrollView() {
       heart.classList.toggle("on", on);
       heart.setAttribute("aria-pressed", String(on));
       savedPill.replaceChildren(icon("heart"), String(state.burrow.length));
+      savedPill.hidden = !state.burrow.length;
     };
     const like = (force?: boolean) => {
       if (force && isSaved(state, link)) return;
@@ -371,6 +373,7 @@ export function scrollView() {
       quiz.played += 1;
       if (right) quiz.right += 1;
       quizPill.replaceChildren(icon("cap"), `${quiz.right}/${quiz.played}`);
+      quizPill.hidden = false;
       buzz(right ? 14 : [30, 40, 30]);
       draw(k);
       const v = verdict(right, null, q.why, q.link);
@@ -406,7 +409,7 @@ export function scrollView() {
       if (alive && cards.length) buckets.set(b, shuffle(cards));
     }),
   );
-  // Pop quizzes are for curiosity: capitals, flags and sums stay in the Endless lanes.
+  // Pop quizzes are for curiosity: capitals, flags and sums stay in Chaos mode.
   const qs = GENRES.filter((g) => g !== "maps" && g !== "maths").map((g) =>
     loadQs(g).then((s) => {
       if (alive) quizzes.set(g, shuffle(s.qs.filter((q) => !SCHOOLISH.has(q.f))));

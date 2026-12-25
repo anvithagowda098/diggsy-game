@@ -17,7 +17,7 @@ export type State = {
   streak: number;
   best: number;
   lastN: number; // the last live Dig they finished
-  shields: number; // each one covers a single missed day
+  shields: number; // earned every 7 days, kept quietly: each one covers a single missed day
   name: string; // optional, only for share cards
   burrow: Find[]; // saved finds, newest first
   bests: Record<string, number>; // best run in each endless lane
@@ -67,8 +67,8 @@ export function toggleFind(s: State, f: Find): boolean {
 }
 
 /** Call once when a Dig is finished. Only live Digs (today's) move the streak. */
-export function finish(s: State, n: number, live: boolean): { usedShield: boolean; newShield: boolean; streakMoved: boolean } {
-  const out = { usedShield: false, newShield: false, streakMoved: false };
+export function finish(s: State, n: number, live: boolean): { usedShield: boolean; streakMoved: boolean } {
+  const out = { usedShield: false, streakMoved: false };
   s.plays[n].done = true;
   if (!live || n <= s.lastN) return out;
   if (n === s.lastN + 1) s.streak += 1;
@@ -79,10 +79,7 @@ export function finish(s: State, n: number, live: boolean): { usedShield: boolea
   } else s.streak = 1;
   s.lastN = n;
   out.streakMoved = true;
-  if (s.streak % 7 === 0 && s.shields < MAX_SHIELDS) {
-    s.shields += 1;
-    out.newShield = true;
-  }
+  if (s.streak % 7 === 0 && s.shields < MAX_SHIELDS) s.shields += 1;
   s.best = Math.max(s.best, s.streak);
   return out;
 }

@@ -42,16 +42,6 @@ export function rfButtons(revealed: boolean, real: boolean, pick: number | null,
   return row;
 }
 
-/** "More / Fewer" for higher-or-lower. */
-export function moreLess(more: string, less: string, choose: (more: boolean) => void) {
-  return h(
-    "div",
-    { class: "btn-row" },
-    h("button", { class: "btn f-lime", onClick: () => choose(true) }, icon("up"), more),
-    h("button", { class: "btn f-pink", onClick: () => choose(false) }, icon("down"), less),
-  );
-}
-
 export function goLink(link: string, onClick?: () => void) {
   return h("a", { class: "link", href: link, target: "_blank", rel: "noopener", onClick }, linkText(link), icon("open"));
 }

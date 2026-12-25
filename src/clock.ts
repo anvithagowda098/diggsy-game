@@ -2,7 +2,7 @@
 // Every question is drawn at random from the lane's genres.
 
 import type { Quiz } from "./types.ts";
-import { LANES, laneById, type Lane, type LaneKey } from "./lanes.ts";
+import { laneById, type Lane, type LaneKey } from "./lanes.ts";
 import { cleanName, go, loadQs, mount, nav, setFocusMode, state, topbar } from "./app.ts";
 import { BASE, boom, buzz, countUp, exact, h, rand, shareOut, toast, whatsapp } from "./ui.ts";
 import { save } from "./store.ts";
@@ -11,33 +11,19 @@ import { GENRE, FORMAT } from "./genres.ts";
 import { badge, icon, type IconName } from "./icons.ts";
 import { dock, nextButton, verdict } from "./widgets.ts";
 import { quizBody } from "./quizui.ts";
-import { trainTile } from "./train.ts";
 
 const LIVES = 3;
 
-// ---------- tiles ----------
+// ---------- its tile on the Train page ----------
 
 export function laneTile(l: Lane) {
   const best = state.bests[l.id] || 0;
   return nav(
     `${BASE}clock/${l.id}/`,
-    { class: `lane f-${l.color} ${l.id === "chaos" ? "lane-wide" : ""}` },
+    { class: `lane f-${l.color}` },
     badge(l.icon as IconName, "lane-badge"),
     h("span", { class: "lane-text" }, h("span", { class: "lane-name", text: l.name }), h("span", { class: "lane-tag", text: l.tag })),
-    h("span", { class: "lane-best" }, best ? icon("trophy") : null, best ? String(best) : "New"),
-  );
-}
-
-export function clockView() {
-  setFocusMode(false);
-  mount(
-    h(
-      "section",
-      { class: "enter" },
-      topbar(),
-      h("h1", { tabindex: "-1", class: "page-title", text: "Endless" }),
-      h("div", { class: "lanes" }, trainTile(), ...[LANES[LANES.length - 1], ...LANES.slice(0, -1)].map(laneTile)),
-    ),
+    best ? h("span", { class: "lane-best" }, icon("trophy"), String(best)) : null,
   );
 }
 
@@ -47,7 +33,7 @@ type Run = { lane: LaneKey; score: number; lives: number; combo: number; used: S
 
 export function laneView(id: string) {
   const lane = laneById(id);
-  if (!lane) return go(`${BASE}clock/`, true);
+  if (!lane) return go(`${BASE}clock/chaos/`, true); // a link to a lane that's now part of Chaos
   setFocusMode(false);
   // Start fetching while they look at the lane.
   const ready = Promise.allSettled(lane.genres.map((g) => loadQs(g)));
@@ -89,8 +75,6 @@ export function laneView(id: string) {
         startBtn,
       ),
       theirs > 0 && theirs < 10000 ? h("p", { class: "challenge", text: `${who} clocked ${theirs}. Beat it.` }) : null,
-      h("div", { class: "sec" }, h("h2", { text: "More lanes" })),
-      h("div", { class: "lanes" }, ...LANES.filter((l) => l.id !== lane.id).map(laneTile)),
     ),
   );
 }
@@ -218,8 +202,6 @@ function gameOver(run: Run) {
           h("button", { class: "btn btn-icon", "aria-label": "More ways to share", onClick: () => shareOut(text, url) }, icon("share")),
         ),
       ),
-      h("div", { class: "sec" }, h("h2", { text: "Try another" })),
-      h("div", { class: "lanes" }, ...LANES.filter((l) => l.id !== lane.id).map(laneTile)),
     ),
   );
   countUp(head, run.score, exact, 500);

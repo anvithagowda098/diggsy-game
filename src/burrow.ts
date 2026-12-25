@@ -1,4 +1,4 @@
-// The Burrow: your streak, personal bests and everything you saved.
+// The Burrow: your streak, your bests in what you've played, and everything you saved.
 
 import { LANES } from "./lanes.ts";
 import { boot, cleanName, mount, nav, setFocusMode, state, topbar } from "./app.ts";
@@ -14,7 +14,7 @@ export function burrowView() {
 
   const drawSaved = () => {
     if (!state.burrow.length) {
-      saved.replaceWith(h("div", { class: "empty" }, badge("heart"), h("b", { text: "Nothing saved yet" }), nav(`${BASE}scroll/`, { class: "btn f-lilac" }, "Go scroll", icon("right"))));
+      saved.replaceWith(h("div", { class: "empty" }, badge("heart"), h("b", { text: "Nothing saved yet" }), nav(BASE, { class: "btn f-lilac" }, "Go scroll", icon("right"))));
       return;
     }
     saved.replaceChildren(
@@ -59,6 +59,13 @@ export function burrowView() {
 
   const stat = (color: string, art: IconName, n: number, label: string) => h("div", { class: `stat f-${color}` }, icon(art), h("b", { text: String(n) }), h("span", { text: label }));
 
+  // Only what they've played: a row with nothing in it says nothing.
+  const played = [
+    ...MODES.map((m) => ({ path: m.path, color: m.color, icon: m.icon, name: m.name, best: state.bests[`train-${m.id}`] })),
+    ...LANES.map((l) => ({ path: `${BASE}clock/${l.id}/`, color: l.color, icon: l.icon as IconName, name: l.name, best: state.bests[l.id] })),
+  ].filter((x) => x.best);
+  const bests = played.map((x) => nav(x.path, { class: `best-row f-${x.color}` }, icon(x.icon), x.name, h("b", { text: String(x.best) })));
+
   mount(
     h(
       "section",
@@ -69,23 +76,14 @@ export function burrowView() {
         "div",
         { class: "stats" },
         stat("orange", "flame", streak, "day streak"),
-        stat("blue", "shield", state.shields, "shields"),
         stat("pink", "heart", state.burrow.length, "saved"),
-        stat("mint", "bolt", state.runs, "runs"),
       ),
-      h("div", { class: "sec" }, h("h2", { text: "Bests" })),
-      h(
-        "div",
-        { class: "bests" },
-        ...LANES.map((l) => nav(`${BASE}clock/${l.id}/`, { class: `best-row f-${l.color}` }, icon(l.icon as IconName), l.name, h("b", { text: state.bests[l.id] ? String(state.bests[l.id]) : "–" }))),
-        ...MODES.map((m) => nav(m.path, { class: `best-row f-${m.color}` }, icon(m.icon), m.name, h("b", { text: String(state.bests[`train-${m.id}`] || "–") }))),
-      ),
+      ...(bests.length ? [h("div", { class: "sec" }, h("h2", { text: "Bests" })), h("div", { class: "bests" }, ...bests)] : []),
       h("div", { class: "sec" }, h("h2", { text: "Saved" })),
       saved,
-      h("div", { class: "sec" }, h("h2", { text: "You" })),
+      h("div", { class: "sec" }, h("h2", { text: "Your name" })),
       h("label", { for: "name", class: "sr-only", text: "Your name on share cards" }),
       nameInput,
-      h("p", { style: "margin-top:18px" }, h("a", { class: "link", href: `${BASE}dig/` }, "Past Digs", icon("right"))),
     ),
   );
 }

@@ -5,10 +5,8 @@ import { boot, cleanName, mount, nav, rollOver, setFocusMode, state, topbar } fr
 import { BASE, W_WORDS, boom, buzz, countUp, exact, fmt, h, nice, pic, rand, shareOut, toast, whatsapp, type Child } from "./ui.ts";
 import { MILESTONES, currentStreak, finish, save, type Play } from "./store.ts";
 import { track } from "./track.ts";
-import { LANES } from "./lanes.ts";
 import { FORMAT, GENRE } from "./genres.ts";
 import { quizAnswer, quizBody } from "./quizui.ts";
-import { laneTile } from "./clock.ts";
 import { badge, icon, type IconName } from "./icons.ts";
 import { dock, nextButton, optButton, picCard, rfButtons, subject, verdict } from "./widgets.ts";
 
@@ -56,16 +54,6 @@ export function listView() {
 
 // ---------- home ----------
 
-function ticker() {
-  if (!boot.ticker?.length) return null;
-  const item = (t: { i: string; t: string }, hidden: boolean) => h("span", { "aria-hidden": hidden ? "true" : null }, icon(t.i as IconName), t.t);
-  return h(
-    "div",
-    { class: "ticker", role: "marquee", "aria-label": "Today on the internet" },
-    h("div", { class: "ticker-track" }, ...boot.ticker.map((t) => item(t, false)), ...boot.ticker.map((t) => item(t, true))),
-  );
-}
-
 function dots(play: Play | undefined, total: number) {
   return h(
     "div",
@@ -76,7 +64,6 @@ function dots(play: Play | undefined, total: number) {
 
 function renderHome() {
   setFocusMode(false);
-  const s = currentStreak(state, boot.latest);
   const play = state.plays[dig.n];
   // What kinds of question today: "What it means", "Who's this", "Name the meme"...
   const kinds = dig.rounds.flatMap((r) => (r.kind === "quiz" ? [{ label: FORMAT[r.q.f], g: r.q.g }] : []));
@@ -86,25 +73,16 @@ function renderHome() {
       "section",
       { class: "enter" },
       topbar(),
-      ticker(),
       h(
         "div",
         { class: "daily f-yellow" },
         h("span", { class: "sticker", text: live ? `Daily Dig #${dig.n}` : `Dig #${dig.n} · ${nice(dig.date)}` }),
         h("h1", { tabindex: "-1", text: live ? "Five rabbit holes, on the internet and off it." : `Dig #${dig.n}` }),
         today.length ? h("div", { class: "genre-row", "aria-label": "Today's questions" }, ...today.map((k) => h("span", { class: "pill" }, icon(GENRE[k.g].icon), k.label))) : null,
-        dots(play, dig.rounds.length),
-        h("button", { class: "btn btn-ink", onClick: start }, live ? "Play" : `Play #${dig.n}`, icon("play")),
+        play?.picks.length ? dots(play, dig.rounds.length) : null,
+        h("button", { class: "btn btn-ink", onClick: start }, play?.picks.length ? "Carry on" : live ? "Play" : `Play #${dig.n}`, icon("play")),
       ),
-      h(
-        "div",
-        { class: "chips" },
-        h("span", { class: "pill", "aria-label": `${s} day streak` }, icon("flame"), `${s} day streak`),
-        state.shields ? h("span", { class: "pill", "aria-label": `${state.shields} streak shields` }, icon("shield"), String(state.shields)) : null,
-      ),
-      !live && h("p", { class: "center", style: "margin-top:16px" }, nav(`${BASE}daily/`, { class: "link", text: "Today's Dig" })),
-      h("div", { class: "sec" }, h("h2", { text: "Endless" })),
-      h("div", { class: "lanes" }, ...LANES.map(laneTile)),
+      h("p", { class: "center", style: "margin-top:24px" }, live ? h("a", { class: "link", href: `${BASE}dig/` }, "Past Digs", icon("right")) : nav(`${BASE}daily/`, { class: "link" }, "Today's Dig", icon("right"))),
     ),
   );
 }
@@ -342,11 +320,10 @@ function shareText() {
 
 const HYPE = ["Humbling.", "Humbling.", "Warming up.", "Solid dig.", "Big brain.", "Perfect. Brain fully un-rotted."];
 
-function renderResult(news?: { usedShield: boolean; newShield: boolean }) {
+function renderResult(news?: { usedShield: boolean }) {
   setFocusMode(false);
   const play = playFor(dig.n);
   const got = play.right.filter(Boolean).length;
-  const total = play.points.reduce((a, b) => a + b, 0);
   const streak = currentStreak(state, boot.latest);
 
   const versus =
@@ -398,18 +375,16 @@ function renderResult(news?: { usedShield: boolean; newShield: boolean }) {
         "div",
         { class: "result-head" },
         h("h1", { class: "big-score", tabindex: "-1", text: `${got}/${play.right.length}` }),
-        h("span", { class: "sticker r f-pink", text: `${exact(total)} pts` }),
       ),
       h("p", { class: "score-line", style: "margin:-6px 0 16px", text: HYPE[got] || "" }),
       versus,
-      news?.usedShield ? h("p", { class: "pill note-pill" }, icon("shield"), "Shield used") : null,
-      news?.newShield ? h("p", { class: "pill note-pill" }, icon("shield"), "Shield earned") : null,
+      news?.usedShield ? h("p", { class: "pill note-pill" }, icon("shield"), "You missed a day. Streak saved.") : null,
       h(
         "div",
         { class: "card f-blue sharecard" },
         h("p", { class: "card-title", text: `Diggsy #${dig.n}` }),
         miniSquares(play.right),
-        h("p", { class: "score-line" }, `${got}/${play.right.length}`, streak > 1 && live ? h("span", { class: "streak-inline" }, icon("flame"), String(streak)) : null),
+        streak > 1 && live ? h("p", { class: "score-line" }, h("span", { class: "streak-inline" }, icon("flame"), `${streak} days in a row`)) : null,
       ),
       h(
         "div",
@@ -434,12 +409,9 @@ function renderResult(news?: { usedShield: boolean; newShield: boolean }) {
           ),
         ),
       ),
-      h("div", { class: "sec" }, h("h2", { text: "Keep going" })),
-      h("div", { class: "lanes" }, laneTile(LANES[LANES.length - 1]), ...LANES.slice(0, -1).sort(() => Math.random() - 0.5).slice(0, 2).map(laneTile)),
-      h("div", { class: "sec" }, h("h2", { text: "Rabbit hole" })),
-      holeCard(),
+      h("details", { class: "card", style: "margin-top:22px" }, h("summary", { text: "Answers" }), recap),
+      h("div", { style: "margin-top:16px" }, nav(BASE, { class: "btn f-lilac" }, "Scroll weird stuff to know", icon("right"))),
       live ? h("p", { class: "next-drop", text: nextDropText(), "data-next": "" }) : h("div", { style: "margin-top:16px" }, nav(`${BASE}daily/`, { class: "btn", text: "Today's Dig" })),
-      h("details", { class: "card" }, h("summary", { text: "Answers" }), recap),
     ),
   );
   if (live) tickCountdown();
@@ -460,35 +432,6 @@ function recapLine(r: Round) {
     case "quiz":
       return quizAnswer(r.q);
   }
-}
-
-function holeCard() {
-  const hole = dig.hole;
-  const extract = hole.extract.length > 300 ? hole.extract.slice(0, 300).replace(/\s+\S*$/, "") + "…" : hole.extract;
-  return h(
-    "div",
-    { class: "card hole" },
-    pic(hole.img, "", "hole-pic"),
-    h("h2", { text: hole.title }),
-    h("p", { text: extract }),
-    h(
-      "a",
-      {
-        class: "btn f-orange",
-        href: hole.link,
-        target: "_blank",
-        rel: "noopener",
-        onClick: () => {
-          if (!state.burrow.some((b) => b.link === hole.link)) state.burrow.unshift({ n: dig.n, title: hole.title, link: hole.link, img: hole.img, from: `Dig #${dig.n}` });
-          save(state);
-          toast("Saved");
-          track("hole-open");
-        },
-      },
-      "Go down it",
-      icon("open"),
-    ),
-  );
 }
 
 // The Dig drops at 8 pm IST, which is 14:30 UTC.

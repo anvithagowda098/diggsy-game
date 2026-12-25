@@ -1,10 +1,9 @@
 // Turns the built index.html into every page of the site:
 //   /               Scroll, the home page: the endless feed
 //   /daily/         the Daily Dig, inline (nothing to fetch)
-//   /clock/         the endless lanes
-//   /clock/<lane>/  one lane (its own page, so a challenge link opens straight into it)
-//   /train/          typed practice for the daily trivia games (and /train/obvious/, /train/countries/)
-//   /scroll/        the feed again (old links)
+//   /train/         typed practice for the daily trivia games (and /train/obvious/, /train/countries/)
+//   /clock/<lane>/  one endless lane (its own page, so a challenge link opens straight into it)
+//   /scroll/, /clock/ and the old lanes: addresses people may still have, each opening what replaced it
 //   /burrow/        the player's saved stuff and stats
 //   /dig/<n>/       each past Dig, with its answers in the HTML for search engines
 //   /dig/           the list of every Dig
@@ -13,10 +12,10 @@
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Dig, Feed, Round } from "../src/types.ts";
+import type { Dig, Round } from "../src/types.ts";
 import { LANES } from "../src/lanes.ts";
 
-export type Page = "today" | "archive" | "list" | "clock" | "lane" | "scroll" | "burrow" | "train";
+export type Page = "today" | "archive" | "list" | "lane" | "scroll" | "burrow" | "train";
 
 const TRAIN: Record<string, { path: string; title: string; description: string; og: string }> = {
   rare: {
@@ -54,42 +53,10 @@ export async function loadDigs(): Promise<Dig[]> {
   return digs.sort((a, b) => a.n - b.n);
 }
 
-async function feed(id: string): Promise<Feed | null> {
-  try {
-    return JSON.parse(await readFile(new URL(`../public/feed/${id}.json`, import.meta.url), "utf8"));
-  } catch {
-    return null;
-  }
-}
-
 /** Digs that are out, and the ones built early that wait for their 8 pm IST. Older Digs have no drop time: they're out. */
 export function splitDigs(digs: Dig[], now = Date.now()): { out: Dig[]; next: Dig[] } {
   const waiting = (d: Dig) => Boolean(d.drop && Date.parse(d.drop) > now);
   return { out: digs.filter((d) => !waiting(d)), next: digs.filter(waiting) };
-}
-
-export type Tick = { i: string; t: string };
-
-/** The strip on the Daily page: a few random things from today's feed. */
-export async function loadTicker(): Promise<Tick[]> {
-  const out: Tick[] = [];
-  const short = (s: string) => (s.length > 80 ? `${s.slice(0, 78).replace(/\s+\S*$/, "")}…` : s);
-  const from: [string, string, (t: string) => string][] = [
-    ["trends", "bolt", (t) => `Trending: ${t}`],
-    ["facts", "sparkle", (t) => t],
-    ["myths", "cap", (t) => `Myth-busted: ${t}`],
-    ["today", "clock", (t) => t],
-    ["words", "book", (t) => `Word: ${t}`],
-    ["reads", "book", (t) => t],
-  ];
-  for (const [id, icon, line] of from) {
-    const posts = ((await feed(id))?.posts || []).filter((p) => id !== "words" || p.k === "Word origins");
-    for (let k = 0; k < 2 && posts.length; k++) {
-      const p = posts[Math.floor(Math.random() * posts.length)];
-      out.push({ i: icon, t: short(line(p.title)) });
-    }
-  }
-  return out.sort(() => Math.random() - 0.5);
 }
 
 function topics(d: Dig) {
@@ -126,7 +93,7 @@ function answerLine(r: Round) {
   }
 }
 
-type PageOpts = { page: Page; today: Dig; next?: Dig[]; dig?: Dig; lane?: string; base: string; site?: string; all?: Dig[]; ticker: Tick[] };
+type PageOpts = { page: Page; today: Dig; next?: Dig[]; dig?: Dig; lane?: string; base: string; site?: string; all?: Dig[] };
 
 /** A path on this copy ("/diggsy-game/daily/") as the same page at the home address. */
 const home = (o: { site?: string; base: string }, path: string) => `${o.site}/${path.startsWith(o.base) ? path.slice(o.base.length) : path.replace(/^\//, "")}`;
@@ -144,13 +111,6 @@ function meta(o: PageOpts): { path: string; title: string; description: string; 
       };
     case "list":
       return { path: `${base}dig/`, title: "Past Digs · Diggsy", description: "Every Daily Dig so far.", og: "Past Digs · Diggsy" };
-    case "clock":
-      return {
-        path: `${base}clock/`,
-        title: "Endless · Diggsy",
-        description: "Endless questions on weird life, brain bugs, online lore, words, history and maps. Three lives. Beat your best.",
-        og: "Endless questions, three lives",
-      };
     case "lane":
       return {
         path: `${base}clock/${lane!.id}/`,
@@ -201,7 +161,7 @@ export function renderPage(html: string, o: PageOpts): string {
     .filter(Boolean)
     .join("\n    ");
 
-  const boot = { page: o.page, latest: o.today.n, today: o.today, next: o.next, dig: o.page === "archive" ? o.dig : undefined, ticker: o.page === "today" ? o.ticker : [], lane: o.lane };
+  const boot = { page: o.page, latest: o.today.n, today: o.today, next: o.next, dig: o.page === "archive" ? o.dig : undefined, lane: o.lane };
   let body = `<script type="application/json" id="dig-data">${safeJson(boot)}</script>`;
   // What Diggsy is, in plain words, for anything that reads the page without running it: search
   // engines, link previews, research tools. The app hides it (html.js) and draws itself instead.
@@ -213,8 +173,7 @@ export function renderPage(html: string, o: PageOpts): string {
     <ul>
       <li><a href="${o.base}">Scroll</a>: the endless feed, with a pop quiz every few cards.</li>
       <li><a href="${o.base}daily/">Daily Dig</a>: five questions, half about internet culture (memes, trends, fandoms, slang) and half about the strange world outside it (rituals, niche art, odd hobbies, lost history). The same for everyone, new every evening.</li>
-      <li><a href="${o.base}clock/">Endless</a>: trivia lanes with three lives: this week online, flags and capitals, word origins, brain bugs, history and more.</li>
-      <li><a href="${o.base}train/">Train</a>: typed practice for daily trivia games where rare answers win. Type an answer, see how rare it is, get five rarer ones to remember. Diggsy isn't connected to Krillion, Noillirk or Farflung.</li>
+      <li><a href="${o.base}train/">Train</a>: typed practice for daily trivia games where rare answers win. Type an answer, see how rare it is, get five rarer ones to remember. Diggsy isn't connected to Krillion, Noillirk or Farflung. There are two endless quizzes with three lives too: <a href="${o.base}clock/trending/">this week online</a> and <a href="${o.base}clock/chaos/">a bit of everything</a>.</li>
     </ul>
     <p>No login, no ads, no cookies. Today's Daily Dig #${o.today.n}: ${esc(topics(o.today))}. <a href="${o.base}dig/">Past Digs and their answers</a>.</p>
   </section>`;
@@ -253,9 +212,9 @@ export function routeOf(path: string, base: string, digs: Dig[]): { page: Page; 
   const past = d && digs.find((x) => x.n === Number(d[1]));
   if (past) return { page: "archive", dig: past };
   if (/^dig\/?$/.test(p)) return { page: "list" };
-  if (/^clock\/?$/.test(p)) return { page: "clock" };
+  if (/^clock\/?$/.test(p)) return { page: "train", lane: "rare" };
   const l = p.match(/^clock\/([a-z]+)\/?$/);
-  if (l && LANES.some((x) => x.id === l[1])) return { page: "lane", lane: l[1] };
+  if (l) return { page: "lane", lane: LANES.some((x) => x.id === l[1]) ? l[1] : "chaos" };
   if (/^daily\/?$/.test(p)) return { page: "today" };
   if (/^burrow\/?$/.test(p)) return { page: "burrow" };
   const t = p.match(/^train(?:\/(obvious|countries))?\/?$/);
@@ -273,29 +232,30 @@ async function main() {
   const { out: digs, next } = splitDigs(await loadDigs());
   if (!digs.length) throw new Error("No Digs yet. Run `npm run dig` first.");
   const today = digs[digs.length - 1];
-  const ticker = await loadTicker();
 
   const write = async (dir: string, o: { page: Page; dig?: Dig; lane?: string; all?: Dig[] }) => {
     await mkdir(`${dist}${dir}`, { recursive: true });
-    await writeFile(`${dist}${dir}index.html`, renderPage(template, { ...o, today, next, base, site, ticker }));
+    await writeFile(`${dist}${dir}index.html`, renderPage(template, { ...o, today, next, base, site }));
   };
   await write("", { page: "scroll" });
   await write("daily/", { page: "today" });
-  await write("clock/", { page: "clock" });
   for (const l of LANES) await write(`clock/${l.id}/`, { page: "lane", lane: l.id });
   for (const [id, t] of Object.entries(TRAIN)) await write(t.path, { page: "train", lane: id });
+  // Old addresses still work.
   await write("scroll/", { page: "scroll" });
+  await write("clock/", { page: "train", lane: "rare" });
+  for (const id of ["life", "brain", "tech", "words", "history", "maps"]) await write(`clock/${id}/`, { page: "lane", lane: "chaos" });
   await write("burrow/", { page: "burrow" });
   for (const d of digs) await write(`dig/${d.n}/`, { page: "archive", dig: d });
   await write("dig/", { page: "list", all: digs });
 
   if (site) {
-    const urls = [base, `${base}daily/`, `${base}clock/`, ...LANES.map((l) => `${base}clock/${l.id}/`), ...Object.values(TRAIN).map((t) => `${base}${t.path}`), `${base}scroll/`, `${base}dig/`, ...digs.map((d) => `${base}dig/${d.n}/`)];
+    const urls = [base, `${base}daily/`, ...LANES.map((l) => `${base}clock/${l.id}/`), ...Object.values(TRAIN).map((t) => `${base}${t.path}`), `${base}dig/`, ...digs.map((d) => `${base}dig/${d.n}/`)];
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(home({ site, base }, u))}</loc></url>`).join("\n")}\n</urlset>\n`;
     await writeFile(`${dist}sitemap.xml`, sitemap);
     await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${home({ site, base }, base)}sitemap.xml\n`);
   }
-  console.info(`Wrote Scroll, Daily (Dig #${today.n}), Endless, ${LANES.length} lanes, Train, Burrow, ${digs.length} archive pages and the list, ${next.length} Dig${next.length === 1 ? "" : "s"} waiting${site ? ", sitemap and robots.txt" : ""}.`);
+  console.info(`Wrote Scroll, Daily (Dig #${today.n}), Train, ${LANES.length} lanes, Burrow, ${digs.length} archive pages and the list, ${next.length} Dig${next.length === 1 ? "" : "s"} waiting${site ? ", sitemap and robots.txt" : ""}.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

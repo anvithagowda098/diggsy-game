@@ -10,6 +10,8 @@ import { isSaved, save, toggleFind } from "./store.ts";
 import { track } from "./track.ts";
 import { badge, icon, type IconName } from "./icons.ts";
 import { dock, nextButton } from "./widgets.ts";
+import { LANES } from "./lanes.ts";
+import { laneTile } from "./clock.ts";
 import { find, indexOf, rarity, type Index } from "./match.ts";
 
 export type Mode = "rare" | "obvious" | "countries";
@@ -115,18 +117,7 @@ export function modeTile(m: ModeInfo) {
     { class: `lane f-${m.color}` },
     badge(m.icon, "lane-badge"),
     h("span", { class: "lane-text" }, h("span", { class: "lane-name", text: m.name }), h("span", { class: "lane-tag", text: m.tag })),
-    h("span", { class: "lane-best" }, best ? icon("trophy") : null, best ? String(best) : "New"),
-  );
-}
-
-export function trainTile() {
-  const best = Math.max(0, ...MODES.map((m) => state.bests[`train-${m.id}`] || 0));
-  return nav(
-    `${BASE}train/`,
-    { class: "lane lane-wide f-coral" },
-    badge("trophy", "lane-badge"),
-    h("span", { class: "lane-text" }, h("span", { class: "lane-name", text: "Train for trivia games" }), h("span", { class: "lane-tag", text: "Type the answer nobody else would" })),
-    h("span", { class: "lane-best" }, best ? icon("trophy") : null, best ? String(best) : "New"),
+    best ? h("span", { class: "lane-best" }, icon("trophy"), String(best)) : null,
   );
 }
 
@@ -177,7 +168,7 @@ export function trainView(mode: Mode) {
         best ? h("div", { class: "hero-meta" }, h("span", { class: "pill" }, icon("trophy"), String(best))) : null,
         start,
       ),
-      h("div", { class: "lanes train-tiles" }, ...MODES.filter((x) => x.id !== mode).map(modeTile)),
+      h("div", { class: "lanes train-tiles" }, ...MODES.filter((x) => x.id !== mode).map(modeTile), ...LANES.map(laneTile)),
       h("p", { class: "train-note", text: "Good practice if you play Krillion, Noillirk or Farflung. Diggsy isn't connected to any of them." }),
     ),
   );
@@ -431,8 +422,6 @@ function finish(run: Run) {
         ),
         nav(BASE, { class: "btn f-lilac" }, "Scroll weird stuff to know", icon("right")),
       ),
-      h("div", { class: "sec" }, h("h2", { text: "Try another" })),
-      h("div", { class: "lanes" }, ...MODES.filter((x) => x.id !== run.mode).map(modeTile)),
     ),
   );
   countUp(head, score, exact, 700);
