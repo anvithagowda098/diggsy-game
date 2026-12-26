@@ -1,0 +1,153 @@
+{
+  "n": 19,
+  "date": "2026-12-27",
+  "drop": "2026-12-27T14:30:00Z",
+  "dataDate": "2026-12-25",
+  "rounds": [
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "crowd",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "Peatónito",
+        "prompt": "A man in a wrestling mask and a striped cape jumps out into the traffic in Mexico City and pushes cars back. Who is he fighting for?",
+        "opts": [
+          {
+            "t": "Taxi drivers stuck behind buses"
+          },
+          {
+            "t": "Street dogs with nowhere to sleep"
+          },
+          {
+            "t": "Wrestlers who have lost their jobs"
+          },
+          {
+            "t": "People trying to cross the road"
+          }
+        ],
+        "answer": 3,
+        "why": "His grandma sewed the cape. His mother has begged him to stop walking over the cars that park on the pavement.",
+        "link": "https://grist.org/cities/mexico-city-has-an-awesome-masked-defender-of-pedestrians-and-were-jealous"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "backstory",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "World Stone Skimming Championships",
+        "prompt": "At the 2025 world stone skimming contest in Scotland, a few players were thrown out for cheating. What had they done?",
+        "opts": [
+          {
+            "t": "Coated their stones in candle wax"
+          },
+          {
+            "t": "Glued two thin stones together"
+          },
+          {
+            "t": "Hid an extra throw behind a splash"
+          },
+          {
+            "t": "Secretly made their stones rounder"
+          }
+        ],
+        "answer": 3,
+        "why": "The man in charge is known as the Toss Master, and stones are checked with a tool called the 'ring of truth'. The cheats owned up as soon as he asked them.",
+        "link": "https://www.popsci.com/science/stone-skipping-scandal/",
+        "img": "https://www.popsci.com/wp-content/uploads/2025/09/Skimming-Stone-Measure-Tool.jpg?w=1200"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "reason",
+        "g": "world",
+        "tag": "Rabbit hole",
+        "about": "Ghana movie posters",
+        "prompt": "Hand-painted film posters in Ghana sometimes showed scenes that weren't in the film at all. One of the painters had a simple reason. What was it?",
+        "opts": [
+          {
+            "t": "The cinema owner wanted to be in it"
+          },
+          {
+            "t": "He could only paint snakes well"
+          },
+          {
+            "t": "The real film was too boring"
+          },
+          {
+            "t": "The film was different every night"
+          }
+        ],
+        "answer": 2,
+        "why": "They were painted on flour sacks, for cinemas that travelled by truck. Many painters never saw the films at all. Somebody just described them.",
+        "link": "https://amp.cnn.com/cnn/style/article/ghana-film-posters"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "scene",
+        "g": "trending",
+        "tag": "Blowing up",
+        "about": "huss huss huss",
+        "prompt": "A blocky game character says everyone in his town goes out partying except him. He keeps puffing 'huss, huss, huss'. What is he busy doing?",
+        "opts": [
+          {
+            "t": "Practising with his basketball"
+          },
+          {
+            "t": "Blowing up balloons for the party"
+          },
+          {
+            "t": "Digging a tunnel out of town"
+          },
+          {
+            "t": "Carrying everybody's shopping home"
+          }
+        ],
+        "answer": 0,
+        "why": "The 'huss' is the sound of his breath. People now say it when they're working hard at something, half joking and half serious.",
+        "link": "https://mashable.com/life/huss-huss-huss-meaning-roblox-meme-explained"
+      }
+    },
+    {
+      "kind": "quiz",
+      "q": {
+        "f": "finish",
+        "g": "trending",
+        "tag": "Internet famous",
+        "about": "Pudding mit Gabel",
+        "prompt": "Finish the sentence",
+        "clue": "In 2025, crowds of young people began meeting in German parks to count down together and then _____.",
+        "opts": [
+          {
+            "t": "Swap their left shoes"
+          },
+          {
+            "t": "Eat pudding with a fork"
+          },
+          {
+            "t": "Pop a hundred balloons"
+          },
+          {
+            "t": "Hug the nearest tree"
+          }
+        ],
+        "answer": 1,
+        "why": "It started with a mystery flyer in the city of Karlsruhe. Everyone taps the lid with their fork first, and over 1,000 people turned up in Hannover.",
+        "link": "https://www.upworthy.com/pudding-with-a-fork-trend",
+        "img": "https://www.upworthy.com/wp-content/uploads/sites/2/2025/10/origin_50f829.jpg?w=900&quality=82"
+      }
+    }
+  ],
+  "hole": {
+    "title": "Losoong Festival",
+    "extract": "Losoong is a traditional festival that marks the end of the harvest season, of the Bhutia tribe. It is celebrated every year in December.",
+    "link": "https://en.wikipedia.org/wiki/Losoong_Festival",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Gumpa.jpg/500px-Gumpa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "builtAt": "2026-12-26T07:31:51.751Z"
+}
